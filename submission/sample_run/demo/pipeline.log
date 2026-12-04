@@ -1,0 +1,62 @@
+2026-12-04 20:32:35,225 INFO forgebench.pipeline: ForgeBench run -> out\runs\demo-check3 (profile=demo, n=8, seed=7, workers=8)
+2026-12-04 20:32:35,225 INFO forgebench.pipeline: == stage: generate
+2026-12-04 20:32:36,525 INFO forgebench.pipeline: [generate] repo_feature -> 3 task(s)
+2026-12-04 20:32:37,029 INFO forgebench.pipeline: [generate] synthetic -> 3 task(s)
+2026-12-04 20:32:37,133 INFO forgebench.pipeline: [generate] spec -> 3 task(s)
+2026-12-04 20:32:37,138 INFO forgebench.pipeline: == stage: validate
+2026-12-04 20:32:37,155 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,155 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:37,159 INFO forgebench.pipeline: runner: forgebench.sandbox.runner.SubprocessRunner
+2026-12-04 20:32:41,892 INFO forgebench.pipeline: [validate] 1/8 ok=1 (4.8s)
+2026-12-04 20:32:42,768 INFO forgebench.pipeline: [validate] 2/8 ok=2 (5.6s)
+2026-12-04 20:32:42,819 INFO forgebench.pipeline: [validate] 3/8 ok=3 (5.7s)
+2026-12-04 20:32:43,196 INFO forgebench.pipeline: [validate] 4/8 ok=4 (6.1s)
+2026-12-04 20:32:44,545 INFO forgebench.pipeline: [validate] 5/8 ok=5 (7.4s)
+2026-12-04 20:32:46,324 INFO forgebench.pipeline: [validate] 6/8 ok=6 (9.2s)
+2026-12-04 20:32:47,073 INFO forgebench.pipeline: [validate] 7/8 ok=7 (9.9s)
+2026-12-04 20:32:48,649 INFO forgebench.pipeline: [validate] 8/8 ok=8 (11.5s)
+2026-12-04 20:32:48,650 INFO forgebench.pipeline: == stage: amplify
+2026-12-04 20:32:51,450 INFO forgebench.pipeline: [amplify] 1/1 ok=0 (2.8s)
+2026-12-04 20:32:51,451 INFO forgebench.pipeline: == stage: vary
+2026-12-04 20:32:53,143 INFO forgebench.pipeline: [vary] 1/8 ok=1 (1.7s)
+2026-12-04 20:32:53,169 INFO forgebench.pipeline: [vary] 2/8 ok=2 (1.7s)
+2026-12-04 20:32:53,472 INFO forgebench.pipeline: [vary] 3/8 ok=3 (2.0s)
+2026-12-04 20:32:53,495 INFO forgebench.pipeline: [vary] 4/8 ok=4 (2.0s)
+2026-12-04 20:32:53,512 INFO forgebench.pipeline: [vary] 5/8 ok=5 (2.0s)
+2026-12-04 20:32:53,536 INFO forgebench.pipeline: [vary] 6/8 ok=6 (2.1s)
+2026-12-04 20:32:53,660 INFO forgebench.pipeline: [vary] 7/8 ok=7 (2.2s)
+2026-12-04 20:32:53,813 INFO forgebench.pipeline: [vary] 8/8 ok=8 (2.3s)
+2026-12-04 20:32:53,819 INFO forgebench.pipeline: == stage: validate_variants
+2026-12-04 20:32:57,692 INFO forgebench.pipeline: [validate_variants] 1/8 ok=1 (3.9s)
+2026-12-04 20:32:57,723 INFO forgebench.pipeline: [validate_variants] 2/8 ok=2 (3.9s)
+2026-12-04 20:32:59,987 INFO forgebench.pipeline: [validate_variants] 3/8 ok=3 (6.2s)
+2026-12-04 20:33:00,290 INFO forgebench.pipeline: [validate_variants] 4/8 ok=4 (6.5s)
+2026-12-04 20:33:01,795 INFO forgebench.pipeline: [validate_variants] 5/8 ok=5 (8.0s)
+2026-12-04 20:33:03,985 INFO forgebench.pipeline: [validate_variants] 6/8 ok=6 (10.2s)
+2026-12-04 20:33:04,433 INFO forgebench.pipeline: [validate_variants] 7/8 ok=7 (10.6s)
+2026-12-04 20:33:13,683 INFO forgebench.pipeline: [validate_variants] 8/8 ok=8 (19.9s)
+2026-12-04 20:33:13,684 INFO forgebench.pipeline: == stage: calibrate
+2026-12-04 20:33:14,726 INFO forgebench.pipeline: [calibrate] 1/16 ok=1 (1.0s)
+2026-12-04 20:33:15,421 INFO forgebench.pipeline: [calibrate] 2/16 ok=2 (1.7s)
+2026-12-04 20:33:17,189 INFO forgebench.pipeline: [calibrate] 3/16 ok=3 (3.5s)
+2026-12-04 20:33:18,468 INFO forgebench.pipeline: [calibrate] 4/16 ok=4 (4.8s)
+2026-12-04 20:33:18,700 INFO forgebench.pipeline: [calibrate] 5/16 ok=5 (5.0s)
+2026-12-04 20:33:19,576 INFO forgebench.pipeline: [calibrate] 6/16 ok=6 (5.9s)
+2026-12-04 20:33:20,294 INFO forgebench.pipeline: [calibrate] 7/16 ok=7 (6.6s)
+2026-12-04 20:33:20,397 INFO forgebench.pipeline: [calibrate] 8/16 ok=8 (6.7s)
+2026-12-04 20:33:20,477 INFO forgebench.pipeline: [calibrate] 9/16 ok=9 (6.8s)
+2026-12-04 20:33:20,870 INFO forgebench.pipeline: [calibrate] 10/16 ok=10 (7.2s)
+2026-12-04 20:33:21,882 INFO forgebench.pipeline: [calibrate] 11/16 ok=11 (8.2s)
+2026-12-04 20:33:23,473 INFO forgebench.pipeline: [calibrate] 12/16 ok=12 (9.8s)
+2026-12-04 20:33:23,649 INFO forgebench.pipeline: [calibrate] 13/16 ok=13 (9.9s)
+2026-12-04 20:33:23,919 INFO forgebench.pipeline: [calibrate] 14/16 ok=14 (10.2s)
+2026-12-04 20:33:24,613 INFO forgebench.pipeline: [calibrate] 15/16 ok=15 (10.9s)
+2026-12-04 20:33:25,199 INFO forgebench.pipeline: [calibrate] 16/16 ok=16 (11.5s)
+2026-12-04 20:33:25,201 INFO forgebench.pipeline: == stage: analyse
+2026-12-04 20:33:25,647 INFO forgebench.pipeline: == stage: export
+2026-12-04 20:33:25,838 INFO forgebench.pipeline: run completed in 50.6s: {'generated': 8, 'valid_base': 8, 'amplified': 0, 'variants': 8, 'valid_variants': 8, 'calibrated': 16, 'contaminated': 0, 'control_violations': 0, 'exported': 16}

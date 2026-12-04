@@ -1,0 +1,40 @@
+{
+  "format": "forgebench-history/1",
+  "description": "Demo development history of LendLib (original, MIT). Replayed into a temporary git repository by forgebench.generators.git_miner. Each commit lists text edits (before -> after) and the test functions it adds; earlier states are derived by undoing the commits from the shipped tree.",
+  "initial": {"message": "Initial import of LendLib 0.8.1", "date": "2025-09-01T09:00:00+00:00"},
+  "commits": [
+    {
+      "message": "docs: README wording",
+      "date": "2025-09-03T12:00:00+00:00",
+      "edits": [{"file": "README.md", "before": "A library-loans backend.", "after": "A small library-loans backend."}]
+    },
+    {
+      "message": "Fix late fines: items returned a few hours late are not fined (regression)",
+      "body": "A DVD returned 5 hours late cost nothing.",
+      "date": "2025-09-10T15:45:00+00:00",
+      "edits": [{"file": "lendlib/fines.py", "before": "    return seconds // SECONDS_PER_DAY\n", "after": "    return -(-seconds // SECONDS_PER_DAY)\n"}],
+      "adds_tests": {"tests/test_fines.py": ["test_partial_days_count_as_started_days"]}
+    },
+    {
+      "message": "chore: bump version to 0.9.0",
+      "date": "2025-09-18T10:00:00+00:00",
+      "edits": [
+        {"file": "lendlib/__init__.py", "before": "__version__ = \"0.8.1\"", "after": "__version__ = \"0.9.0\""},
+        {"file": "pyproject.toml", "before": "version = \"0.8.1\"", "after": "version = \"0.9.0\""}
+      ]
+    },
+    {
+      "message": "Fix: ISBN-10 codes ending in X are rejected",
+      "body": "Older titles carry an X check digit.",
+      "date": "2025-09-25T09:10:00+00:00",
+      "edits": [{"file": "lendlib/catalogue.py", "before": "ISBN_PATTERN = re.compile(r\"^(\\d{10}|\\d{13})$\")", "after": "ISBN_PATTERN = re.compile(r\"^(\\d{9}[\\dX]|\\d{13})$\")"}],
+      "adds_tests": {"tests/test_catalogue.py": ["test_isbn10_with_check_digit_x_is_accepted"]}
+    },
+    {
+      "message": "Catalogue search misses titles when the query is not typed in lower case (regression)",
+      "date": "2025-10-02T13:25:00+00:00",
+      "edits": [{"file": "lendlib/catalogue.py", "before": "        needle = text.strip()\n        if not needle:\n            return []\n        found = [title for title in self._titles.values()", "after": "        needle = text.strip().lower()\n        if not needle:\n            return []\n        found = [title for title in self._titles.values()"}],
+      "adds_tests": {"tests/test_catalogue.py": ["test_search_is_case_insensitive_over_title_and_author"]}
+    }
+  ]
+}

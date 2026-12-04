@@ -1,0 +1,32 @@
+{
+  "module": "validators",
+  "domain": "validation",
+  "summary": "Input validation for a sign-up and checkout form",
+  "functions": {
+    "luhn_valid": {
+      "requirements": [
+        {"text": "Returns True exactly when the digits pass the Luhn checksum (every second digit from the right doubled, minus 9 if over 9)", "tests": ["test_luhn_known_valid_numbers", "test_luhn_detects_wrong_check_digit", "test_luhn_doubling_over_nine"]},
+        {"text": "Spaces and dashes are ignored", "tests": ["test_luhn_ignores_spaces_and_dashes"]},
+        {"text": "Other characters or fewer than two digits make the number invalid", "tests": ["test_luhn_rejects_bad_input"]}
+      ],
+      "examples": ["luhn_valid('4111 1111 1111 1111')", "luhn_valid('4111111111111112')", "luhn_valid('2-6')", "luhn_valid('34')", "luhn_valid('7')", "luhn_valid('12x4')", "luhn_valid('0000 0000')"]
+    },
+    "is_valid_email": {
+      "requirements": [
+        {"text": "Requires exactly one '@' and a non-empty local part of at most 64 characters without spaces", "tests": ["test_email_valid", "test_email_at_sign_count", "test_email_local_part"]},
+        {"text": "The domain has at least two labels of 1-63 letters, digits or inner hyphens", "tests": ["test_email_domain_labels"]},
+        {"text": "The top-level domain is at least two letters", "tests": ["test_email_tld"]}
+      ],
+      "examples": ["is_valid_email('sales@shop.example.org')", "is_valid_email('sales@@shop.org')", "is_valid_email('sales@shop')", "is_valid_email('sales@shop.x')", "is_valid_email('sales@-shop.org')", "is_valid_email('sales@shop-.org')", "is_valid_email('sa les@shop.org')", "is_valid_email('@shop.org')", "is_valid_email('sales@shop..org')", "is_valid_email('sales@shop.o9')"]
+    },
+    "password_problems": {
+      "requirements": [
+        {"text": "Returns an empty list for a long-enough password with upper, lower and digit characters", "tests": ["test_password_good"]},
+        {"text": "Reports 'too short' below min_length (default 8)", "tests": ["test_password_too_short", "test_password_custom_min_length"]},
+        {"text": "Reports missing uppercase, lowercase and digit characters and any whitespace", "tests": ["test_password_character_classes", "test_password_whitespace"]},
+        {"text": "Problems are listed in the fixed documented order", "tests": ["test_password_all_problems_in_order"]}
+      ],
+      "examples": ["password_problems('Winter2026')", "password_problems('Ab3')", "password_problems('Abcdefg1')", "password_problems('Abcdef1')", "password_problems('alllower99')", "password_problems('ALLUPPER99')", "password_problems('NoDigitHere')", "password_problems('Tab\\there9')", "password_problems('Ab1', min_length=2)"]
+    }
+  }
+}

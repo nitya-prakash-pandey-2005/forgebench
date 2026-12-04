@@ -1,0 +1,3 @@
+# Store every file byte-for-byte: run folders carry SHA-256 hashes of their files,
+# so line-ending conversion would break certificate and determinism checks.
+* -text

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+out/runs/
+.pytest_cache/
+node_modules/
+out/tmp/
+out/*.log
+*.egg-info/
+dashboard/web/.vite/
+SPEC.md
+docs/status/
+research/RECOMMENDATIONS.md
+research/SPEC_DELTAS.md

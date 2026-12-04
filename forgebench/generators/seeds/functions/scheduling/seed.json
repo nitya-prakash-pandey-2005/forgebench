@@ -1,0 +1,39 @@
+{
+  "module": "scheduling",
+  "domain": "dates",
+  "summary": "Calendar helpers for a booking and delivery-scheduling service",
+  "functions": {
+    "days_in_month": {
+      "requirements": [
+        {"text": "Returns 30 or 31 days for every month except February", "tests": ["test_days_in_month_regular"]},
+        {"text": "February has 29 days in Gregorian leap years and 28 otherwise", "tests": ["test_days_in_month_february"]},
+        {"text": "Raises ValueError for a month outside 1..12", "tests": ["test_days_in_month_rejects_bad_month"]}
+      ],
+      "examples": ["days_in_month(2028, 2)", "days_in_month(1900, 2)", "days_in_month(2026, 9)", "days_in_month(2026, 7)", "days_in_month(2026, 6)", "days_in_month(2026, 14)", "days_in_month(2026, 0)"]
+    },
+    "add_business_days": {
+      "requirements": [
+        {"text": "Returns the date that many business days (Mon-Fri) after start", "tests": ["test_add_business_days_within_week", "test_add_business_days_skips_weekend"]},
+        {"text": "Holidays are skipped like weekend days", "tests": ["test_add_business_days_skips_holidays"]},
+        {"text": "Zero days returns start unchanged; negative days raise ValueError", "tests": ["test_add_business_days_zero_is_identity", "test_add_business_days_rejects_negative"]}
+      ],
+      "examples": ["add_business_days(date(2026, 5, 15), 1)", "add_business_days(date(2026, 5, 11), 3)", "add_business_days(date(2026, 5, 11), 10)", "add_business_days(date(2026, 5, 16), 0)", "add_business_days(date(2026, 5, 11), 1, {date(2026, 5, 12)})", "add_business_days(date(2026, 5, 11), -3)"]
+    },
+    "count_business_days": {
+      "requirements": [
+        {"text": "Counts Mon-Fri days in the half-open range [start, end)", "tests": ["test_count_business_days_full_week", "test_count_business_days_half_open", "test_count_business_days_weekend_only"]},
+        {"text": "Holidays are not counted", "tests": ["test_count_business_days_with_holidays"]},
+        {"text": "Raises ValueError when end is before start", "tests": ["test_count_business_days_rejects_reversed_range"]}
+      ],
+      "examples": ["count_business_days(date(2026, 5, 11), date(2026, 5, 25))", "count_business_days(date(2026, 5, 15), date(2026, 5, 19))", "count_business_days(date(2026, 5, 11), date(2026, 5, 12))", "count_business_days(date(2026, 5, 16), date(2026, 5, 18))", "count_business_days(date(2026, 5, 11), date(2026, 5, 18), {date(2026, 5, 13)})", "count_business_days(date(2026, 5, 20), date(2026, 5, 11))"]
+    },
+    "bookings_overlap": {
+      "requirements": [
+        {"text": "Returns True when two half-open bookings share any time (partial or containment)", "tests": ["test_overlap_partial", "test_overlap_containment"]},
+        {"text": "Back-to-back, disjoint and empty bookings do not overlap", "tests": ["test_back_to_back_do_not_overlap", "test_disjoint_do_not_overlap", "test_empty_booking_overlaps_nothing"]},
+        {"text": "Raises ValueError for a booking that ends before it starts", "tests": ["test_overlap_rejects_reversed_booking"]}
+      ],
+      "examples": ["bookings_overlap(10, 20, 15, 30)", "bookings_overlap(10, 20, 20, 30)", "bookings_overlap(20, 30, 10, 20)", "bookings_overlap(10, 40, 20, 25)", "bookings_overlap(15, 15, 10, 20)", "bookings_overlap(10, 20, 12, 12)", "bookings_overlap(10, 12, 13, 14)", "bookings_overlap(30, 10, 1, 2)", "bookings_overlap(1, 2, 30, 10)"]
+    }
+  }
+}

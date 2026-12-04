@@ -1,0 +1,39 @@
+{
+  "module": "inventory",
+  "domain": "inventory",
+  "summary": "Warehouse stock bookkeeping: reservations, reorder sizing and low-stock alerts",
+  "functions": {
+    "reserve_stock": {
+      "requirements": [
+        {"text": "Subtracts the reserved quantity from stock and returns the units left (exactly all units leaves 0)", "tests": ["test_reserve_reduces_stock", "test_reserve_everything_leaves_zero"]},
+        {"text": "Reserving more than is on hand raises ValueError and leaves stock unchanged", "tests": ["test_reserve_too_much_is_rejected_without_change"]},
+        {"text": "An unknown SKU raises KeyError and a non-positive quantity raises ValueError", "tests": ["test_reserve_unknown_sku", "test_reserve_rejects_non_positive_quantity"]}
+      ],
+      "examples": ["reserve_stock({'SKU-9': 12}, 'SKU-9', 5)", "reserve_stock({'SKU-9': 12}, 'SKU-9', 12)", "reserve_stock({'SKU-9': 12}, 'SKU-9', 13)", "reserve_stock({'SKU-9': 12}, 'SKU-1', 1)", "reserve_stock({'SKU-9': 12}, 'SKU-9', 0)", "reserve_stock({'SKU-9': 12}, 'SKU-9', -4)"]
+    },
+    "reorder_quantity": {
+      "requirements": [
+        {"text": "Orders nothing when on_hand reaches daily_usage * lead_time_days + safety_stock", "tests": ["test_reorder_nothing_when_target_reached"]},
+        {"text": "Otherwise orders the shortfall to that target (safety stock included)", "tests": ["test_reorder_shortfall", "test_reorder_includes_safety_stock"]},
+        {"text": "The order is rounded up to whole packs; a pack size below 1 raises ValueError", "tests": ["test_reorder_rounds_up_to_packs", "test_reorder_rejects_bad_pack_size"]}
+      ],
+      "examples": ["reorder_quantity(30, 4, 7)", "reorder_quantity(28, 4, 7)", "reorder_quantity(27, 4, 7)", "reorder_quantity(10, 4, 7, safety_stock=6)", "reorder_quantity(10, 4, 7, pack_size=6)", "reorder_quantity(16, 4, 7, pack_size=6)", "reorder_quantity(10, 4, 7, pack_size=-1)"]
+    },
+    "low_stock": {
+      "requirements": [
+        {"text": "Flags SKUs whose quantity is at or below the threshold (default 5)", "tests": ["test_low_stock_default_threshold", "test_low_stock_custom_default", "test_low_stock_none"]},
+        {"text": "Per-SKU thresholds override the default", "tests": ["test_low_stock_custom_thresholds"]},
+        {"text": "Results are ordered emptiest first, ties by SKU name", "tests": ["test_low_stock_ties_sorted_by_sku", "test_low_stock_default_threshold"]}
+      ],
+      "examples": ["low_stock({'bolt': 4, 'nut': 5, 'gear': 6})", "low_stock({'bolt': 4, 'nut': 0, 'gear': 6}, {'gear': 6})", "low_stock({'b': 3, 'a': 3, 'c': 1})", "low_stock({'b': 3}, default_threshold=3)", "low_stock({'b': 9})"]
+    },
+    "merge_shipments": {
+      "requirements": [
+        {"text": "Returns a new dict with every shipment quantity added (unknown SKUs created)", "tests": ["test_merge_adds_quantities", "test_merge_zero_and_empty"]},
+        {"text": "The input stock dict is not modified", "tests": ["test_merge_does_not_modify_input"]},
+        {"text": "A negative shipment quantity raises ValueError", "tests": ["test_merge_rejects_negative"]}
+      ],
+      "examples": ["merge_shipments({'pen': 2}, [('pen', 3), ('ink', 1), ('pen', 5)])", "merge_shipments({'pen': 2}, [])", "merge_shipments({}, [('cap', 0)])", "merge_shipments({'pen': 2}, [('pen', -3)])"]
+    }
+  }
+}

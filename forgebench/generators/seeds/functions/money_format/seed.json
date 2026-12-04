@@ -1,0 +1,32 @@
+{
+  "module": "money_format",
+  "domain": "money",
+  "summary": "Formatting, parsing and converting money amounts held as integer cents",
+  "functions": {
+    "format_cents": {
+      "requirements": [
+        {"text": "Formats cents with the symbol and exactly two decimals", "tests": ["test_format_small_amount", "test_format_whole_units", "test_format_zero", "test_format_custom_symbol"]},
+        {"text": "Groups thousands with commas (none below 1,000)", "tests": ["test_format_thousands_separator", "test_format_no_separator_below_thousand", "test_format_millions"]},
+        {"text": "Negative amounts get a leading minus before the symbol", "tests": ["test_format_negative"]}
+      ],
+      "examples": ["format_cents(9876543)", "format_cents(100001)", "format_cents(-4321)", "format_cents(7)", "format_cents(60000)", "format_cents(1500, symbol='GBP ')"]
+    },
+    "parse_amount": {
+      "requirements": [
+        {"text": "Parses a plain decimal amount into integer cents", "tests": ["test_parse_plain", "test_parse_one_decimal_and_leading_dot"]},
+        {"text": "Ignores whitespace, a leading $ and comma separators", "tests": ["test_parse_symbol_and_commas"]},
+        {"text": "Supports a leading minus sign (also before the $)", "tests": ["test_parse_negative"]},
+        {"text": "Raises ValueError for more than two decimals or malformed input", "tests": ["test_parse_rejects_three_decimals", "test_parse_rejects_garbage", "test_parse_rejects_lone_dot"]}
+      ],
+      "examples": ["parse_amount('$12,345.67')", "parse_amount('8.1')", "parse_amount('-$3.50')", "parse_amount('  42 ')", "parse_amount('.5')", "parse_amount('9.999')", "parse_amount('4..2')", "parse_amount('-')", "parse_amount('x1')"]
+    },
+    "convert_cents": {
+      "requirements": [
+        {"text": "Multiplies cents by the exchange rate and rounds to the nearest cent", "tests": ["test_convert_simple", "test_convert_rounds_to_nearest"]},
+        {"text": "Exact halves round to the even neighbour", "tests": ["test_convert_rounds_half_to_even"]},
+        {"text": "Raises ValueError for a rate that is not positive", "tests": ["test_convert_rejects_bad_rate"]}
+      ],
+      "examples": ["convert_cents(400, 0.25)", "convert_cents(3, 0.5)", "convert_cents(9, 0.5)", "convert_cents(1000, 0.4444)", "convert_cents(50, 0)", "convert_cents(50, -2)"]
+    }
+  }
+}

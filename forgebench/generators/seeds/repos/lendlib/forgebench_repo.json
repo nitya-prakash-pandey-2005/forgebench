@@ -1,0 +1,8 @@
+{
+  "name": "lendlib",
+  "packages": ["lendlib"],
+  "domain": "library-loans",
+  "license": "MIT",
+  "description": "LendLib: library-loans backend (catalogue of titles and copies, members and membership policies, loans with due dates and renewals, late fines and ledger, holds).",
+  "exclude": ["history", "features", "forgebench_repo.json"]
+}

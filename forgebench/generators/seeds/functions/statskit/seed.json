@@ -1,0 +1,31 @@
+{
+  "module": "statskit",
+  "domain": "statistics",
+  "summary": "Descriptive statistics for a metrics dashboard",
+  "functions": {
+    "median": {
+      "requirements": [
+        {"text": "Returns the middle value of an odd-length list", "tests": ["test_median_odd", "test_median_negative_and_duplicates"]},
+        {"text": "Returns the mean of the two middle values of an even-length list", "tests": ["test_median_even", "test_median_negative_and_duplicates"]},
+        {"text": "Does not modify the input and raises ValueError for empty data", "tests": ["test_median_does_not_modify_input", "test_median_rejects_empty"]}
+      ],
+      "examples": ["median([9, 2, 5])", "median([8, 2, 6, 4])", "median([1, 100])", "median([-4, -8, -6])", "median([42])", "median([])"]
+    },
+    "moving_average": {
+      "requirements": [
+        {"text": "Returns the average of every full window of consecutive values", "tests": ["test_moving_average_basic", "test_moving_average_window_one_and_full", "test_moving_average_uneven_values"]},
+        {"text": "Returns [] when there are fewer values than the window", "tests": ["test_moving_average_too_few_values"]},
+        {"text": "Raises ValueError for a window below 1", "tests": ["test_moving_average_rejects_bad_window"]}
+      ],
+      "examples": ["moving_average([2, 4, 6, 8, 10], 2)", "moving_average([2, 4, 6, 8, 10], 4)", "moving_average([5, 1, 7, 3], 3)", "moving_average([6], 1)", "moving_average([1, 2, 3], 5)", "moving_average([1, 2, 3], -1)"]
+    },
+    "percentile": {
+      "requirements": [
+        {"text": "Returns the nearest-rank percentile: the value at rank ceil(p/100 * n) of the sorted data", "tests": ["test_percentile_nearest_rank", "test_percentile_unsorted_input"]},
+        {"text": "p == 0 gives the minimum and p == 100 the maximum", "tests": ["test_percentile_extremes", "test_percentile_nearest_rank"]},
+        {"text": "Raises ValueError for empty data or p outside 0..100", "tests": ["test_percentile_rejects_bad_input"]}
+      ],
+      "examples": ["percentile([10, 20, 30, 40], 50)", "percentile([10, 20, 30, 40], 51)", "percentile([40, 10, 30, 20], 25)", "percentile([10, 20, 30, 40], 0)", "percentile([10, 20, 30, 40], 100)", "percentile([10, 20, 30, 40], 120)", "percentile([], 10)"]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgebench"
+version = "0.2.0"
+description = "Coding Task Factory: generate, validate, vary and calibrate real-world coding tasks for evaluating AI coding ability."
+requires-python = ">=3.10"
+dependencies = ["pytest>=8"]  # the sandbox runs every hidden test suite with pytest
+
+[project.optional-dependencies]
+llm = ["litellm>=1.40"]
+dashboard = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+forgebench = "forgebench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["forgebench*", "dashboard*"]
+
+[tool.setuptools.package-data]
+"forgebench.calibrate" = ["data/*.json.gz"]
+"forgebench.generators" = ["seeds/**/*"]
+"dashboard" = ["web/dist/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

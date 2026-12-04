@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "aa9a33550534b26aae65d9e5e406832fc1b53ec8f19d6805c13eb18174566936",
+ "messages": [
+  {
+   "content": "You are an expert Python software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.py\n```python\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: `parse_amount()` crashes on valid input in money_format.py\n\n## Bug report: `parse_amount()` crashes on valid input in money_format.py\n\nUsers of `money_format.py` (Formatting, parsing and converting money amounts held as integer cents) report the following problem:\n\n1. `parse_amount()`: it raises `ValueError: at most two decimals are allowed` (expected: it returns `810`).\n\n   Steps to reproduce:\n\n   ```python\n   >>> from money_format import parse_amount\n   >>> parse_amount('8.1')\n   ```\n\n   - Actual: raises `ValueError: at most two decimals are allowed`\n   - Expected: returns `810` (as documented)\n\nResolve the defect in `money_format.py` so each function behaves as its documentation says. Do not change any function signature; the module's present tests and additional hidden tests must pass.\n\nYour change will be graded by tests you cannot see, so cover the edge cases described here.\n\n## Acceptance criteria\n- AC1: Parses a plain decimal amount into integer cents\n- AC2: Ignores whitespace, a leading $ and comma separators\n- AC3: Supports a leading minus sign (also before the $)\n- AC4: Raises ValueError for more than two decimals or malformed input\n\nEntry point: `parse_amount`\n\n## Repository\nLanguage: Python. The hidden tests are run with `python -m pytest -q` from the repository root (they are not shown to you).\nFiles:\n- money_format.py\n\n## Relevant files\n### FILE: money_format.py\n```python\n\"\"\"Formatting, parsing and converting money amounts held as integer cents.\n\nPart of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\"\"\"\n\n\ndef format_cents(cents, symbol=\"$\"):\n    \"\"\"Format an integer amount of cents for display.\n\n    Thousands are separated by commas, there are always two decimals and a\n    negative amount gets a leading minus sign before the symbol:\n    ``format_cents(-123456) == \"-$1,234.56\"``.\n    \"\"\"\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    units, rest = divmod(cents, 100)\n    digits = str(units)\n    groups = []\n    while len(digits) > 3:\n        groups.insert(0, digits[-3:])\n        digits = digits[:-3]\n    groups.insert(0, digits)\n    return f\"{sign}{symbol}{','.join(groups)}.{rest:02d}\"\n\n\ndef parse_amount(text):\n    \"\"\"Parse a user-typed amount such as ``\"$1,234.5\"`` or ``\"-0.99\"`` into integer cents.\n\n    Surrounding whitespace, a leading ``$`` (after an optional minus) and comma\n    separators are ignored. At most two decimals are allowed; anything else that\n    is not a valid number raises ValueError.\n    \"\"\"\n    s = text.strip()\n    negative = s.startswith(\"-\")\n    if negative:\n        s = s[1:]\n    if s.startswith(\"$\"):\n        s = s[1:]\n    whole, _, frac = s.replace(\",\", \"\").partition(\".\")\n    if len(frac) < 2:\n        raise ValueError(\"at most two decimals are allowed\")\n    if not (whole + frac).isdigit():\n        raise ValueError(f\"not an amount: {text!r}\")\n    cents = int(whole or \"0\") * 100 + int(frac.ljust(2, \"0\"))\n    return -cents if negative else cents\n\n\ndef convert_cents(cents, rate):\n    \"\"\"Convert integer cents with an exchange ``rate`` (> 0) and round half to even.\n\n    ``convert_cents(250, 0.5) == 125``; ``convert_cents(5, 0.5) == 2`` (2.5 rounds to\n    the even neighbour). A non-positive rate raises ValueError.\n    \"\"\"\n    if rate <= 0:\n        raise ValueError(\"rate must be positive\")\n    return round(cents * rate)\n```\n\n## Instructions\nFind the root cause of the bug described in the task and fix it. The fix is usually small, often a single line, but every behaviour described in the docstrings must still hold.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "6879296e32638df84a036d8aa730eafa4e2e0d93a90943503cf9c44370a8c145",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 546,
+  "done_reason": "stop",
+  "eval_s": 110.853,
+  "load_duration_s": 0.008,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 57.724,
+  "prompt_tokens": 1127,
+  "queue_s": 213.67,
+  "total_duration_s": 168.681,
+  "wall_s": 168.737
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "variant-b0eee92fec",
+ "text": "### FILE: money_format.py\n```python\n\"\"\"Formatting, parsing and converting money amounts held as integer cents.\n\nPart of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\"\"\"\n\n\ndef format_cents(cents, symbol=\"$\"):\n    \"\"\"Format an integer amount of cents for display.\n\n    Thousands are separated by commas, there are always two decimals and a\n    negative amount gets a leading minus sign before the symbol:\n    ``format_cents(-123456) == \"-$1,234.56\"``.\n    \"\"\"\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    units, rest = divmod(cents, 100)\n    digits = str(units)\n    groups = []\n    while len(digits) > 3:\n        groups.insert(0, digits[-3:])\n        digits = digits[:-3]\n    groups.insert(0, digits)\n    return f\"{sign}{symbol}{','.join(groups)}.{rest:02d}\"\n\n\ndef parse_amount(text):\n    \"\"\"Parse a user-typed amount such as ``\"$1,234.5\"`` or ``\"-0.99\"`` into integer cents.\n\n    Surrounding whitespace, a leading ``$`` (after an optional minus) and comma\n    separators are ignored. At most two decimals are allowed; anything else that\n    is not a valid number raises ValueError.\n    \"\"\"\n    s = text.strip()\n    negative = s.startswith(\"-\")\n    if negative:\n        s = s[1:]\n    if s.startswith(\"$\"):\n        s = s[1:]\n    whole, _, frac = s.replace(\",\", \"\").partition(\".\")\n    if len(frac) > 2:\n        raise ValueError(\"at most two decimals are allowed\")\n    if not (whole + frac).isdigit():\n        raise ValueError(f\"not an amount: {text!r}\")\n    cents = int(whole or \"0\") * 100 + int(frac.ljust(2, \"0\"))\n    return -cents if negative else cents\n\n\ndef convert_cents(cents, rate):\n    \"\"\"Convert integer cents with an exchange ``rate`` (> 0) and round half to even.\n\n    ``convert_cents(250, 0.5) == 125``; ``convert_cents(5, 0.5) == 2`` (2.5 rounds to\n    the even neighbour). A non-positive rate raises ValueError.\n    \"\"\"\n    if rate <= 0:\n        raise ValueError(\"rate must be positive\")\n    return round(cents * rate)\n```"
+}

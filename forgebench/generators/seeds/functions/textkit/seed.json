@@ -1,0 +1,39 @@
+{
+  "module": "textkit",
+  "domain": "text",
+  "summary": "Small text utilities used by a content-management backend",
+  "functions": {
+    "slugify": {
+      "requirements": [
+        {"text": "Lowercases the text and turns each run of non-alphanumeric ASCII characters into one '-'", "tests": ["test_slugify_basic", "test_slugify_collapses_runs", "test_slugify_keeps_digits", "test_slugify_non_ascii_becomes_separator"]},
+        {"text": "The slug never starts or ends with '-' (empty input gives an empty slug)", "tests": ["test_slugify_strips_edges", "test_slugify_empty"]},
+        {"text": "With max_length the slug is cut to at most that many characters and never ends with '-'", "tests": ["test_slugify_max_length"]}
+      ],
+      "examples": ["slugify('  Quarterly Report: Q3/2026 ')", "slugify('--Big   Sale--')", "slugify('New York, NY', max_length=8)", "slugify('New York, NY', max_length=9)", "slugify('A B C', max_length=100)", "slugify('???')"]
+    },
+    "truncate_words": {
+      "requirements": [
+        {"text": "Text with at most `limit` words is returned unchanged", "tests": ["test_truncate_short_text_unchanged"]},
+        {"text": "Longer text keeps the first `limit` words joined by single spaces plus the suffix", "tests": ["test_truncate_drops_words", "test_truncate_normalises_spaces_when_cut", "test_truncate_custom_suffix"]},
+        {"text": "Raises ValueError when limit is below 1", "tests": ["test_truncate_rejects_bad_limit"]}
+      ],
+      "examples": ["truncate_words('the quick brown fox jumps', 3)", "truncate_words('the quick   brown', 3)", "truncate_words('  alpha  beta  gamma ', 1)", "truncate_words('red green blue', 2, suffix='!')", "truncate_words('solo', 1)", "truncate_words('x y', -2)"]
+    },
+    "parse_pairs": {
+      "requirements": [
+        {"text": "Parses ';'-separated key=value segments into a dict with stripped keys and values", "tests": ["test_parse_pairs_basic", "test_parse_pairs_strips_whitespace", "test_parse_pairs_empty_value_allowed"]},
+        {"text": "Empty segments are ignored and only the first '=' splits a segment", "tests": ["test_parse_pairs_ignores_empty_segments", "test_parse_pairs_splits_on_first_equals"]},
+        {"text": "Raises ValueError for a segment without '=', an empty key or a repeated key", "tests": ["test_parse_pairs_rejects_missing_equals", "test_parse_pairs_rejects_empty_key", "test_parse_pairs_rejects_duplicate_key"]}
+      ],
+      "examples": ["parse_pairs('host = db1 ; port=5432')", "parse_pairs(';;mode=fast;')", "parse_pairs('q=a=b')", "parse_pairs('note=')", "parse_pairs('x=1; y')", "parse_pairs('=9')", "parse_pairs('k=1;k=1')"]
+    },
+    "top_words": {
+      "requirements": [
+        {"text": "Returns the n most frequent lowercase words with their counts, highest count first", "tests": ["test_top_words_ranks_by_count", "test_top_words_case_and_punctuation"]},
+        {"text": "Ties are ordered alphabetically", "tests": ["test_top_words_ties_alphabetical"]},
+        {"text": "Returns all words when n exceeds the vocabulary and [] for empty text or n == 0", "tests": ["test_top_words_n_larger_than_vocabulary", "test_top_words_empty_text_and_zero"]}
+      ],
+      "examples": ["top_words('to be or not to be', 2)", "top_words('Zed apple Apple zed mango', 3)", "top_words(\"It's it's IT\", 5)", "top_words('one two three', 2)", "top_words('', 1)"]
+    }
+  }
+}

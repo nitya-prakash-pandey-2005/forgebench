@@ -1,0 +1,58 @@
+{
+  "task_id": "synthetic-f99f980085",
+  "kind": "bug_fix",
+  "language": "python",
+  "origin": "synthetic",
+  "title": "Fix century rule in is_leap (weak tests)",
+  "prompt": "`is_leap(year)` in `calendar_utils.py` ignores the century rule. Fix it.",
+  "workspace": [
+    {
+      "path": "calendar_utils.py",
+      "content": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0\n"
+    }
+  ],
+  "reference_solution": [
+    {
+      "path": "calendar_utils.py",
+      "content": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n"
+    }
+  ],
+  "tests": {
+    "framework": "pytest",
+    "files": [
+      {
+        "path": "tests/test_calendar_utils.py",
+        "content": "from calendar_utils import is_leap\n\n\ndef test_century_is_not_leap():\n    # The only hidden test: deliberately weak, many mutants survive.\n    assert not is_leap(1900)\n"
+      }
+    ],
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "timeout_s": 60
+  },
+  "parent_id": null,
+  "tags": [
+    "golden",
+    "weak-tests",
+    "boolean-logic"
+  ],
+  "source": {
+    "generator": "golden-fixture",
+    "license": "MIT",
+    "author": "forgebench-tests"
+  },
+  "difficulty": null,
+  "metadata": {
+    "golden": {
+      "expected_reference_passes": true,
+      "expected_original_fails": true,
+      "expected_flaky": false,
+      "expected_valid": true,
+      "expected_mutation": "weak",
+      "fixture": true
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "synthetic-18d3dd389c",
+  "kind": "bug_fix",
+  "language": "python",
+  "origin": "synthetic",
+  "title": "(INVALID) add() with a flaky hidden test",
+  "prompt": "Fix `add(a, b)` in `calc.py` so it returns the sum.",
+  "workspace": [
+    {
+      "path": "calc.py",
+      "content": "def add(a, b):\n    \"\"\"Return a + b.\"\"\"\n    return a - b\n"
+    }
+  ],
+  "reference_solution": [
+    {
+      "path": "calc.py",
+      "content": "def add(a, b):\n    \"\"\"Return a + b.\"\"\"\n    return a + b\n"
+    }
+  ],
+  "tests": {
+    "framework": "pytest",
+    "files": [
+      {
+        "path": "tests/test_calc.py",
+        "content": "import random\n\nfrom calc import add\n\n\ndef test_add():\n    assert add(2, 3) == 5\n\n\ndef test_coin_flip():\n    # Deliberately nondeterministic: passes in roughly half of all runs.\n    assert random.SystemRandom().random() < 0.5\n"
+      }
+    ],
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "timeout_s": 60
+  },
+  "parent_id": null,
+  "tags": [
+    "golden",
+    "invalid",
+    "flaky"
+  ],
+  "source": {
+    "generator": "golden-fixture",
+    "license": "MIT",
+    "author": "forgebench-tests"
+  },
+  "difficulty": null,
+  "metadata": {
+    "golden": {
+      "expected_reference_passes": true,
+      "expected_original_fails": true,
+      "expected_flaky": true,
+      "expected_valid": false,
+      "expected_mutation": null,
+      "fixture": true,
+      "notes": "reference passes ~50% of runs; detection is probabilistic with a real runner"
+    }
+  }
+}

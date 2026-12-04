@@ -1,0 +1,58 @@
+{
+  "task_id": "synthetic-d238ed3a61",
+  "kind": "feature",
+  "language": "python",
+  "origin": "synthetic",
+  "title": "Implement slugify",
+  "prompt": "Implement `slugify(text)` in `textutils.py` so that it follows its docstring.",
+  "workspace": [
+    {
+      "path": "textutils.py",
+      "content": "def slugify(text):\n    \"\"\"Convert text into a URL slug.\n\n    - lowercase everything\n    - every run of non-alphanumeric characters becomes a single \"-\"\n    - no leading or trailing \"-\"\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    \"\"\"\n    raise NotImplementedError\n"
+    }
+  ],
+  "reference_solution": [
+    {
+      "path": "textutils.py",
+      "content": "def slugify(text):\n    \"\"\"Convert text into a URL slug.\n\n    - lowercase everything\n    - every run of non-alphanumeric characters becomes a single \"-\"\n    - no leading or trailing \"-\"\n\n    >>> slugify(\"Hello, World!\")\n    'hello-world'\n    \"\"\"\n    out = []\n    prev_dash = False\n    for ch in text.lower():\n        if ch.isalnum():\n            out.append(ch)\n            prev_dash = False\n        elif not prev_dash:\n            out.append(\"-\")\n            prev_dash = True\n    return \"\".join(out).strip(\"-\")\n"
+    }
+  ],
+  "tests": {
+    "framework": "pytest",
+    "files": [
+      {
+        "path": "tests/test_textutils.py",
+        "content": "from textutils import slugify\n\n\ndef test_simple():\n    assert slugify(\"Hello World\") == \"hello-world\"\n\n\ndef test_punctuation_runs_collapse():\n    assert slugify(\"Hello,   World!!\") == \"hello-world\"\n\n\ndef test_strip_edges():\n    assert slugify(\"  --A--B--  \") == \"a-b\"\n\n\ndef test_digits_kept():\n    assert slugify(\"Python 3.12 Release\") == \"python-3-12-release\"\n\n\ndef test_empty():\n    assert slugify(\"\") == \"\"\n\n\ndef test_only_symbols():\n    assert slugify(\"!!!\") == \"\"\n"
+      }
+    ],
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "timeout_s": 60
+  },
+  "parent_id": null,
+  "tags": [
+    "string",
+    "feature",
+    "golden"
+  ],
+  "source": {
+    "generator": "golden-fixture",
+    "license": "MIT",
+    "author": "forgebench-tests"
+  },
+  "difficulty": null,
+  "metadata": {
+    "golden": {
+      "expected_reference_passes": true,
+      "expected_original_fails": true,
+      "expected_flaky": false,
+      "expected_valid": true,
+      "expected_mutation": "strong",
+      "fixture": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Live-demo profile: < 60 s on a 12-thread laptop with REAL components only (run with --strict), offline, no keys. repo_bug / git_miner verify every candidate by running the repo suite (10-30 s each), so they live in the full profile.",
+  "description": "Live demo: 'add discount codes to a shopping app' + bug-fix and spec tasks -> proof gate -> amplify weak tests -> 1 re-validated variant each -> null/reference/heuristic ladder -> EVIDENCE.md. Offline, < 60 s.",
+  "n_tasks": 8,
+  "seed": 7,
+  "generators": [
+    "repo_feature",
+    "synthetic",
+    "spec"
+  ],
+  "runner": "subprocess",
+  "max_mutants": 6,
+  "reruns": 3,
+  "amplify": true,
+  "amplify_target": 0.8,
+  "amplify_max_tasks": 2,
+  "amplify_max_new_tests": 6,
+  "amplify_time_budget_s": 25,
+  "variants_per_task": 1,
+  "variation_tiers": [
+    "surface",
+    "structural",
+    "semantic"
+  ],
+  "solvers": [
+    "null",
+    "reference",
+    "heuristic"
+  ],
+  "samples": 1,
+  "contamination": true,
+  "irt": true,
+  "memorization": true,
+  "report_card": true,
+  "diversity": true,
+  "workers": 8,
+  "variant_max_mutants": 2
+}

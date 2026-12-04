@@ -1,0 +1,24 @@
+{
+  "module": "strings",
+  "domain": "text",
+  "summary": "String helpers for a design-system CLI",
+  "functions": {
+    "camelToKebab": {
+      "requirements": [
+        {"text": "Converts camelCase and PascalCase names to lowercase kebab-case without a leading dash", "tests": ["camel case becomes kebab case", "pascal case has no leading dash", "single capital letters"]},
+        {"text": "Runs of capitals (acronyms) stay together as one word", "tests": ["acronyms stay together", "letters at the edges of the alphabet"]},
+        {"text": "Digits and lowercase letters are copied unchanged", "tests": ["digits and lowercase are untouched"]}
+      ],
+      "examples": ["camelToKebab('marginBottom')", "camelToKebab('MaxWidth')", "camelToKebab('XMLHttpRequest')", "camelToKebab('userID')", "camelToKebab('h1Title')", "camelToKebab('zIndex')", "camelToKebab('Q')"]
+    },
+    "truncate": {
+      "requirements": [
+        {"text": "Text that fits within max characters is returned unchanged", "tests": ["short text is unchanged"]},
+        {"text": "Longer text is cut so that the result including '...' has at most max characters", "tests": ["long text is cut with ellipsis", "result never exceeds max"]},
+        {"text": "Trailing spaces before the ellipsis are removed", "tests": ["trailing spaces before ellipsis removed"]},
+        {"text": "max below 3 throws RangeError", "tests": ["max below three throws"]}
+      ],
+      "examples": ["truncate('release notes for v2', 12)", "truncate('release notes', 13)", "truncate('release notes', 12)", "truncate('ab   cd', 6)", "truncate('xyz', 3)", "truncate('abcdef', 3)", "truncate('abc', 1)"]
+    }
+  }
+}

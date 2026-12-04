@@ -1,0 +1,65 @@
+{
+  "schema": "forgebench.memorization/v1",
+  "tiers": [
+    "surface"
+  ],
+  "min_pairs": 5,
+  "confidence": 0.95,
+  "n_tasks": 16,
+  "n_originals": 8,
+  "n_variants": 4,
+  "n_pairs": 4,
+  "unpaired_variants": [],
+  "solvers": {
+    "heuristic": {
+      "n_pairs": 4,
+      "pairs_missing_calibration": 0,
+      "ci95": null,
+      "ci_note": "insufficient pairs (n=4 < 5): no confidence interval",
+      "orig_pass_rate": 0.0,
+      "variant_pass_rate": 0.0,
+      "gap": 0.0,
+      "mcnemar": {
+        "b_original_only": 0,
+        "c_variant_only": 0,
+        "p_value": null,
+        "note": "not applicable: no discordant pairs"
+      },
+      "verdict": "insufficient pairs (n=4 < 5): gap shown for transparency only, no claim either way"
+    }
+  },
+  "families": {
+    "synthetic-102363618b": {
+      "original": "synthetic-102363618b",
+      "variants": [
+        "variant-02981de106"
+      ],
+      "flags": []
+    },
+    "synthetic-129aac5e2a": {
+      "original": "synthetic-129aac5e2a",
+      "variants": [
+        "variant-56ec7eab0c"
+      ],
+      "flags": []
+    },
+    "synthetic-205744451e": {
+      "original": "synthetic-205744451e",
+      "variants": [
+        "variant-0d2de05a27"
+      ],
+      "flags": []
+    },
+    "synthetic-4f828a1e31": {
+      "original": "synthetic-4f828a1e31",
+      "variants": [
+        "variant-4bd52a5ba0"
+      ],
+      "flags": []
+    }
+  },
+  "flagged_families": [],
+  "per_task": {},
+  "summary": "4 original/surface-variant pair(s); fewer than 5 pairs per solver, so no confidence interval is reported (insufficient pairs)",
+  "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+}

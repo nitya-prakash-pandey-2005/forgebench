@@ -1,0 +1,115 @@
+{
+  "schema": "forgebench.memorization/v1",
+  "tiers": [
+    "surface"
+  ],
+  "min_pairs": 5,
+  "confidence": 0.95,
+  "n_tasks": 16,
+  "n_originals": 8,
+  "n_variants": 8,
+  "n_pairs": 8,
+  "unpaired_variants": [],
+  "solvers": {
+    "heuristic": {
+      "n_pairs": 8,
+      "pairs_missing_calibration": 0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+      "orig_pass_rate": 0.0,
+      "variant_pass_rate": 0.0,
+      "gap": 0.0,
+      "mcnemar": {
+        "b_original_only": 0,
+        "c_variant_only": 0,
+        "p_value": null,
+        "note": "not applicable: no discordant pairs"
+      },
+      "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+    },
+    "ollama:qwen2.5:7b": {
+      "n_pairs": 8,
+      "pairs_missing_calibration": 0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+      "orig_pass_rate": 0.75,
+      "variant_pass_rate": 0.75,
+      "gap": 0.0,
+      "mcnemar": {
+        "b_original_only": 0,
+        "c_variant_only": 0,
+        "p_value": null,
+        "note": "not applicable: no discordant pairs"
+      },
+      "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+    }
+  },
+  "families": {
+    "synthetic-102363618b": {
+      "original": "synthetic-102363618b",
+      "variants": [
+        "variant-02981de106"
+      ],
+      "flags": []
+    },
+    "synthetic-11ed2da2e0": {
+      "original": "synthetic-11ed2da2e0",
+      "variants": [
+        "variant-6197691e47"
+      ],
+      "flags": []
+    },
+    "synthetic-129aac5e2a": {
+      "original": "synthetic-129aac5e2a",
+      "variants": [
+        "variant-56ec7eab0c"
+      ],
+      "flags": []
+    },
+    "synthetic-3636f86994": {
+      "original": "synthetic-3636f86994",
+      "variants": [
+        "variant-7ef04ce0d3"
+      ],
+      "flags": []
+    },
+    "synthetic-945b9220a2": {
+      "original": "synthetic-945b9220a2",
+      "variants": [
+        "variant-4d07e91880"
+      ],
+      "flags": []
+    },
+    "synthetic-d0ee9abcd6": {
+      "original": "synthetic-d0ee9abcd6",
+      "variants": [
+        "variant-b01ea270b0"
+      ],
+      "flags": []
+    },
+    "synthetic-db2c806a94": {
+      "original": "synthetic-db2c806a94",
+      "variants": [
+        "variant-b0eee92fec"
+      ],
+      "flags": []
+    },
+    "synthetic-db55261f35": {
+      "original": "synthetic-db55261f35",
+      "variants": [
+        "variant-7a3db7a0ed"
+      ],
+      "flags": []
+    }
+  },
+  "flagged_families": [],
+  "per_task": {},
+  "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=8); ollama:qwen2.5:7b: gap +0.00 (95% CI +0.00..+0.00, n=8)",
+  "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+}

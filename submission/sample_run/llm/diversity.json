@@ -1,0 +1,331 @@
+{
+  "n_tasks": 16,
+  "params": {
+    "k": 5,
+    "num_perm": 128,
+    "bands": 32,
+    "near_dup_threshold": 0.8,
+    "max_pairs": 20000,
+    "seed": 0
+  },
+  "lexical_diversity": 0.8651,
+  "lexical_diversity_cross_family": 0.9133,
+  "mean_pairwise_jaccard": 0.1349,
+  "mean_intra_family_jaccard": 0.8098,
+  "pairs_compared": 120,
+  "coverage_entropy": 0.967132,
+  "n_categories": 6,
+  "categories": {
+    "bug_fix|arithmetic|javascript": 2,
+    "bug_fix|comparison|python": 2,
+    "bug_fix|logic|javascript": 2,
+    "bug_fix|type|python": 2,
+    "feature|feature|javascript": 4,
+    "feature|feature|python": 4
+  },
+  "dimension_entropy": {
+    "kind": 1.0,
+    "language": 1.0,
+    "bug_tag": 0.861353,
+    "origin": 1.0,
+    "generator": 1.0,
+    "domain": 0.930628,
+    "tier": 1.0
+  },
+  "dimension_counts": {
+    "kind": {
+      "bug_fix": 8,
+      "feature": 8
+    },
+    "language": {
+      "javascript": 8,
+      "python": 8
+    },
+    "bug_tag": {
+      "arithmetic": 2,
+      "comparison": 2,
+      "feature": 8,
+      "logic": 2,
+      "type": 2
+    },
+    "origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "generator": {
+      "spec": 8,
+      "synthetic": 8
+    },
+    "domain": {
+      "dates": 2,
+      "e-commerce": 6,
+      "money": 2,
+      "pagination": 2,
+      "scheduling": 2,
+      "statistics": 2
+    },
+    "tier": {
+      "base": 8,
+      "surface": 8
+    }
+  },
+  "diversity_score": 0.8366,
+  "near_duplicates": {
+    "threshold": 0.8,
+    "pairs_total": 5,
+    "pairs_cross_family": 0,
+    "pairs_intra_family": 5,
+    "near_dup_rate": 0.0,
+    "strict_threshold": 0.9,
+    "pairs_any_at_strict": 1,
+    "near_dup_rate_any_pair_at_strict": 0.125,
+    "target_rate": 0.05,
+    "meets_target": true,
+    "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+    "examples": [],
+    "intra_family_examples": [
+      {
+        "a": "synthetic-11ed2da2e0",
+        "b": "variant-6197691e47",
+        "jaccard": 0.8496,
+        "same_family": true
+      },
+      {
+        "a": "synthetic-3636f86994",
+        "b": "variant-7ef04ce0d3",
+        "jaccard": 0.9385,
+        "same_family": true
+      },
+      {
+        "a": "synthetic-d0ee9abcd6",
+        "b": "variant-b01ea270b0",
+        "jaccard": 0.8941,
+        "same_family": true
+      },
+      {
+        "a": "synthetic-db2c806a94",
+        "b": "variant-b0eee92fec",
+        "jaccard": 0.8084,
+        "same_family": true
+      },
+      {
+        "a": "synthetic-db55261f35",
+        "b": "variant-7a3db7a0ed",
+        "jaccard": 0.8974,
+        "same_family": true
+      }
+    ]
+  },
+  "exact_duplicates": 0,
+  "families": {
+    "n_families": 8,
+    "mean_size": 2.0,
+    "max_size": 2,
+    "size_histogram": {
+      "2": 8
+    },
+    "multi_tier_families": 0,
+    "multi_tier_rate": 0.0
+  },
+  "variants": {
+    "n_variants": 8,
+    "by_variator": {
+      "paraphrase": 5,
+      "rename": 3
+    },
+    "by_tier": {
+      "surface": 8
+    },
+    "distance_by_tier": {
+      "surface": {
+        "n": 8,
+        "mean": 0.152,
+        "median": 0.0469,
+        "min": 0.0333,
+        "max": 0.371,
+        "stdev": 0.146,
+        "p25": 0.0403,
+        "p75": 0.2979,
+        "histogram": {
+          "0.0-0.1": 5,
+          "0.1-0.2": 0,
+          "0.2-0.3": 1,
+          "0.3-0.4": 2,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      }
+    },
+    "distance_by_variator": {
+      "paraphrase": {
+        "n": 5,
+        "mean": 0.0409,
+        "median": 0.042,
+        "min": 0.0333,
+        "max": 0.0474,
+        "stdev": 0.0057,
+        "p25": 0.0352,
+        "p75": 0.0465,
+        "histogram": {
+          "0.0-0.1": 5,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "rename": {
+        "n": 3,
+        "mean": 0.3372,
+        "median": 0.365,
+        "min": 0.2755,
+        "max": 0.371,
+        "stdev": 0.0437,
+        "p25": 0.3203,
+        "p75": 0.368,
+        "histogram": {
+          "0.0-0.1": 0,
+          "0.1-0.2": 0,
+          "0.2-0.3": 1,
+          "0.3-0.4": 2,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      }
+    },
+    "components_by_tier": {
+      "surface": {
+        "ast": {
+          "n": 8,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "histogram": {
+            "0.0-0.1": 8,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "code": {
+          "n": 8,
+          "mean": 0.2031,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.6338,
+          "stdev": 0.2657,
+          "p25": 0.0,
+          "p75": 0.4808,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 1,
+            "0.5-0.6": 1,
+            "0.6-0.7": 1,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "patch": {
+          "n": 8,
+          "mean": 0.2349,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.7826,
+          "stdev": 0.311,
+          "p25": 0.0,
+          "p75": 0.535,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 2,
+            "0.6-0.7": 0,
+            "0.7-0.8": 1,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "prompt": {
+          "n": 8,
+          "mean": 0.1951,
+          "median": 0.193,
+          "min": 0.1235,
+          "max": 0.2781,
+          "stdev": 0.0499,
+          "p25": 0.1593,
+          "p75": 0.2337,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 4,
+            "0.2-0.3": 4,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "tests": {
+          "n": 8,
+          "mean": 0.1014,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.3714,
+          "stdev": 0.1384,
+          "p25": 0.0,
+          "p75": 0.21,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 1,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      }
+    },
+    "semantic_delta_by_tier": {}
+  },
+  "method": {
+    "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+    "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+    "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+    "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+  }
+}

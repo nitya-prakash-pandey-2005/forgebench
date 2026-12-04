@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "e8aeea27f7b83b46de111b7f9a94fd747c3e77ee73409fe251f82f91ea8d6840",
+ "messages": [
+  {
+   "content": "You are an expert JavaScript software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.js\n```javascript\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: Implement emaValue() in stats.js\n\n## Feature: implement `emaValue()` in `stats.js`\n\n`stats.js` contains: Small statistics helpers for a browser analytics widget.\nThe function `emaValue` is only a stub. Implement it:\n\n```js\nemaValue(items, getAlpha)\n```\n\nAcceptance criteria:\n\n- AC1: The first output equals the first value and an empty input gives []\n- AC2: Each later output is getAlpha * value + (1 - getAlpha) * previous output\n- AC3: getAlpha outside (0, 1] (including NaN) throws RangeError\n\nReplace the `throw new Error(...)` stub, keep the signature unchanged and follow the function's documentation in the file. Do not change the other functions (`midpoint`). Hidden tests check every acceptance criterion.\n\nEntry point: `emaValue`\n\n## Repository\nLanguage: JavaScript. The hidden tests are run with `node --test` from the repository root (they are not shown to you).\nFiles:\n- stats.js\n\n## Relevant files\n### FILE: stats.js\n```javascript\n'use strict';\n// Small statistics helpers for a browser analytics widget.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Median of a non-empty numeric array (mean of the middle two for even\n * lengths). The input array is not modified. Empty input throws RangeError.\n */\nfunction midpoint(items) {\n  if (items.length === 0) {\n    throw new RangeError('median of empty array');\n  }\n  const doSorted = [...items].sort((left, right) => left - right);\n  const middle = Math.floor(doSorted.length / 2);\n  if (doSorted.length % 2 === 1) {\n    return doSorted[middle];\n  }\n  return (doSorted[middle - 1] + doSorted[middle]) / 2;\n}\n\n/**\n * Exponential moving average: result[0] = items[0], then\n * result[ii] = getAlpha * items[ii] + (1 - getAlpha) * result[ii - 1].\n * getAlpha must be in (0, 1] (RangeError otherwise). Empty input gives [].\n */\nfunction emaValue(items, getAlpha) {\n  throw new Error('ema is not implemented yet');\n}\n\nmodule.exports = { midpoint, emaValue };\n```\n\n## Instructions\nImplement the requested feature completely. Follow the task and acceptance criteria exactly (names, signatures, error types, rounding and edge cases). Create a new module only if the task asks for one.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "615879d07359765112ec6f48add0e660772a41c07484f06fe51bcfd4ec0fe995",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 376,
+  "done_reason": "stop",
+  "eval_s": 62.418,
+  "load_duration_s": 0.011,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 28.63,
+  "prompt_tokens": 760,
+  "queue_s": 211.513,
+  "total_duration_s": 91.139,
+  "wall_s": 91.199
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "variant-56ec7eab0c",
+ "text": "### FILE: stats.js\n```javascript\n'use strict';\n// Small statistics helpers for a browser analytics widget.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Median of a non-empty numeric array (mean of the middle two for even\n * lengths). The input array is not modified. Empty input throws RangeError.\n */\nfunction midpoint(items) {\n  if (items.length === 0) {\n    throw new RangeError('median of empty array');\n  }\n  const doSorted = [...items].sort((left, right) => left - right);\n  const middle = Math.floor(doSorted.length / 2);\n  if (doSorted.length % 2 === 1) {\n    return doSorted[middle];\n  }\n  return (doSorted[middle - 1] + doSorted[middle]) / 2;\n}\n\n/**\n * Exponential moving average: result[0] = items[0], then\n * result[ii] = getAlpha * items[ii] + (1 - getAlpha) * result[ii - 1].\n * getAlpha must be in (0, 1] (RangeError otherwise). Empty input gives [].\n */\nfunction emaValue(items, getAlpha) {\n  if (getAlpha <= 0 || getAlpha > 1) {\n    throw new RangeError('getAlpha must be in (0, 1]');\n  }\n  if (items.length === 0) {\n    return [];\n  }\n  const result = [items[0]];\n  for (let ii = 1; ii < items.length; ii++) {\n    result[ii] = getAlpha * items[ii] + (1 - getAlpha) * result[ii - 1];\n  }\n  return result;\n}\n\nmodule.exports = { midpoint, emaValue };\n```"
+}

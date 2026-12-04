@@ -1,0 +1,29 @@
+{
+  "module": "grading",
+  "domain": "education",
+  "summary": "Grade-book calculations for a course-management system",
+  "functions": {
+    "letter_grade": {
+      "requirements": [
+        {"text": "Maps scores to A (>= 90), B (>= 80), C (>= 70), D (>= 60) and F, boundaries inclusive", "tests": ["test_letter_boundaries_inclusive", "test_letter_just_below_boundaries", "test_letter_extremes"]},
+        {"text": "Raises ValueError for scores outside 0..100", "tests": ["test_letter_rejects_out_of_range"]}
+      ],
+      "examples": ["letter_grade(95)", "letter_grade(90)", "letter_grade(85)", "letter_grade(80)", "letter_grade(70)", "letter_grade(65)", "letter_grade(60)", "letter_grade(12)", "letter_grade(101)", "letter_grade(-0.5)"]
+    },
+    "weighted_average": {
+      "requirements": [
+        {"text": "Returns sum(score * weight) / sum(weights) rounded to 2 decimals", "tests": ["test_weighted_average_basic", "test_weighted_average_rounds_to_two_decimals", "test_weighted_average_zero_weight_ignored"]},
+        {"text": "Raises ValueError for mismatched or empty lists, negative weights or a zero weight sum", "tests": ["test_weighted_average_rejects_bad_input"]}
+      ],
+      "examples": ["weighted_average([60, 100], [1, 3])", "weighted_average([88, 92, 79], [2, 2, 1])", "weighted_average([40, 90], [0, 5])", "weighted_average([1], [1, 2])", "weighted_average([10, 20], [5, -1])", "weighted_average([10], [0])"]
+    },
+    "competition_ranks": {
+      "requirements": [
+        {"text": "Ranks names by score, highest first, starting at 1", "tests": ["test_ranks_distinct_scores"]},
+        {"text": "Tied scores share a rank and the following rank is skipped (1224 ranking)", "tests": ["test_ranks_ties_share_and_skip", "test_ranks_tie_in_middle"]},
+        {"text": "Ties are listed alphabetically; an empty dict gives []", "tests": ["test_ranks_all_tied_and_empty", "test_ranks_ties_share_and_skip"]}
+      ],
+      "examples": ["competition_ranks({'zoe': 88, 'max': 92, 'ivy': 75})", "competition_ranks({'zoe': 88, 'max': 88, 'ivy': 75, 'al': 60})", "competition_ranks({'p': 3, 'q': 5, 'r': 5, 's': 1})", "competition_ranks({'b': 2, 'a': 2})", "competition_ranks({})"]
+    }
+  }
+}

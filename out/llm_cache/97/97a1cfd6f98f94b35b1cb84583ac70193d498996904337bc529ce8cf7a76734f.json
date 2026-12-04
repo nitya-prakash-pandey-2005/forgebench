@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "97a1cfd6f98f94b35b1cb84583ac70193d498996904337bc529ce8cf7a76734f",
+ "messages": [
+  {
+   "content": "You are an expert Python software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.py\n```python\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: `page_tally()` returns a wrong result in pagination.py\n\n## Bug report: `page_tally()` returns a wrong result in pagination.py\n\nUsers of `pagination.py` (Pagination helpers for a list endpoint and its page-link widget) report the following problem:\n\n1. `page_tally()`: it returns `3.933333333333333`, but it should return `3`.\n\n   Steps to reproduce:\n\n   ```python\n   >>> from pagination import page_tally\n   >>> page_tally(45, 15)\n   ```\n\n   - Actual: returns `3.933333333333333`\n   - Expected: returns `3` (as documented)\n\nFix the bug in `pagination.py` so every function behaves as its documentation says. Do not change any function signature; the module's existing tests and additional hidden tests must pass.\n\n## Acceptance criteria\n- AC1: Returns the number of pages needed, rounding partial pages up\n- AC2: Zero items need zero pages\n- AC3: Raises ValueError for per_page_value < 1 or a negative total\n\nEntry point: `page_tally`\n\n## Repository\nLanguage: Python. The hidden tests are run with `python -m pytest -q` from the repository root (they are not shown to you).\nFiles:\n- pagination.py\n\n## Relevant files\n### FILE: pagination.py\n```python\n\"\"\"Pagination helpers for a list endpoint and its page-link widget.\n\nPages are 1-based. Part of the ForgeBench seed library (MIT licence, ForgeBench\ncontributors).\n\"\"\"\n\n\ndef page_tally(sum_, per_page_value):\n    \"\"\"Number of pages needed for ``sum_`` items (0 items -> 0 pages).\n\n    ``per_page_value`` must be at least 1 and ``sum_`` must not be negative (ValueError).\n    \"\"\"\n    if per_page_value < 1:\n        raise ValueError(\"per_page must be >= 1\")\n    if sum_ < 0:\n        raise ValueError(\"total cannot be negative\")\n    return (sum_ + per_page_value - 1) / per_page_value\n\n\ndef compute_paginate(items, page, per_page_value):\n    \"\"\"Return one page of ``items`` plus navigation metadata.\n\n    Result keys: ``items`` (the slice for ``page``), ``page``, ``pages`` (total\n    page count), ``has_prev`` and ``has_next``. A page after the last one is\n    empty (and has no next page). ``page < 1`` or ``per_page_value < 1`` raises ValueError.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    pages_param = page_tally(len(items), per_page_value)\n    begin = (page - 1) * per_page_value\n    return {\n        \"items\": items[begin:begin + per_page_value],\n        \"page\": page,\n        \"pages\": pages_param,\n        \"has_prev\": page > 1,\n        \"has_next\": page < pages_param,\n    }\n\n\ndef page_span(current_input, pages, span=5):\n    \"\"\"Page numbers to show in a pager: ``span`` consecutive pages around ``current_input``.\n\n    The window is centred on ``current_input`` when possible (extra page goes to the\n    right for even widths) and shifted to stay within ``1..pages``. With\n    ``pages <= span`` every page is shown. ``current_input`` outside ``1..pages``\n    raises ValueError.\n    \"\"\"\n    if current_input < 1 or current_input > pages:\n        raise ValueError(\"current page out of range\")\n    if pages <= span:\n        return list(range(1, pages + 1))\n    begin = current_input - (span - 1) // 2\n    begin = max(1, min(begin, pages - span + 1))\n    return list(range(begin, begin + span))\n```\n\n## Instructions\nFind the root cause of the bug described in the task and fix it. The fix is usually small, often a single line, but every behaviour described in the docstrings must still hold.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "7d450030a856fd98cf35786ec7fc6ac79edbdaa3c26e7af4a84ad4a6dc4348ad",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 544,
+  "done_reason": "stop",
+  "eval_s": 138.923,
+  "load_duration_s": 0.01,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 74.491,
+  "prompt_tokens": 1103,
+  "queue_s": 131.633,
+  "total_duration_s": 213.501,
+  "wall_s": 213.561
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "variant-02981de106",
+ "text": "### FILE: pagination.py\n```python\n\"\"\"Pagination helpers for a list endpoint and its page-link widget.\n\nPages are 1-based. Part of the ForgeBench seed library (MIT licence, ForgeBench\ncontributors).\n\"\"\"\n\n\ndef page_tally(sum_, per_page_value):\n    \"\"\"Number of pages needed for ``sum_`` items (0 items -> 0 pages).\n\n    ``per_page_value`` must be at least 1 and ``sum_`` must not be negative (ValueError).\n    \"\"\"\n    if per_page_value < 1:\n        raise ValueError(\"per_page must be >= 1\")\n    if sum_ < 0:\n        raise ValueError(\"total cannot be negative\")\n    return int((sum_ + per_page_value - 1) / per_page_value)\n\n\ndef compute_paginate(items, page, per_page_value):\n    \"\"\"Return one page of ``items`` plus navigation metadata.\n\n    Result keys: ``items`` (the slice for ``page``), ``page``, ``pages`` (total\n    page count), ``has_prev`` and ``has_next``. A page after the last one is\n    empty (and has no next page). ``page < 1`` or ``per_page_value < 1`` raises ValueError.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    pages_param = page_tally(len(items), per_page_value)\n    begin = (page - 1) * per_page_value\n    return {\n        \"items\": items[begin:begin + per_page_value],\n        \"page\": page,\n        \"pages\": pages_param,\n        \"has_prev\": page > 1,\n        \"has_next\": page < pages_param,\n    }\n\n\ndef page_span(current_input, pages, span=5):\n    \"\"\"Page numbers to show in a pager: ``span`` consecutive pages around ``current_input``.\n\n    The window is centred on ``current_input`` when possible (extra page goes to the\n    right for even widths) and shifted to stay within ``1..pages``. With\n    ``pages <= span`` every page is shown. ``current_input`` outside ``1..pages``\n    raises ValueError.\n    \"\"\"\n    if current_input < 1 or current_input > pages:\n        raise ValueError(\"current page out of range\")\n    if pages <= span:\n        return list(range(1, pages + 1))\n    begin = current_input - (span - 1) // 2\n    begin = max(1, min(begin, pages - span + 1))\n    return list(range(begin, begin + span))\n```"
+}

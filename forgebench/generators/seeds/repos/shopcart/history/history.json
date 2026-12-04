@@ -1,0 +1,51 @@
+{
+  "format": "forgebench-history/1",
+  "description": "Demo development history of ShopCart (original, MIT). Replayed into a temporary git repository by forgebench.generators.git_miner. Each commit lists text edits (before -> after) and the test functions it adds; earlier states are derived by undoing the commits from the shipped tree.",
+  "initial": {"message": "Initial import of ShopCart 1.3.2", "date": "2025-10-06T09:00:00+00:00"},
+  "commits": [
+    {
+      "message": "docs: say that ShopCart has no dependencies",
+      "date": "2025-10-08T10:15:00+00:00",
+      "edits": [{"file": "README.md", "before": "A small order-management backend for a web shop.", "after": "A small, dependency-free order-management backend for a web shop."}]
+    },
+    {
+      "message": "Fix: customers who reach exactly $500 or $2,000 lifetime spend are not upgraded",
+      "body": "Support ticket: a customer at exactly 500.00 lifetime spend stayed standard.",
+      "date": "2025-10-14T16:40:00+00:00",
+      "edits": [{"file": "shopcart/customers.py", "before": "        if spend > threshold:", "after": "        if spend >= threshold:"}],
+      "adds_tests": {"tests/test_customers.py": ["test_tier_thresholds_are_inclusive"]}
+    },
+    {
+      "message": "Fix typo in README",
+      "date": "2025-10-20T08:05:00+00:00",
+      "edits": [{"file": "README.md", "before": "pluggable tax and shipping polices", "after": "pluggable tax and shipping policies"}]
+    },
+    {
+      "message": "Fix allocate(): the leftover cent of an uneven split lands on the last order line",
+      "body": "Receipts showed 3.33 / 3.33 / 3.34 for a 10.00 discount over three equal lines.",
+      "date": "2025-10-27T11:20:00+00:00",
+      "edits": [{"file": "shopcart/money.py", "before": "key=lambda i: (-(exact[i] - shares[i]), -i))", "after": "key=lambda i: (-(exact[i] - shares[i]), i))"}],
+      "adds_tests": {"tests/test_money.py": ["test_allocate_even_split_gives_leftover_cent_to_first_part", "test_allocate_zero_weights_split_evenly"]}
+    },
+    {
+      "message": "refactor: use the shared tier rank table",
+      "date": "2025-11-03T14:00:00+00:00",
+      "edits": [{"file": "shopcart/customers.py", "before": "        return {Tier.STANDARD: 0, Tier.SILVER: 1, Tier.GOLD: 2}[self]", "after": "        return _TIER_RANK[self]"}]
+    },
+    {
+      "message": "Bug: reserving exactly the remaining stock raises OutOfStockError",
+      "body": "The last 5 headphones could not be sold.",
+      "date": "2025-11-12T09:30:00+00:00",
+      "edits": [{"file": "shopcart/inventory.py", "before": "for sku, quantity in wanted.items() if quantity >= self.available(sku)}", "after": "for sku, quantity in wanted.items() if quantity > self.available(sku)}"}],
+      "adds_tests": {"tests/test_inventory.py": ["test_reserving_exactly_the_available_stock_succeeds"]}
+    },
+    {
+      "message": "chore: release 1.4.0",
+      "date": "2025-11-20T17:00:00+00:00",
+      "edits": [
+        {"file": "shopcart/__init__.py", "before": "__version__ = \"1.3.2\"", "after": "__version__ = \"1.4.0\""},
+        {"file": "pyproject.toml", "before": "version = \"1.3.2\"", "after": "version = \"1.4.0\""}
+      ]
+    }
+  ]
+}

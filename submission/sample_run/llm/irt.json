@@ -1,0 +1,360 @@
+{
+  "model": "rasch-1pl",
+  "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+  "prior_sd": {
+    "ability": 1.5,
+    "difficulty": 1.5
+  },
+  "n_tasks": 16,
+  "n_solvers": 2,
+  "n_responses": 32,
+  "task_difficulty": {
+    "synthetic-102363618b": -0.2595,
+    "synthetic-11ed2da2e0": -0.2595,
+    "synthetic-129aac5e2a": 1.1507,
+    "synthetic-3636f86994": -0.2595,
+    "synthetic-945b9220a2": -0.2595,
+    "synthetic-d0ee9abcd6": -0.2595,
+    "synthetic-db2c806a94": -0.2595,
+    "synthetic-db55261f35": 1.1507,
+    "variant-02981de106": -0.2595,
+    "variant-4d07e91880": -0.2595,
+    "variant-56ec7eab0c": 1.1507,
+    "variant-6197691e47": -0.2595,
+    "variant-7a3db7a0ed": 1.1507,
+    "variant-7ef04ce0d3": -0.2595,
+    "variant-b01ea270b0": -0.2595,
+    "variant-b0eee92fec": -0.2595
+  },
+  "solver_ability": {
+    "heuristic": -2.5934,
+    "ollama:qwen2.5:7b": 1.1041
+  },
+  "task_se": {
+    "synthetic-102363618b": 1.2063,
+    "synthetic-11ed2da2e0": 1.2063,
+    "synthetic-129aac5e2a": 1.1811,
+    "synthetic-3636f86994": 1.2063,
+    "synthetic-945b9220a2": 1.2063,
+    "synthetic-d0ee9abcd6": 1.2063,
+    "synthetic-db2c806a94": 1.2063,
+    "synthetic-db55261f35": 1.1811,
+    "variant-02981de106": 1.2063,
+    "variant-4d07e91880": 1.2063,
+    "variant-56ec7eab0c": 1.1811,
+    "variant-6197691e47": 1.2063,
+    "variant-7a3db7a0ed": 1.1811,
+    "variant-7ef04ce0d3": 1.2063,
+    "variant-b01ea270b0": 1.2063,
+    "variant-b0eee92fec": 1.2063
+  },
+  "solver_se": {
+    "heuristic": 0.8162,
+    "ollama:qwen2.5:7b": 0.5431
+  },
+  "task_fit": {
+    "synthetic-102363618b": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-11ed2da2e0": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-129aac5e2a": {
+      "n": 2,
+      "infit": 0.8773,
+      "outfit": 0.489
+    },
+    "synthetic-3636f86994": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-945b9220a2": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-d0ee9abcd6": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-db2c806a94": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "synthetic-db55261f35": {
+      "n": 2,
+      "infit": 0.8773,
+      "outfit": 0.489
+    },
+    "variant-02981de106": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "variant-4d07e91880": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "variant-56ec7eab0c": {
+      "n": 2,
+      "infit": 0.8773,
+      "outfit": 0.489
+    },
+    "variant-6197691e47": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "variant-7a3db7a0ed": {
+      "n": 2,
+      "infit": 0.8773,
+      "outfit": 0.489
+    },
+    "variant-7ef04ce0d3": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "variant-b01ea270b0": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    },
+    "variant-b0eee92fec": {
+      "n": 2,
+      "infit": 0.203,
+      "outfit": 0.1763
+    }
+  },
+  "solver_fit": {
+    "heuristic": {
+      "n": 16,
+      "infit": 0.0907,
+      "outfit": 0.0786
+    },
+    "ollama:qwen2.5:7b": {
+      "n": 16,
+      "infit": 0.4928,
+      "outfit": 0.4304
+    }
+  },
+  "misfit_tasks": [],
+  "converged": true,
+  "iterations": 12,
+  "log_likelihood": -6.6167,
+  "log_posterior": -9.7388,
+  "separation_reliability": {
+    "tasks": 0.0,
+    "solvers": 0.9297
+  },
+  "solver_expected_vs_observed": {
+    "heuristic": {
+      "observed": 0.0,
+      "expected": 0.072
+    },
+    "ollama:qwen2.5:7b": {
+      "observed": 0.75,
+      "expected": 0.7193
+    }
+  },
+  "wright_map": {
+    "bin_width": 0.5,
+    "range": [
+      -3.0,
+      1.5
+    ],
+    "bins": [
+      {
+        "lo": -3.0,
+        "hi": -2.5,
+        "solvers": [
+          "heuristic"
+        ],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -2.5,
+        "hi": -2.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -2.0,
+        "hi": -1.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -1.5,
+        "hi": -1.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -1.0,
+        "hi": -0.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -0.5,
+        "hi": 0.0,
+        "solvers": [],
+        "n_tasks": 12,
+        "task_ids": [
+          "synthetic-102363618b",
+          "synthetic-11ed2da2e0",
+          "synthetic-3636f86994",
+          "synthetic-945b9220a2",
+          "synthetic-d0ee9abcd6",
+          "synthetic-db2c806a94",
+          "variant-02981de106",
+          "variant-4d07e91880",
+          "variant-6197691e47",
+          "variant-7ef04ce0d3",
+          "variant-b01ea270b0",
+          "variant-b0eee92fec"
+        ]
+      },
+      {
+        "lo": 0.0,
+        "hi": 0.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": 0.5,
+        "hi": 1.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": 1.0,
+        "hi": 1.5,
+        "solvers": [
+          "ollama:qwen2.5:7b"
+        ],
+        "n_tasks": 4,
+        "task_ids": [
+          "synthetic-129aac5e2a",
+          "synthetic-db55261f35",
+          "variant-56ec7eab0c",
+          "variant-7a3db7a0ed"
+        ]
+      }
+    ],
+    "points": {
+      "solvers": [
+        {
+          "name": "heuristic",
+          "theta": -2.5934,
+          "se": 0.8162
+        },
+        {
+          "name": "ollama:qwen2.5:7b",
+          "theta": 1.1041,
+          "se": 0.5431
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "synthetic-102363618b",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-11ed2da2e0",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-3636f86994",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-945b9220a2",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-d0ee9abcd6",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-db2c806a94",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-02981de106",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-4d07e91880",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-6197691e47",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-7ef04ce0d3",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-b01ea270b0",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "variant-b0eee92fec",
+          "b": -0.2595,
+          "se": 1.2063
+        },
+        {
+          "task_id": "synthetic-129aac5e2a",
+          "b": 1.1507,
+          "se": 1.1811
+        },
+        {
+          "task_id": "synthetic-db55261f35",
+          "b": 1.1507,
+          "se": 1.1811
+        },
+        {
+          "task_id": "variant-56ec7eab0c",
+          "b": 1.1507,
+          "se": 1.1811
+        },
+        {
+          "task_id": "variant-7a3db7a0ed",
+          "b": 1.1507,
+          "se": 1.1811
+        }
+      ]
+    }
+  },
+  "notes": [],
+  "controls_included": false
+}

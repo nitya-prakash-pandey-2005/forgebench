@@ -1,0 +1,33 @@
+{
+  "module": "durations",
+  "domain": "time",
+  "summary": "Duration parsing and formatting for a time-tracking and billing app",
+  "functions": {
+    "format_duration": {
+      "requirements": [
+        {"text": "Durations under a minute are shown as '<s>s'", "tests": ["test_format_seconds_only"]},
+        {"text": "Under an hour: '<m>m <ss>s' with two-digit seconds", "tests": ["test_format_minutes"]},
+        {"text": "Otherwise '<h>h <mm>m <ss>s' with uncapped hours", "tests": ["test_format_hours"]},
+        {"text": "Negative input raises ValueError", "tests": ["test_format_rejects_negative"]}
+      ],
+      "examples": ["format_duration(5)", "format_duration(65)", "format_duration(600)", "format_duration(3661)", "format_duration(36000)", "format_duration(-30)"]
+    },
+    "parse_duration": {
+      "requirements": [
+        {"text": "Parses h / m / s parts into a number of seconds", "tests": ["test_parse_single_units", "test_parse_combined"]},
+        {"text": "Ignores whitespace and letter case", "tests": ["test_parse_whitespace_and_case"]},
+        {"text": "Raises ValueError for empty or malformed text", "tests": ["test_parse_rejects_empty_and_garbage"]},
+        {"text": "Each unit appears at most once and in h, m, s order (ValueError otherwise)", "tests": ["test_parse_rejects_repeated_or_out_of_order_units"]}
+      ],
+      "examples": ["parse_duration('2h15m')", "parse_duration('10m 30s')", "parse_duration('4H')", "parse_duration('1h1m1s')", "parse_duration('30s1m')", "parse_duration('7m7m')", "parse_duration('12')", "parse_duration('')"]
+    },
+    "billable_seconds": {
+      "requirements": [
+        {"text": "Rounds tracked seconds up to a multiple of the increment (default 900)", "tests": ["test_billable_rounds_up", "test_billable_custom_increment"]},
+        {"text": "Zero stays zero, but non-zero work is never billed below `minimum`", "tests": ["test_billable_zero_stays_zero", "test_billable_minimum"]},
+        {"text": "A non-positive increment raises ValueError", "tests": ["test_billable_rejects_bad_increment"]}
+      ],
+      "examples": ["billable_seconds(899)", "billable_seconds(1801)", "billable_seconds(1800)", "billable_seconds(301, increment=300)", "billable_seconds(5, minimum=3600)", "billable_seconds(0, minimum=60)", "billable_seconds(5, increment=-60)"]
+    }
+  }
+}

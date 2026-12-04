@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "bac8c8062283b99627b78d4dadaadbe99435e4861fa42cf7949487f7df57d584",
+ "messages": [
+  {
+   "content": "You are an expert Python software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.py\n```python\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: `page_count()` returns a wrong result in pagination.py\n\n## Bug report: `page_count()` returns a wrong result in pagination.py\n\nUsers of `pagination.py` (Pagination helpers for a list endpoint and its page-link widget) report the following problem:\n\n1. `page_count()`: it returns `3.933333333333333`, but it should return `3`.\n\n   Steps to reproduce:\n\n   ```python\n   >>> from pagination import page_count\n   >>> page_count(45, 15)\n   ```\n\n   - Actual: returns `3.933333333333333`\n   - Expected: returns `3` (as documented)\n\nFix the bug in `pagination.py` so every function behaves as its documentation says. Do not change any function signature; the module's existing tests and additional hidden tests must pass.\n\n## Acceptance criteria\n- AC1: Returns the number of pages needed, rounding partial pages up\n- AC2: Zero items need zero pages\n- AC3: Raises ValueError for per_page < 1 or a negative total\n\nEntry point: `page_count`\n\n## Repository\nLanguage: Python. The hidden tests are run with `python -m pytest -q` from the repository root (they are not shown to you).\nFiles:\n- pagination.py\n\n## Relevant files\n### FILE: pagination.py\n```python\n\"\"\"Pagination helpers for a list endpoint and its page-link widget.\n\nPages are 1-based. Part of the ForgeBench seed library (MIT licence, ForgeBench\ncontributors).\n\"\"\"\n\n\ndef page_count(total, per_page):\n    \"\"\"Number of pages needed for ``total`` items (0 items -> 0 pages).\n\n    ``per_page`` must be at least 1 and ``total`` must not be negative (ValueError).\n    \"\"\"\n    if per_page < 1:\n        raise ValueError(\"per_page must be >= 1\")\n    if total < 0:\n        raise ValueError(\"total cannot be negative\")\n    return (total + per_page - 1) / per_page\n\n\ndef paginate(items, page, per_page):\n    \"\"\"Return one page of ``items`` plus navigation metadata.\n\n    Result keys: ``items`` (the slice for ``page``), ``page``, ``pages`` (total\n    page count), ``has_prev`` and ``has_next``. A page after the last one is\n    empty (and has no next page). ``page < 1`` or ``per_page < 1`` raises ValueError.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    pages = page_count(len(items), per_page)\n    start = (page - 1) * per_page\n    return {\n        \"items\": items[start:start + per_page],\n        \"page\": page,\n        \"pages\": pages,\n        \"has_prev\": page > 1,\n        \"has_next\": page < pages,\n    }\n\n\ndef page_window(current, pages, width=5):\n    \"\"\"Page numbers to show in a pager: ``width`` consecutive pages around ``current``.\n\n    The window is centred on ``current`` when possible (extra page goes to the\n    right for even widths) and shifted to stay within ``1..pages``. With\n    ``pages <= width`` every page is shown. ``current`` outside ``1..pages``\n    raises ValueError.\n    \"\"\"\n    if current < 1 or current > pages:\n        raise ValueError(\"current page out of range\")\n    if pages <= width:\n        return list(range(1, pages + 1))\n    start = current - (width - 1) // 2\n    start = max(1, min(start, pages - width + 1))\n    return list(range(start, start + width))\n```\n\n## Instructions\nFind the root cause of the bug described in the task and fix it. The fix is usually small, often a single line, but every behaviour described in the docstrings must still hold.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "3da7984f388f6f71b052d4e22953c986ca4ecfac3992cc4af1424af0a8f75312",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 512,
+  "done_reason": "stop",
+  "eval_s": 119.289,
+  "load_duration_s": 0.011,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 68.06,
+  "prompt_tokens": 1066,
+  "queue_s": 150.258,
+  "total_duration_s": 187.425,
+  "wall_s": 187.464
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "synthetic-102363618b",
+ "text": "### FILE: pagination.py\n```python\n\"\"\"Pagination helpers for a list endpoint and its page-link widget.\n\nPages are 1-based. Part of the ForgeBench seed library (MIT licence, ForgeBench\ncontributors).\n\"\"\"\n\n\ndef page_count(total, per_page):\n    \"\"\"Number of pages needed for ``total`` items (0 items -> 0 pages).\n\n    ``per_page`` must be at least 1 and ``total`` must not be negative (ValueError).\n    \"\"\"\n    if per_page < 1:\n        raise ValueError(\"per_page must be >= 1\")\n    if total < 0:\n        raise ValueError(\"total cannot be negative\")\n    return -(-total // per_page)  # Ceiling division\n\n\ndef paginate(items, page, per_page):\n    \"\"\"Return one page of ``items`` plus navigation metadata.\n\n    Result keys: ``items`` (the slice for ``page``), ``page``, ``pages`` (total\n    page count), ``has_prev`` and ``has_next``. A page after the last one is\n    empty (and has no next page). ``page < 1`` or ``per_page < 1`` raises ValueError.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    pages = page_count(len(items), per_page)\n    start = (page - 1) * per_page\n    return {\n        \"items\": items[start:start + per_page],\n        \"page\": page,\n        \"pages\": pages,\n        \"has_prev\": page > 1,\n        \"has_next\": page < pages,\n    }\n\n\ndef page_window(current, pages, width=5):\n    \"\"\"Page numbers to show in a pager: ``width`` consecutive pages around ``current``.\n\n    The window is centred on ``current`` when possible (extra page goes to the\n    right for even widths) and shifted to stay within ``1..pages``. With\n    ``pages <= width`` every page is shown. ``current`` outside ``1..pages``\n    raises ValueError.\n    \"\"\"\n    if current < 1 or current > pages:\n        raise ValueError(\"current page out of range\")\n    if pages <= width:\n        return list(range(1, pages + 1))\n    start = current - (width - 1) // 2\n    start = max(1, min(start, pages - width + 1))\n    return list(range(start, start + width))\n```"
+}

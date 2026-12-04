@@ -1,0 +1,31 @@
+{
+  "module": "shipping",
+  "domain": "e-commerce",
+  "summary": "Parcel pricing rules for a web shop's checkout",
+  "functions": {
+    "shipping_cost": {
+      "requirements": [
+        {"text": "The first kilogram costs the zone's base price", "tests": ["test_cost_first_kg_is_base_price"]},
+        {"text": "Every additional started kilogram costs the zone's per-kg price", "tests": ["test_cost_started_kilograms", "test_cost_per_zone"]},
+        {"text": "Raises ValueError for a non-positive weight or an unknown zone", "tests": ["test_cost_rejects_bad_weight", "test_cost_rejects_unknown_zone"]}
+      ],
+      "examples": ["shipping_cost(0.5, 'regional')", "shipping_cost(1.5, 'regional')", "shipping_cost(4, 'international')", "shipping_cost(4.2, 'domestic')", "shipping_cost(1, 'international')", "shipping_cost(0, 'regional')", "shipping_cost(2, 'space')"]
+    },
+    "billable_weight": {
+      "requirements": [
+        {"text": "Returns the larger of the actual and the volumetric weight (L*W*H/divisor)", "tests": ["test_billable_actual_weight_wins", "test_billable_volumetric_wins", "test_billable_custom_divisor"]},
+        {"text": "Volumetric weight is rounded up to the next 0.5 kg", "tests": ["test_billable_volumetric_rounds_up_to_half_kg"]},
+        {"text": "Raises ValueError for a non-positive dimension", "tests": ["test_billable_rejects_bad_dimensions"]}
+      ],
+      "examples": ["billable_weight(2, 60, 50, 40)", "billable_weight(30, 60, 50, 40)", "billable_weight(1, 20, 20, 20)", "billable_weight(0.1, 20, 20, 25)", "billable_weight(1, 60, 50, 40, divisor=4000)", "billable_weight(1, 20, 0, 20)"]
+    },
+    "qualifies_for_free_shipping": {
+      "requirements": [
+        {"text": "Domestic orders ship free from 5000 cents, or always for members", "tests": ["test_free_domestic_threshold", "test_free_domestic_members"]},
+        {"text": "Regional orders ship free only for members from 10000 cents", "tests": ["test_free_regional_members_only"]},
+        {"text": "International orders never ship free; unknown zones raise ValueError", "tests": ["test_free_never_international", "test_free_rejects_unknown_zone"]}
+      ],
+      "examples": ["qualifies_for_free_shipping(7500, 'domestic')", "qualifies_for_free_shipping(4000, 'domestic')", "qualifies_for_free_shipping(10, 'domestic', member=True)", "qualifies_for_free_shipping(12000, 'regional', member=True)", "qualifies_for_free_shipping(12000, 'regional')", "qualifies_for_free_shipping(8000, 'regional', member=True)", "qualifies_for_free_shipping(99999, 'international', member=True)", "qualifies_for_free_shipping(10, 'nowhere')"]
+    }
+  }
+}

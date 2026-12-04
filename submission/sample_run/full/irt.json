@@ -1,0 +1,3102 @@
+{
+  "model": "rasch-1pl",
+  "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+  "prior_sd": {
+    "ability": 1.5,
+    "difficulty": 1.5
+  },
+  "n_tasks": 243,
+  "n_solvers": 1,
+  "n_responses": 243,
+  "task_difficulty": {
+    "mined-14904c1996": 0.0692,
+    "mined-2afaf96e1b": 0.0692,
+    "mined-490273d6e1": 0.0692,
+    "mined-abee4db986": 0.0692,
+    "mined-c15e0e182d": 0.0692,
+    "mined-fa1dcad33d": 0.0692,
+    "synthetic-0aaec02221": -1.8499,
+    "synthetic-0c8d9f006c": 0.0692,
+    "synthetic-102363618b": 0.0692,
+    "synthetic-11ed2da2e0": 0.0692,
+    "synthetic-129aac5e2a": 0.0692,
+    "synthetic-13e84d3099": 0.0692,
+    "synthetic-1671cae5c0": 0.0692,
+    "synthetic-193c7f3b02": 0.0692,
+    "synthetic-198c5f9c62": 0.0692,
+    "synthetic-1a4958d55f": 0.0692,
+    "synthetic-205744451e": 0.0692,
+    "synthetic-27780ba987": 0.0692,
+    "synthetic-2e2891fe55": 0.0692,
+    "synthetic-30e402f265": 0.0692,
+    "synthetic-337d044100": 0.0692,
+    "synthetic-33dd641922": 0.0692,
+    "synthetic-3636f86994": 0.0692,
+    "synthetic-3650b49af1": 0.0692,
+    "synthetic-447354cff5": 0.0692,
+    "synthetic-4f828a1e31": 0.0692,
+    "synthetic-534491a917": 0.0692,
+    "synthetic-5ad1b912fe": 0.0692,
+    "synthetic-5e49697231": 0.0692,
+    "synthetic-645e7e2d60": 0.0692,
+    "synthetic-6992694218": 0.0692,
+    "synthetic-6e7dd93494": 0.0692,
+    "synthetic-70f7f4e5e3": 0.0692,
+    "synthetic-79bb1c0367": 0.0692,
+    "synthetic-820129edbd": 0.0692,
+    "synthetic-888cf8259d": 0.0692,
+    "synthetic-939aab6260": 0.0692,
+    "synthetic-945b9220a2": 0.0692,
+    "synthetic-9838d0597a": 0.0692,
+    "synthetic-9de2012808": 0.0692,
+    "synthetic-a7d327758e": 0.0692,
+    "synthetic-b19d55c194": 0.0692,
+    "synthetic-b679d1c474": 0.0692,
+    "synthetic-b9a69015f5": 0.0692,
+    "synthetic-be1268222d": 0.0692,
+    "synthetic-c521f217da": 0.0692,
+    "synthetic-ca10be0e21": 0.0692,
+    "synthetic-cf22e744e0": 0.0692,
+    "synthetic-d021ce5108": 0.0692,
+    "synthetic-d0ee9abcd6": 0.0692,
+    "synthetic-d16dc8d463": 0.0692,
+    "synthetic-d6945c168a": 0.0692,
+    "synthetic-d8c25525cd": 0.0692,
+    "synthetic-db2c806a94": 0.0692,
+    "synthetic-db55261f35": 0.0692,
+    "synthetic-ea058998a1": 0.0692,
+    "synthetic-ea93a0a325": 0.0692,
+    "synthetic-ebca4b556d": 0.0692,
+    "synthetic-ecf0d6406e": 0.0692,
+    "synthetic-f435c08ae2": 0.0692,
+    "synthetic-fbb07bc694": 0.0692,
+    "synthetic-fd01a7c566": 0.0692,
+    "variant-0137d87ead": 0.0692,
+    "variant-02981de106": 0.0692,
+    "variant-0384139286": 0.0692,
+    "variant-086cda6299": 0.0692,
+    "variant-0870b72db8": 0.0692,
+    "variant-09089c5245": -1.8499,
+    "variant-0d2de05a27": 0.0692,
+    "variant-0ed05e7564": 0.0692,
+    "variant-0f9818b379": 0.0692,
+    "variant-10678d1d89": 0.0692,
+    "variant-121e61ec5e": 0.0692,
+    "variant-138901ee0f": 0.0692,
+    "variant-14f990d64e": 0.0692,
+    "variant-17ac93367e": 0.0692,
+    "variant-17ed84cd97": 0.0692,
+    "variant-18666df13e": 0.0692,
+    "variant-1ad00ee8d5": 0.0692,
+    "variant-1d8c2c20b6": 0.0692,
+    "variant-1e91d5b37d": 0.0692,
+    "variant-22017f21b3": 0.0692,
+    "variant-22041980b4": 0.0692,
+    "variant-22f664e97f": 0.0692,
+    "variant-23ab52d5dd": 0.0692,
+    "variant-253d131c69": 0.0692,
+    "variant-2593af4b3d": 0.0692,
+    "variant-262544c208": 0.0692,
+    "variant-26f114cde1": 0.0692,
+    "variant-29ca3070e7": 0.0692,
+    "variant-2b2298b726": 0.0692,
+    "variant-2b3afae3df": 0.0692,
+    "variant-2e605b3932": 0.0692,
+    "variant-2ed8ce369a": 0.0692,
+    "variant-31b423c493": 0.0692,
+    "variant-327ac989b7": 0.0692,
+    "variant-34f2381296": 0.0692,
+    "variant-36954efe8a": 0.0692,
+    "variant-3744a3f6e0": 0.0692,
+    "variant-3750b8d7c4": 0.0692,
+    "variant-375cfa14c8": 0.0692,
+    "variant-37d14c8015": 0.0692,
+    "variant-393fde4c3e": 0.0692,
+    "variant-3cf55527d6": 0.0692,
+    "variant-4040ee00e3": 0.0692,
+    "variant-4627b7d810": 0.0692,
+    "variant-464d9a8e0d": 0.0692,
+    "variant-46ded7ad0b": 0.0692,
+    "variant-473e136b8b": 0.0692,
+    "variant-487318ce21": 0.0692,
+    "variant-4bd52a5ba0": 0.0692,
+    "variant-4c1392c143": 0.0692,
+    "variant-4d07e91880": 0.0692,
+    "variant-4d28b8fa16": 0.0692,
+    "variant-4ddb326092": 0.0692,
+    "variant-5157ec30c1": 0.0692,
+    "variant-542c0e62da": 0.0692,
+    "variant-5555225f7a": 0.0692,
+    "variant-564073ba99": -1.8499,
+    "variant-56ec7eab0c": 0.0692,
+    "variant-57b74312ea": 0.0692,
+    "variant-582f03407b": 0.0692,
+    "variant-5a19d6a5bc": 0.0692,
+    "variant-5a7c6abadb": 0.0692,
+    "variant-5d9ccf1182": 0.0692,
+    "variant-600916eddd": 0.0692,
+    "variant-604de394fc": 0.0692,
+    "variant-61706a0d98": 0.0692,
+    "variant-618d1bf667": 0.0692,
+    "variant-6197691e47": 0.0692,
+    "variant-625732ec44": 0.0692,
+    "variant-6289a24f32": 0.0692,
+    "variant-6450a5ba63": 0.0692,
+    "variant-6502b37713": 0.0692,
+    "variant-6673374022": 0.0692,
+    "variant-672a3df8c9": 0.0692,
+    "variant-6d3b38841a": 0.0692,
+    "variant-6d5c1ad765": 0.0692,
+    "variant-6de0e1cf8f": 0.0692,
+    "variant-6e79183ae4": 0.0692,
+    "variant-6fa9f8163e": 0.0692,
+    "variant-71dc7d64f0": 0.0692,
+    "variant-73b71e5674": 0.0692,
+    "variant-7497df9b82": 0.0692,
+    "variant-74a453462b": -1.8499,
+    "variant-75a2630ea7": 0.0692,
+    "variant-75fa8bbe81": 0.0692,
+    "variant-76161a6853": 0.0692,
+    "variant-773185195b": 0.0692,
+    "variant-7942dbc3b2": 0.0692,
+    "variant-7a3db7a0ed": 0.0692,
+    "variant-7c2c8bbc36": 0.0692,
+    "variant-7eb4038e60": 0.0692,
+    "variant-7ef04ce0d3": 0.0692,
+    "variant-7f7cfe682e": -1.8499,
+    "variant-80790aff9f": 0.0692,
+    "variant-8148492763": 0.0692,
+    "variant-836c82f328": 0.0692,
+    "variant-851d74d5d9": 0.0692,
+    "variant-87e5f1dc2f": 0.0692,
+    "variant-880fd17cbb": 0.0692,
+    "variant-8846839469": 0.0692,
+    "variant-884db4aaf7": 0.0692,
+    "variant-88cd1a542a": 0.0692,
+    "variant-8970388097": 0.0692,
+    "variant-8b9391c26f": 0.0692,
+    "variant-8c45df8032": 0.0692,
+    "variant-8ec8e3949f": 0.0692,
+    "variant-8f09ec7314": 0.0692,
+    "variant-92496dd4aa": 0.0692,
+    "variant-93c48e837a": 0.0692,
+    "variant-95debdc115": 0.0692,
+    "variant-9c1eb7d93e": 0.0692,
+    "variant-9ecfb0d906": 0.0692,
+    "variant-a445c2f86b": 0.0692,
+    "variant-a44ce4a32e": 0.0692,
+    "variant-a5774e1745": 0.0692,
+    "variant-a830a3a0cc": 0.0692,
+    "variant-a90acc5979": 0.0692,
+    "variant-aaeae81eb8": 0.0692,
+    "variant-acc0861005": -1.8499,
+    "variant-adbaacafc1": 0.0692,
+    "variant-af91b39411": 0.0692,
+    "variant-b005c8b989": 0.0692,
+    "variant-b01ea270b0": 0.0692,
+    "variant-b08d2dd443": 0.0692,
+    "variant-b0eee92fec": 0.0692,
+    "variant-b19c3f21e2": 0.0692,
+    "variant-b6f36732b1": 0.0692,
+    "variant-b90d217d2c": 0.0692,
+    "variant-bd215f764e": 0.0692,
+    "variant-bee31c0aee": 0.0692,
+    "variant-c00c567297": 0.0692,
+    "variant-c164c9c118": 0.0692,
+    "variant-c2657d195a": 0.0692,
+    "variant-c326465e92": 0.0692,
+    "variant-c3c0043be0": 0.0692,
+    "variant-c6971fe0ba": 0.0692,
+    "variant-c85a0dc35e": 0.0692,
+    "variant-c9b979fc74": 0.0692,
+    "variant-c9c7bedf15": 0.0692,
+    "variant-cbf3f46082": 0.0692,
+    "variant-ce040d23e8": 0.0692,
+    "variant-cfe7dc0031": 0.0692,
+    "variant-d38e10afe1": 0.0692,
+    "variant-d55af9f777": 0.0692,
+    "variant-d5827bd2e2": 0.0692,
+    "variant-d62ad6e6fd": 0.0692,
+    "variant-d689e0c965": 0.0692,
+    "variant-d6c75687be": 0.0692,
+    "variant-d8b6bb4b89": 0.0692,
+    "variant-da3443cb97": 0.0692,
+    "variant-daabd052c4": 0.0692,
+    "variant-dac7dec6b1": 0.0692,
+    "variant-dae632a5b3": 0.0692,
+    "variant-df1cbc7740": 0.0692,
+    "variant-df72ab3949": 0.0692,
+    "variant-dfe5b5493f": 0.0692,
+    "variant-e1ea061579": 0.0692,
+    "variant-e4c0d21780": 0.0692,
+    "variant-e4ee145909": 0.0692,
+    "variant-e5a90eddee": 0.0692,
+    "variant-e66983e82f": -1.8499,
+    "variant-e838bb72fe": 0.0692,
+    "variant-eabc100c5d": 0.0692,
+    "variant-ee5512d26e": 0.0692,
+    "variant-ee79883f02": 0.0692,
+    "variant-eeefd48d73": 0.0692,
+    "variant-ef25cbfbb9": 0.0692,
+    "variant-f1cba2996f": 0.0692,
+    "variant-f22bea059b": 0.0692,
+    "variant-f35c97b1fe": 0.0692,
+    "variant-f5b36ade75": 0.0692,
+    "variant-f6169c6aa2": 0.0692,
+    "variant-f6aa576d4e": 0.0692,
+    "variant-f840fa2e34": 0.0692,
+    "variant-f925bed0b5": 0.0692,
+    "variant-fa2f847eda": 0.0692,
+    "variant-fdaf9655f3": 0.0692,
+    "variant-fe30e31c2f": 0.0692,
+    "variant-fea16d4e85": 0.0692,
+    "variant-ff3ced74da": 0.0692,
+    "variant-ffb689522a": 0.0692
+  },
+  "solver_ability": {
+    "heuristic": -3.3813
+  },
+  "task_se": {
+    "mined-14904c1996": 1.4521,
+    "mined-2afaf96e1b": 1.4521,
+    "mined-490273d6e1": 1.4521,
+    "mined-abee4db986": 1.4521,
+    "mined-c15e0e182d": 1.4521,
+    "mined-fa1dcad33d": 1.4521,
+    "synthetic-0aaec02221": 1.3012,
+    "synthetic-0c8d9f006c": 1.4521,
+    "synthetic-102363618b": 1.4521,
+    "synthetic-11ed2da2e0": 1.4521,
+    "synthetic-129aac5e2a": 1.4521,
+    "synthetic-13e84d3099": 1.4521,
+    "synthetic-1671cae5c0": 1.4521,
+    "synthetic-193c7f3b02": 1.4521,
+    "synthetic-198c5f9c62": 1.4521,
+    "synthetic-1a4958d55f": 1.4521,
+    "synthetic-205744451e": 1.4521,
+    "synthetic-27780ba987": 1.4521,
+    "synthetic-2e2891fe55": 1.4521,
+    "synthetic-30e402f265": 1.4521,
+    "synthetic-337d044100": 1.4521,
+    "synthetic-33dd641922": 1.4521,
+    "synthetic-3636f86994": 1.4521,
+    "synthetic-3650b49af1": 1.4521,
+    "synthetic-447354cff5": 1.4521,
+    "synthetic-4f828a1e31": 1.4521,
+    "synthetic-534491a917": 1.4521,
+    "synthetic-5ad1b912fe": 1.4521,
+    "synthetic-5e49697231": 1.4521,
+    "synthetic-645e7e2d60": 1.4521,
+    "synthetic-6992694218": 1.4521,
+    "synthetic-6e7dd93494": 1.4521,
+    "synthetic-70f7f4e5e3": 1.4521,
+    "synthetic-79bb1c0367": 1.4521,
+    "synthetic-820129edbd": 1.4521,
+    "synthetic-888cf8259d": 1.4521,
+    "synthetic-939aab6260": 1.4521,
+    "synthetic-945b9220a2": 1.4521,
+    "synthetic-9838d0597a": 1.4521,
+    "synthetic-9de2012808": 1.4521,
+    "synthetic-a7d327758e": 1.4521,
+    "synthetic-b19d55c194": 1.4521,
+    "synthetic-b679d1c474": 1.4521,
+    "synthetic-b9a69015f5": 1.4521,
+    "synthetic-be1268222d": 1.4521,
+    "synthetic-c521f217da": 1.4521,
+    "synthetic-ca10be0e21": 1.4521,
+    "synthetic-cf22e744e0": 1.4521,
+    "synthetic-d021ce5108": 1.4521,
+    "synthetic-d0ee9abcd6": 1.4521,
+    "synthetic-d16dc8d463": 1.4521,
+    "synthetic-d6945c168a": 1.4521,
+    "synthetic-d8c25525cd": 1.4521,
+    "synthetic-db2c806a94": 1.4521,
+    "synthetic-db55261f35": 1.4521,
+    "synthetic-ea058998a1": 1.4521,
+    "synthetic-ea93a0a325": 1.4521,
+    "synthetic-ebca4b556d": 1.4521,
+    "synthetic-ecf0d6406e": 1.4521,
+    "synthetic-f435c08ae2": 1.4521,
+    "synthetic-fbb07bc694": 1.4521,
+    "synthetic-fd01a7c566": 1.4521,
+    "variant-0137d87ead": 1.4521,
+    "variant-02981de106": 1.4521,
+    "variant-0384139286": 1.4521,
+    "variant-086cda6299": 1.4521,
+    "variant-0870b72db8": 1.4521,
+    "variant-09089c5245": 1.3012,
+    "variant-0d2de05a27": 1.4521,
+    "variant-0ed05e7564": 1.4521,
+    "variant-0f9818b379": 1.4521,
+    "variant-10678d1d89": 1.4521,
+    "variant-121e61ec5e": 1.4521,
+    "variant-138901ee0f": 1.4521,
+    "variant-14f990d64e": 1.4521,
+    "variant-17ac93367e": 1.4521,
+    "variant-17ed84cd97": 1.4521,
+    "variant-18666df13e": 1.4521,
+    "variant-1ad00ee8d5": 1.4521,
+    "variant-1d8c2c20b6": 1.4521,
+    "variant-1e91d5b37d": 1.4521,
+    "variant-22017f21b3": 1.4521,
+    "variant-22041980b4": 1.4521,
+    "variant-22f664e97f": 1.4521,
+    "variant-23ab52d5dd": 1.4521,
+    "variant-253d131c69": 1.4521,
+    "variant-2593af4b3d": 1.4521,
+    "variant-262544c208": 1.4521,
+    "variant-26f114cde1": 1.4521,
+    "variant-29ca3070e7": 1.4521,
+    "variant-2b2298b726": 1.4521,
+    "variant-2b3afae3df": 1.4521,
+    "variant-2e605b3932": 1.4521,
+    "variant-2ed8ce369a": 1.4521,
+    "variant-31b423c493": 1.4521,
+    "variant-327ac989b7": 1.4521,
+    "variant-34f2381296": 1.4521,
+    "variant-36954efe8a": 1.4521,
+    "variant-3744a3f6e0": 1.4521,
+    "variant-3750b8d7c4": 1.4521,
+    "variant-375cfa14c8": 1.4521,
+    "variant-37d14c8015": 1.4521,
+    "variant-393fde4c3e": 1.4521,
+    "variant-3cf55527d6": 1.4521,
+    "variant-4040ee00e3": 1.4521,
+    "variant-4627b7d810": 1.4521,
+    "variant-464d9a8e0d": 1.4521,
+    "variant-46ded7ad0b": 1.4521,
+    "variant-473e136b8b": 1.4521,
+    "variant-487318ce21": 1.4521,
+    "variant-4bd52a5ba0": 1.4521,
+    "variant-4c1392c143": 1.4521,
+    "variant-4d07e91880": 1.4521,
+    "variant-4d28b8fa16": 1.4521,
+    "variant-4ddb326092": 1.4521,
+    "variant-5157ec30c1": 1.4521,
+    "variant-542c0e62da": 1.4521,
+    "variant-5555225f7a": 1.4521,
+    "variant-564073ba99": 1.3012,
+    "variant-56ec7eab0c": 1.4521,
+    "variant-57b74312ea": 1.4521,
+    "variant-582f03407b": 1.4521,
+    "variant-5a19d6a5bc": 1.4521,
+    "variant-5a7c6abadb": 1.4521,
+    "variant-5d9ccf1182": 1.4521,
+    "variant-600916eddd": 1.4521,
+    "variant-604de394fc": 1.4521,
+    "variant-61706a0d98": 1.4521,
+    "variant-618d1bf667": 1.4521,
+    "variant-6197691e47": 1.4521,
+    "variant-625732ec44": 1.4521,
+    "variant-6289a24f32": 1.4521,
+    "variant-6450a5ba63": 1.4521,
+    "variant-6502b37713": 1.4521,
+    "variant-6673374022": 1.4521,
+    "variant-672a3df8c9": 1.4521,
+    "variant-6d3b38841a": 1.4521,
+    "variant-6d5c1ad765": 1.4521,
+    "variant-6de0e1cf8f": 1.4521,
+    "variant-6e79183ae4": 1.4521,
+    "variant-6fa9f8163e": 1.4521,
+    "variant-71dc7d64f0": 1.4521,
+    "variant-73b71e5674": 1.4521,
+    "variant-7497df9b82": 1.4521,
+    "variant-74a453462b": 1.3012,
+    "variant-75a2630ea7": 1.4521,
+    "variant-75fa8bbe81": 1.4521,
+    "variant-76161a6853": 1.4521,
+    "variant-773185195b": 1.4521,
+    "variant-7942dbc3b2": 1.4521,
+    "variant-7a3db7a0ed": 1.4521,
+    "variant-7c2c8bbc36": 1.4521,
+    "variant-7eb4038e60": 1.4521,
+    "variant-7ef04ce0d3": 1.4521,
+    "variant-7f7cfe682e": 1.3012,
+    "variant-80790aff9f": 1.4521,
+    "variant-8148492763": 1.4521,
+    "variant-836c82f328": 1.4521,
+    "variant-851d74d5d9": 1.4521,
+    "variant-87e5f1dc2f": 1.4521,
+    "variant-880fd17cbb": 1.4521,
+    "variant-8846839469": 1.4521,
+    "variant-884db4aaf7": 1.4521,
+    "variant-88cd1a542a": 1.4521,
+    "variant-8970388097": 1.4521,
+    "variant-8b9391c26f": 1.4521,
+    "variant-8c45df8032": 1.4521,
+    "variant-8ec8e3949f": 1.4521,
+    "variant-8f09ec7314": 1.4521,
+    "variant-92496dd4aa": 1.4521,
+    "variant-93c48e837a": 1.4521,
+    "variant-95debdc115": 1.4521,
+    "variant-9c1eb7d93e": 1.4521,
+    "variant-9ecfb0d906": 1.4521,
+    "variant-a445c2f86b": 1.4521,
+    "variant-a44ce4a32e": 1.4521,
+    "variant-a5774e1745": 1.4521,
+    "variant-a830a3a0cc": 1.4521,
+    "variant-a90acc5979": 1.4521,
+    "variant-aaeae81eb8": 1.4521,
+    "variant-acc0861005": 1.3012,
+    "variant-adbaacafc1": 1.4521,
+    "variant-af91b39411": 1.4521,
+    "variant-b005c8b989": 1.4521,
+    "variant-b01ea270b0": 1.4521,
+    "variant-b08d2dd443": 1.4521,
+    "variant-b0eee92fec": 1.4521,
+    "variant-b19c3f21e2": 1.4521,
+    "variant-b6f36732b1": 1.4521,
+    "variant-b90d217d2c": 1.4521,
+    "variant-bd215f764e": 1.4521,
+    "variant-bee31c0aee": 1.4521,
+    "variant-c00c567297": 1.4521,
+    "variant-c164c9c118": 1.4521,
+    "variant-c2657d195a": 1.4521,
+    "variant-c326465e92": 1.4521,
+    "variant-c3c0043be0": 1.4521,
+    "variant-c6971fe0ba": 1.4521,
+    "variant-c85a0dc35e": 1.4521,
+    "variant-c9b979fc74": 1.4521,
+    "variant-c9c7bedf15": 1.4521,
+    "variant-cbf3f46082": 1.4521,
+    "variant-ce040d23e8": 1.4521,
+    "variant-cfe7dc0031": 1.4521,
+    "variant-d38e10afe1": 1.4521,
+    "variant-d55af9f777": 1.4521,
+    "variant-d5827bd2e2": 1.4521,
+    "variant-d62ad6e6fd": 1.4521,
+    "variant-d689e0c965": 1.4521,
+    "variant-d6c75687be": 1.4521,
+    "variant-d8b6bb4b89": 1.4521,
+    "variant-da3443cb97": 1.4521,
+    "variant-daabd052c4": 1.4521,
+    "variant-dac7dec6b1": 1.4521,
+    "variant-dae632a5b3": 1.4521,
+    "variant-df1cbc7740": 1.4521,
+    "variant-df72ab3949": 1.4521,
+    "variant-dfe5b5493f": 1.4521,
+    "variant-e1ea061579": 1.4521,
+    "variant-e4c0d21780": 1.4521,
+    "variant-e4ee145909": 1.4521,
+    "variant-e5a90eddee": 1.4521,
+    "variant-e66983e82f": 1.3012,
+    "variant-e838bb72fe": 1.4521,
+    "variant-eabc100c5d": 1.4521,
+    "variant-ee5512d26e": 1.4521,
+    "variant-ee79883f02": 1.4521,
+    "variant-eeefd48d73": 1.4521,
+    "variant-ef25cbfbb9": 1.4521,
+    "variant-f1cba2996f": 1.4521,
+    "variant-f22bea059b": 1.4521,
+    "variant-f35c97b1fe": 1.4521,
+    "variant-f5b36ade75": 1.4521,
+    "variant-f6169c6aa2": 1.4521,
+    "variant-f6aa576d4e": 1.4521,
+    "variant-f840fa2e34": 1.4521,
+    "variant-f925bed0b5": 1.4521,
+    "variant-fa2f847eda": 1.4521,
+    "variant-fdaf9655f3": 1.4521,
+    "variant-fe30e31c2f": 1.4521,
+    "variant-fea16d4e85": 1.4521,
+    "variant-ff3ced74da": 1.4521,
+    "variant-ffb689522a": 1.4521
+  },
+  "solver_se": {
+    "heuristic": 0.3429
+  },
+  "task_fit": {
+    "mined-14904c1996": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "mined-2afaf96e1b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "mined-490273d6e1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "mined-abee4db986": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "mined-c15e0e182d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "mined-fa1dcad33d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-0aaec02221": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-0c8d9f006c": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-102363618b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-11ed2da2e0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-129aac5e2a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-13e84d3099": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-1671cae5c0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-193c7f3b02": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-198c5f9c62": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-1a4958d55f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-205744451e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-27780ba987": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-2e2891fe55": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-30e402f265": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-337d044100": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-33dd641922": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-3636f86994": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-3650b49af1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-447354cff5": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-4f828a1e31": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-534491a917": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-5ad1b912fe": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-5e49697231": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-645e7e2d60": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-6992694218": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-6e7dd93494": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-70f7f4e5e3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-79bb1c0367": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-820129edbd": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-888cf8259d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-939aab6260": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-945b9220a2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-9838d0597a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-9de2012808": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-a7d327758e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-b19d55c194": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-b679d1c474": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-b9a69015f5": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-be1268222d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-c521f217da": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-ca10be0e21": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-cf22e744e0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d021ce5108": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d0ee9abcd6": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d16dc8d463": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d6945c168a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d8c25525cd": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-db2c806a94": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-db55261f35": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-ea058998a1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-ea93a0a325": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-ebca4b556d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-ecf0d6406e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-f435c08ae2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-fbb07bc694": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-fd01a7c566": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0137d87ead": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-02981de106": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0384139286": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-086cda6299": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0870b72db8": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-09089c5245": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0d2de05a27": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0ed05e7564": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0f9818b379": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-10678d1d89": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-121e61ec5e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-138901ee0f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-14f990d64e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-17ac93367e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-17ed84cd97": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-18666df13e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-1ad00ee8d5": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-1d8c2c20b6": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-1e91d5b37d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-22017f21b3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-22041980b4": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-22f664e97f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-23ab52d5dd": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-253d131c69": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-2593af4b3d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-262544c208": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-26f114cde1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-29ca3070e7": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-2b2298b726": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-2b3afae3df": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-2e605b3932": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-2ed8ce369a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-31b423c493": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-327ac989b7": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-34f2381296": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-36954efe8a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-3744a3f6e0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-3750b8d7c4": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-375cfa14c8": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-37d14c8015": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-393fde4c3e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-3cf55527d6": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4040ee00e3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4627b7d810": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-464d9a8e0d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-46ded7ad0b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-473e136b8b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-487318ce21": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4bd52a5ba0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4c1392c143": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4d07e91880": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4d28b8fa16": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4ddb326092": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-5157ec30c1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-542c0e62da": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-5555225f7a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-564073ba99": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-56ec7eab0c": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-57b74312ea": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-582f03407b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-5a19d6a5bc": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-5a7c6abadb": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-5d9ccf1182": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-600916eddd": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-604de394fc": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-61706a0d98": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-618d1bf667": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6197691e47": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-625732ec44": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6289a24f32": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6450a5ba63": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6502b37713": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6673374022": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-672a3df8c9": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6d3b38841a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6d5c1ad765": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6de0e1cf8f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6e79183ae4": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-6fa9f8163e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-71dc7d64f0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-73b71e5674": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7497df9b82": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-74a453462b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-75a2630ea7": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-75fa8bbe81": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-76161a6853": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-773185195b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7942dbc3b2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7a3db7a0ed": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7c2c8bbc36": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7eb4038e60": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7ef04ce0d3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-7f7cfe682e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-80790aff9f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8148492763": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-836c82f328": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-851d74d5d9": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-87e5f1dc2f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-880fd17cbb": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8846839469": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-884db4aaf7": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-88cd1a542a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8970388097": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8b9391c26f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8c45df8032": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8ec8e3949f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-8f09ec7314": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-92496dd4aa": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-93c48e837a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-95debdc115": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-9c1eb7d93e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-9ecfb0d906": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a445c2f86b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a44ce4a32e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a5774e1745": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a830a3a0cc": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a90acc5979": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-aaeae81eb8": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-acc0861005": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-adbaacafc1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-af91b39411": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b005c8b989": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b01ea270b0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b08d2dd443": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b0eee92fec": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b19c3f21e2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b6f36732b1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-b90d217d2c": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-bd215f764e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-bee31c0aee": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c00c567297": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c164c9c118": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c2657d195a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c326465e92": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c3c0043be0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c6971fe0ba": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c85a0dc35e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c9b979fc74": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-c9c7bedf15": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-cbf3f46082": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ce040d23e8": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-cfe7dc0031": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d38e10afe1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d55af9f777": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d5827bd2e2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d62ad6e6fd": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d689e0c965": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d6c75687be": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-d8b6bb4b89": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-da3443cb97": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-daabd052c4": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-dac7dec6b1": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-dae632a5b3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-df1cbc7740": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-df72ab3949": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-dfe5b5493f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e1ea061579": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e4c0d21780": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e4ee145909": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e5a90eddee": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e66983e82f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-e838bb72fe": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-eabc100c5d": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ee5512d26e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ee79883f02": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-eeefd48d73": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ef25cbfbb9": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f1cba2996f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f22bea059b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f35c97b1fe": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f5b36ade75": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f6169c6aa2": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f6aa576d4e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f840fa2e34": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f925bed0b5": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-fa2f847eda": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-fdaf9655f3": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-fe30e31c2f": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-fea16d4e85": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ff3ced74da": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-ffb689522a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    }
+  },
+  "solver_fit": {
+    "heuristic": {
+      "n": 243,
+      "infit": 0.6149,
+      "outfit": 0.164
+    }
+  },
+  "misfit_tasks": [],
+  "converged": true,
+  "iterations": 9,
+  "log_likelihood": -19.4618,
+  "log_posterior": -27.5771,
+  "separation_reliability": {
+    "tasks": 0.0,
+    "solvers": null
+  },
+  "solver_expected_vs_observed": {
+    "heuristic": {
+      "observed": 0.0288,
+      "expected": 0.035
+    }
+  },
+  "wright_map": {
+    "bin_width": 0.5,
+    "range": [
+      -3.5,
+      0.5
+    ],
+    "bins": [
+      {
+        "lo": -3.5,
+        "hi": -3.0,
+        "solvers": [
+          "heuristic"
+        ],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -3.0,
+        "hi": -2.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -2.5,
+        "hi": -2.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -2.0,
+        "hi": -1.5,
+        "solvers": [],
+        "n_tasks": 7,
+        "task_ids": [
+          "synthetic-0aaec02221",
+          "variant-09089c5245",
+          "variant-564073ba99",
+          "variant-74a453462b",
+          "variant-7f7cfe682e",
+          "variant-acc0861005",
+          "variant-e66983e82f"
+        ]
+      },
+      {
+        "lo": -1.5,
+        "hi": -1.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -1.0,
+        "hi": -0.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -0.5,
+        "hi": 0.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": 0.0,
+        "hi": 0.5,
+        "solvers": [],
+        "n_tasks": 236,
+        "task_ids": [
+          "mined-14904c1996",
+          "mined-2afaf96e1b",
+          "mined-490273d6e1",
+          "mined-abee4db986",
+          "mined-c15e0e182d",
+          "mined-fa1dcad33d",
+          "synthetic-0c8d9f006c",
+          "synthetic-102363618b",
+          "synthetic-11ed2da2e0",
+          "synthetic-129aac5e2a",
+          "synthetic-13e84d3099",
+          "synthetic-1671cae5c0",
+          "synthetic-193c7f3b02",
+          "synthetic-198c5f9c62",
+          "synthetic-1a4958d55f",
+          "synthetic-205744451e",
+          "synthetic-27780ba987",
+          "synthetic-2e2891fe55",
+          "synthetic-30e402f265",
+          "synthetic-337d044100",
+          "synthetic-33dd641922",
+          "synthetic-3636f86994",
+          "synthetic-3650b49af1",
+          "synthetic-447354cff5",
+          "synthetic-4f828a1e31",
+          "synthetic-534491a917",
+          "synthetic-5ad1b912fe",
+          "synthetic-5e49697231",
+          "synthetic-645e7e2d60",
+          "synthetic-6992694218",
+          "synthetic-6e7dd93494",
+          "synthetic-70f7f4e5e3",
+          "synthetic-79bb1c0367",
+          "synthetic-820129edbd",
+          "synthetic-888cf8259d",
+          "synthetic-939aab6260",
+          "synthetic-945b9220a2",
+          "synthetic-9838d0597a",
+          "synthetic-9de2012808",
+          "synthetic-a7d327758e",
+          "synthetic-b19d55c194",
+          "synthetic-b679d1c474",
+          "synthetic-b9a69015f5",
+          "synthetic-be1268222d",
+          "synthetic-c521f217da",
+          "synthetic-ca10be0e21",
+          "synthetic-cf22e744e0",
+          "synthetic-d021ce5108",
+          "synthetic-d0ee9abcd6",
+          "synthetic-d16dc8d463"
+        ]
+      }
+    ],
+    "points": {
+      "solvers": [
+        {
+          "name": "heuristic",
+          "theta": -3.3813,
+          "se": 0.3429
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "synthetic-0aaec02221",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-09089c5245",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-564073ba99",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-74a453462b",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-7f7cfe682e",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-acc0861005",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "variant-e66983e82f",
+          "b": -1.8499,
+          "se": 1.3012
+        },
+        {
+          "task_id": "mined-14904c1996",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "mined-2afaf96e1b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "mined-490273d6e1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "mined-abee4db986",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "mined-c15e0e182d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "mined-fa1dcad33d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-0c8d9f006c",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-102363618b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-11ed2da2e0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-129aac5e2a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-13e84d3099",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-1671cae5c0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-193c7f3b02",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-198c5f9c62",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-1a4958d55f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-205744451e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-27780ba987",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-2e2891fe55",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-30e402f265",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-337d044100",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-33dd641922",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-3636f86994",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-3650b49af1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-447354cff5",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-4f828a1e31",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-534491a917",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-5ad1b912fe",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-5e49697231",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-645e7e2d60",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-6992694218",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-6e7dd93494",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-70f7f4e5e3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-79bb1c0367",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-820129edbd",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-888cf8259d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-939aab6260",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-945b9220a2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-9838d0597a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-9de2012808",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-a7d327758e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-b19d55c194",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-b679d1c474",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-b9a69015f5",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-be1268222d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-c521f217da",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-ca10be0e21",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-cf22e744e0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-d021ce5108",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-d0ee9abcd6",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-d16dc8d463",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-d6945c168a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-d8c25525cd",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-db2c806a94",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-db55261f35",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-ea058998a1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-ea93a0a325",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-ebca4b556d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-ecf0d6406e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-f435c08ae2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-fbb07bc694",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "synthetic-fd01a7c566",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0137d87ead",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-02981de106",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0384139286",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-086cda6299",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0870b72db8",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0d2de05a27",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0ed05e7564",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-0f9818b379",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-10678d1d89",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-121e61ec5e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-138901ee0f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-14f990d64e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-17ac93367e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-17ed84cd97",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-18666df13e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-1ad00ee8d5",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-1d8c2c20b6",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-1e91d5b37d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-22017f21b3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-22041980b4",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-22f664e97f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-23ab52d5dd",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-253d131c69",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-2593af4b3d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-262544c208",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-26f114cde1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-29ca3070e7",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-2b2298b726",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-2b3afae3df",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-2e605b3932",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-2ed8ce369a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-31b423c493",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-327ac989b7",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-34f2381296",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-36954efe8a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-3744a3f6e0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-3750b8d7c4",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-375cfa14c8",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-37d14c8015",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-393fde4c3e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-3cf55527d6",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4040ee00e3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4627b7d810",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-464d9a8e0d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-46ded7ad0b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-473e136b8b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-487318ce21",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4bd52a5ba0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4c1392c143",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4d07e91880",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4d28b8fa16",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-4ddb326092",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-5157ec30c1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-542c0e62da",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-5555225f7a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-56ec7eab0c",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-57b74312ea",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-582f03407b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-5a19d6a5bc",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-5a7c6abadb",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-5d9ccf1182",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-600916eddd",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-604de394fc",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-61706a0d98",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-618d1bf667",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6197691e47",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-625732ec44",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6289a24f32",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6450a5ba63",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6502b37713",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6673374022",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-672a3df8c9",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6d3b38841a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6d5c1ad765",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6de0e1cf8f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6e79183ae4",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-6fa9f8163e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-71dc7d64f0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-73b71e5674",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7497df9b82",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-75a2630ea7",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-75fa8bbe81",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-76161a6853",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-773185195b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7942dbc3b2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7a3db7a0ed",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7c2c8bbc36",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7eb4038e60",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-7ef04ce0d3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-80790aff9f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8148492763",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-836c82f328",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-851d74d5d9",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-87e5f1dc2f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-880fd17cbb",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8846839469",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-884db4aaf7",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-88cd1a542a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8970388097",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8b9391c26f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8c45df8032",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8ec8e3949f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-8f09ec7314",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-92496dd4aa",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-93c48e837a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-95debdc115",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-9c1eb7d93e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-9ecfb0d906",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-a445c2f86b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-a44ce4a32e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-a5774e1745",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-a830a3a0cc",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-a90acc5979",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-aaeae81eb8",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-adbaacafc1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-af91b39411",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b005c8b989",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b01ea270b0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b08d2dd443",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b0eee92fec",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b19c3f21e2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b6f36732b1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-b90d217d2c",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-bd215f764e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-bee31c0aee",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c00c567297",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c164c9c118",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c2657d195a",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c326465e92",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c3c0043be0",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c6971fe0ba",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c85a0dc35e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c9b979fc74",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-c9c7bedf15",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-cbf3f46082",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ce040d23e8",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-cfe7dc0031",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d38e10afe1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d55af9f777",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d5827bd2e2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d62ad6e6fd",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d689e0c965",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d6c75687be",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-d8b6bb4b89",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-da3443cb97",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-daabd052c4",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-dac7dec6b1",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-dae632a5b3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-df1cbc7740",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-df72ab3949",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-dfe5b5493f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-e1ea061579",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-e4c0d21780",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-e4ee145909",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-e5a90eddee",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-e838bb72fe",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-eabc100c5d",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ee5512d26e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ee79883f02",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-eeefd48d73",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ef25cbfbb9",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f1cba2996f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f22bea059b",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f35c97b1fe",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f5b36ade75",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f6169c6aa2",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f6aa576d4e",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f840fa2e34",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-f925bed0b5",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-fa2f847eda",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-fdaf9655f3",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-fe30e31c2f",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-fea16d4e85",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ff3ced74da",
+          "b": 0.0692,
+          "se": 1.4521
+        },
+        {
+          "task_id": "variant-ffb689522a",
+          "b": 0.0692,
+          "se": 1.4521
+        }
+      ]
+    }
+  },
+  "notes": [
+    "fewer than 2 graded solvers: difficulties only re-express pass rates (priors dominate)"
+  ],
+  "controls_included": false
+}

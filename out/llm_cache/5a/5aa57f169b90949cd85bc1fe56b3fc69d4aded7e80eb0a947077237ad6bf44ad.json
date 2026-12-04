@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "5aa57f169b90949cd85bc1fe56b3fc69d4aded7e80eb0a947077237ad6bf44ad",
+ "messages": [
+  {
+   "content": "You are an expert Python software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.py\n```python\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: Implement free_slots() in intervals.py\n\n## Feature: provide `free_slots()` in `intervals.py`\n\n`intervals.py` contains: Interval arithmetic for a meeting-room calendar.\nThe function `free_slots` is only a stub. Write it:\n\n```python\nfree_slots(busy, day_start, day_end, min_length=1)\n```\n\nAcceptance criteria:\n\n- AC1: Returns the gaps between busy intervals within [day_start, day_end] in time order\n- AC2: Busy intervals are merged and clipped to the day first\n- AC3: Only gaps of at least min_length are returned\n\nReplace the `raise NotImplementedError` stub, keep the signature unchanged and follow the function's documentation in the file. Do not change the other functions (`merge_intervals`, `total_covered`). Hidden tests check each acceptance criterion.\n\nKeep the change focused: unrelated code should stay as it is.\n\nEntry point: `free_slots`\n\n## Repository\nLanguage: Python. The hidden tests are run with `python -m pytest -q` from the repository root (they are not shown to you).\nFiles:\n- intervals.py\n\n## Relevant files\n### FILE: intervals.py\n```python\n\"\"\"Interval arithmetic for a meeting-room calendar (times are integer minutes).\n\nIntervals are ``(start, end)`` tuples with ``start <= end``. Part of the ForgeBench\nseed library (MIT licence, ForgeBench contributors).\n\"\"\"\n\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching intervals; result sorted by start.\n\n    ``(1, 3)`` and ``(3, 5)`` touch and merge into ``(1, 5)``. The input list is\n    not modified. An interval with ``start > end`` raises ValueError.\n    \"\"\"\n    for start, end in intervals:\n        if start > end:\n            raise ValueError(f\"bad interval ({start}, {end})\")\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_length=1):\n    \"\"\"Gaps of at least ``min_length`` minutes between ``busy`` intervals within the day.\n\n    Busy intervals may overlap, be unsorted or stick out of the day; they are\n    merged and clipped first. Returns ``(start, end)`` gaps in time order.\n    \"\"\"\n    raise NotImplementedError(\"free_slots is not implemented yet\")\n\n\ndef total_covered(intervals):\n    \"\"\"Total minutes covered by the union of ``intervals`` (overlaps counted once).\"\"\"\n    return sum(end - start for start, end in merge_intervals(intervals))\n```\n\n## Instructions\nImplement the requested feature completely. Follow the task and acceptance criteria exactly (names, signatures, error types, rounding and edge cases). Create a new module only if the task asks for one.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "c2bc4aa5819d143e3fe505756a05b3392989d9fa07b06cb0f6d28ccc3ee75127",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 437,
+  "done_reason": "stop",
+  "eval_s": 86.898,
+  "load_duration_s": 0.008,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 25.878,
+  "prompt_tokens": 851,
+  "queue_s": 163.917,
+  "total_duration_s": 112.881,
+  "wall_s": 112.951
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "variant-7a3db7a0ed",
+ "text": "### FILE: intervals.py\n```python\n\"\"\"Interval arithmetic for a meeting-room calendar (times are integer minutes).\n\nIntervals are ``(start, end)`` tuples with ``start <= end``. Part of the ForgeBench\nseed library (MIT licence, ForgeBench contributors).\n\"\"\"\n\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching intervals; result sorted by start.\n\n    ``(1, 3)`` and ``(3, 5)`` touch and merge into ``(1, 5)``. The input list is\n    not modified. An interval with ``start > end`` raises ValueError.\n    \"\"\"\n    for start, end in intervals:\n        if start > end:\n            raise ValueError(f\"bad interval ({start}, {end})\")\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef free_slots(busy, day_start, day_end, min_length=1):\n    \"\"\"Gaps of at least ``min_length`` minutes between ``busy`` intervals within the day.\n\n    Busy intervals may overlap, be unsorted or stick out of the day; they are\n    merged and clipped first. Returns ``(start, end)`` gaps in time order.\n    \"\"\"\n    busy = merge_intervals(busy)\n    day_end = min(day_end, max(interval[1] for interval in busy))\n    day_start = max(day_start, min(interval[0] for interval in busy))\n    free = []\n    last_end = day_start - 1\n    for start, end in busy:\n        if start > last_end:\n            free.append((last_end + 1, start))\n        last_end = max(last_end, end)\n    if last_end < day_end:\n        free.append((last_end + 1, day_end))\n    return [gap for gap in free if gap[1] - gap[0] >= min_length]\n```"
+}

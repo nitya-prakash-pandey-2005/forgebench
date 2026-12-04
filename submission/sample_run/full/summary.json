@@ -1,0 +1,6299 @@
+{
+  "schema": "forgebench.summary/v2",
+  "generated_at": "2026-12-04T15:29:50Z",
+  "run": {
+    "run_id": "full-sample",
+    "profile": "full",
+    "seed": 7,
+    "n_tasks": 64,
+    "generators": [
+      "repo_feature",
+      "synthetic",
+      "spec",
+      "repo_bug",
+      "git_miner"
+    ],
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic"
+    ],
+    "samples": 1,
+    "variants_per_task": 3,
+    "variation_tiers": [
+      "surface",
+      "structural",
+      "semantic"
+    ],
+    "max_mutants": 20,
+    "reruns": 3,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "contamination_threshold": 0.8,
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "forgebench_version": "0.2.0",
+    "python": "3.14.6",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "name": "full-sample"
+  },
+  "totals": {
+    "tasks": 243,
+    "base_tasks": 62,
+    "variants": 181,
+    "validated": 250,
+    "valid": 243,
+    "valid_pct": 0.972,
+    "calibrated": 243,
+    "contaminated": 0,
+    "exported": 243,
+    "generated": 64,
+    "families": 62,
+    "swebench_records": 243
+  },
+  "counts": {
+    "kind": {
+      "bug_fix": 148,
+      "feature": 95
+    },
+    "origin": {
+      "variant": 181,
+      "synthetic": 56,
+      "mined": 6
+    },
+    "language": {
+      "python": 207,
+      "javascript": 36
+    },
+    "difficulty": {
+      "easy": 7,
+      "unsolved": 236
+    },
+    "bug_type": {
+      "boundary": 31,
+      "logic": 26,
+      "arithmetic": 21,
+      "mined": 18,
+      "comparison": 14,
+      "exception": 10,
+      "return": 9,
+      "type": 7,
+      "null-check": 6,
+      "string": 5,
+      "loop": 1
+    },
+    "generator": {
+      "synthetic": 15,
+      "repo_bug": 14,
+      "spec": 14,
+      "repo_feature": 13,
+      "git_miner": 6
+    },
+    "domain": {
+      "e-commerce": 85,
+      "library-loans": 54,
+      "versioning": 20,
+      "statistics": 16,
+      "money": 12,
+      "text": 12,
+      "data-cleaning": 8,
+      "education": 8,
+      "pagination": 8,
+      "dates": 4,
+      "rate-limiting": 4,
+      "scheduling": 4,
+      "time": 4,
+      "validation": 4
+    },
+    "tag": {
+      "repo-level": 127,
+      "e-commerce": 85,
+      "python": 80,
+      "kind:bug_fix": 75,
+      "tier:surface": 75,
+      "repo:shopcart": 73,
+      "tier:structural": 66,
+      "implement-function": 56,
+      "library-loans": 54,
+      "repo:lendlib": 54,
+      "kind:feature": 52,
+      "feature": 46,
+      "variant:rename": 43,
+      "tier:semantic": 40,
+      "javascript": 36,
+      "multi-file": 36,
+      "variant:bug_swap": 34,
+      "variant:paraphrase": 32,
+      "boundary": 31,
+      "variant:distractors": 26,
+      "logic": 26,
+      "variant:module_move": 25,
+      "pricing": 24,
+      "arithmetic": 21,
+      "versioning": 20,
+      "mined": 19,
+      "statistics": 16,
+      "variant:split_function": 15,
+      "comparison": 14,
+      "money": 12,
+      "text": 12,
+      "exception": 10,
+      "return": 9,
+      "education": 8,
+      "pagination": 8,
+      "template:fine_caps": 8,
+      "fines": 8,
+      "policy": 8,
+      "template:discount_codes": 8,
+      "flagship": 8
+    },
+    "variator": {
+      "rename": 43,
+      "bug_swap": 34,
+      "paraphrase": 32,
+      "distractors": 26,
+      "module_move": 25,
+      "split_function": 15,
+      "constant_change": 3,
+      "requirement_change": 3
+    },
+    "tier": {
+      "surface": 75,
+      "structural": 66,
+      "semantic": 40
+    },
+    "kind_x_difficulty": {
+      "bug_fix": {
+        "easy": 7,
+        "unsolved": 141
+      },
+      "feature": {
+        "unsolved": 95
+      }
+    }
+  },
+  "counts_valid": {
+    "kind": {
+      "bug_fix": 148,
+      "feature": 95
+    },
+    "language": {
+      "python": 207,
+      "javascript": 36
+    },
+    "difficulty": {
+      "easy": 7,
+      "unsolved": 236
+    },
+    "bug_type": {
+      "boundary": 31,
+      "logic": 26,
+      "arithmetic": 21,
+      "mined": 18,
+      "comparison": 14,
+      "exception": 10,
+      "return": 9,
+      "type": 7,
+      "null-check": 6,
+      "string": 5,
+      "loop": 1
+    }
+  },
+  "validation": {
+    "checked": 250,
+    "reference_passes": 250,
+    "original_fails": 250,
+    "not_flaky": 250,
+    "flaky": 0,
+    "valid": 243,
+    "yield": {
+      "reference_passes": 1.0,
+      "original_fails": 1.0,
+      "not_flaky": 1.0,
+      "valid": 0.972,
+      "base_valid": 0.9688,
+      "variants_valid": 0.9731
+    },
+    "by_origin": {
+      "mined": {
+        "total": 6,
+        "valid": 6
+      },
+      "synthetic": {
+        "total": 58,
+        "valid": 56
+      },
+      "variant": {
+        "total": 186,
+        "valid": 181
+      }
+    },
+    "reasons": {
+      "leakage": 9
+    },
+    "certificates": 243
+  },
+  "funnel": [
+    {
+      "stage": "generated",
+      "label": "Generated",
+      "count": 64,
+      "detail": "base tasks from generators"
+    },
+    {
+      "stage": "valid",
+      "label": "Proof gate",
+      "count": 62,
+      "detail": "reference passes 3x, original fails, F2P/P2P measured, mutation-scored"
+    },
+    {
+      "stage": "amplified",
+      "label": "Amplified",
+      "count": 0,
+      "detail": "weak hidden tests hardened by mutation-guided amplification, then re-validated"
+    },
+    {
+      "stage": "varied",
+      "label": "Variants",
+      "count": 181,
+      "detail": "valid variants of 62 parents (every one re-validated)"
+    },
+    {
+      "stage": "calibrated",
+      "label": "Calibrated",
+      "count": 243,
+      "detail": "solver ladder + controls + contamination"
+    },
+    {
+      "stage": "exported",
+      "label": "Exported",
+      "count": 243,
+      "detail": "valid, controls hold, not contamination-flagged"
+    }
+  ],
+  "mutation": {
+    "scored": 243,
+    "mean": 0.9246,
+    "median": 0.95,
+    "min": 0.5,
+    "max": 1.0,
+    "share_ge_0_8": 0.9383,
+    "mean_valid": 0.9246,
+    "mean_all_candidates": 0.9239,
+    "mutants_total": 4856,
+    "mutants_killed": 4491,
+    "histogram": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 2
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 7
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 6
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 39
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 189
+      }
+    ]
+  },
+  "amplification": {
+    "enabled": true,
+    "target": 0.8,
+    "candidates": 4,
+    "hardened": 0,
+    "failed": 0,
+    "unchanged": 4,
+    "skipped": null,
+    "exported_amplified": 0,
+    "mean_before": null,
+    "mean_after": null,
+    "mean_gain": null,
+    "tests_added": 0,
+    "tasks": []
+  },
+  "tests": {
+    "fail_to_pass": 1086,
+    "pass_to_pass": 9020,
+    "tasks_with_exact_lists": 243,
+    "mean_fail_to_pass": 4.469,
+    "hidden_tests_static": 3210,
+    "list_source": {
+      "metadata": 243
+    }
+  },
+  "requirements": {
+    "tasks_with_requirements": 168,
+    "acceptance_criteria": 676,
+    "criteria_with_tests": 676,
+    "criteria_traced_to_existing_tests": 676,
+    "mapped_test_links": 969,
+    "coverage": 1.0,
+    "tasks_full_coverage": 168
+  },
+  "variants": {
+    "total": 181,
+    "valid": 181,
+    "generated": 186,
+    "validated": 186,
+    "valid_yield": 0.9731,
+    "parents_with_variants": 62,
+    "mean_per_parent": 2.919,
+    "max_per_parent": 3,
+    "per_parent": {
+      "mined-14904c1996": 2,
+      "mined-2afaf96e1b": 2,
+      "mined-490273d6e1": 2,
+      "mined-abee4db986": 3,
+      "mined-c15e0e182d": 2,
+      "mined-fa1dcad33d": 2,
+      "synthetic-0aaec02221": 3,
+      "synthetic-0c8d9f006c": 3,
+      "synthetic-102363618b": 3,
+      "synthetic-11ed2da2e0": 3,
+      "synthetic-129aac5e2a": 3,
+      "synthetic-13e84d3099": 3,
+      "synthetic-1671cae5c0": 3,
+      "synthetic-193c7f3b02": 3,
+      "synthetic-198c5f9c62": 3,
+      "synthetic-1a4958d55f": 3,
+      "synthetic-205744451e": 3,
+      "synthetic-27780ba987": 3,
+      "synthetic-2e2891fe55": 3,
+      "synthetic-30e402f265": 3,
+      "synthetic-337d044100": 3,
+      "synthetic-33dd641922": 3,
+      "synthetic-3636f86994": 3,
+      "synthetic-3650b49af1": 3,
+      "synthetic-447354cff5": 3,
+      "synthetic-4f828a1e31": 3,
+      "synthetic-534491a917": 3,
+      "synthetic-5ad1b912fe": 3,
+      "synthetic-5e49697231": 3,
+      "synthetic-645e7e2d60": 3,
+      "synthetic-6992694218": 3,
+      "synthetic-6e7dd93494": 3,
+      "synthetic-70f7f4e5e3": 3,
+      "synthetic-79bb1c0367": 3,
+      "synthetic-820129edbd": 3,
+      "synthetic-888cf8259d": 3,
+      "synthetic-939aab6260": 3,
+      "synthetic-945b9220a2": 3,
+      "synthetic-9838d0597a": 3,
+      "synthetic-9de2012808": 3,
+      "synthetic-a7d327758e": 3,
+      "synthetic-b19d55c194": 3,
+      "synthetic-b679d1c474": 3,
+      "synthetic-b9a69015f5": 3,
+      "synthetic-be1268222d": 3,
+      "synthetic-c521f217da": 3,
+      "synthetic-ca10be0e21": 3,
+      "synthetic-cf22e744e0": 3,
+      "synthetic-d021ce5108": 3,
+      "synthetic-d0ee9abcd6": 3,
+      "synthetic-d16dc8d463": 3,
+      "synthetic-d6945c168a": 3,
+      "synthetic-d8c25525cd": 3,
+      "synthetic-db2c806a94": 3,
+      "synthetic-db55261f35": 3,
+      "synthetic-ea058998a1": 3,
+      "synthetic-ea93a0a325": 3,
+      "synthetic-ebca4b556d": 3,
+      "synthetic-ecf0d6406e": 3,
+      "synthetic-f435c08ae2": 3,
+      "synthetic-fbb07bc694": 3,
+      "synthetic-fd01a7c566": 3
+    },
+    "by_variator": {
+      "rename": 43,
+      "bug_swap": 34,
+      "paraphrase": 32,
+      "distractors": 26,
+      "module_move": 25,
+      "split_function": 15,
+      "constant_change": 3,
+      "requirement_change": 3
+    },
+    "valid_by_variator": {
+      "rename": 43,
+      "bug_swap": 34,
+      "paraphrase": 32,
+      "distractors": 26,
+      "module_move": 25,
+      "split_function": 15,
+      "constant_change": 3,
+      "requirement_change": 3
+    },
+    "by_tier": {
+      "surface": 75,
+      "structural": 66,
+      "semantic": 40
+    }
+  },
+  "families": {
+    "families": 62,
+    "mean_size": 3.919,
+    "max_size": 4,
+    "with_variants": 62,
+    "variants_by_tier": {
+      "surface": 75,
+      "structural": 66,
+      "semantic": 40
+    },
+    "mean_variant_distance": 0.1667,
+    "mean_distance_by_tier": {
+      "semantic": 0.3313,
+      "structural": 0.0379,
+      "surface": 0.1923
+    }
+  },
+  "calibration": {
+    "calibrated": 243,
+    "mean_pass_rate": 0.0288,
+    "difficulty": {
+      "easy": 7,
+      "unsolved": 236
+    },
+    "llm_task_ids": []
+  },
+  "controls": {
+    "null": {
+      "attempts": 243,
+      "passed": 0,
+      "pass_rate": 0.0
+    },
+    "reference": {
+      "attempts": 243,
+      "passed": 243,
+      "pass_rate": 1.0
+    },
+    "violations_rejected": 0,
+    "hold": true
+  },
+  "solvers": {
+    "heuristic": {
+      "attempts": 243,
+      "passed": 7,
+      "pass_rate": 0.0288,
+      "mean_duration_s": 2.2593,
+      "oracle": false,
+      "control": false
+    },
+    "null": {
+      "attempts": 243,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 2.3531,
+      "oracle": false,
+      "control": true
+    },
+    "reference": {
+      "attempts": 243,
+      "passed": 243,
+      "pass_rate": 1.0,
+      "mean_duration_s": 2.1538,
+      "oracle": true,
+      "control": true
+    }
+  },
+  "pass_at_k": {
+    "heuristic": {
+      "1": {
+        "mean": 0.0288,
+        "tasks": 243
+      }
+    },
+    "null": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 243
+      }
+    },
+    "reference": {
+      "1": {
+        "mean": 1.0,
+        "tasks": 243
+      }
+    }
+  },
+  "irt": {
+    "model": "rasch-1pl",
+    "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+    "prior_sd": {
+      "ability": 1.5,
+      "difficulty": 1.5
+    },
+    "n_tasks": 243,
+    "n_solvers": 1,
+    "n_responses": 243,
+    "solver_ability": {
+      "heuristic": -3.3813
+    },
+    "task_se": {
+      "mined-14904c1996": 1.4521,
+      "mined-2afaf96e1b": 1.4521,
+      "mined-490273d6e1": 1.4521,
+      "mined-abee4db986": 1.4521,
+      "mined-c15e0e182d": 1.4521,
+      "mined-fa1dcad33d": 1.4521,
+      "synthetic-0aaec02221": 1.3012,
+      "synthetic-0c8d9f006c": 1.4521,
+      "synthetic-102363618b": 1.4521,
+      "synthetic-11ed2da2e0": 1.4521,
+      "synthetic-129aac5e2a": 1.4521,
+      "synthetic-13e84d3099": 1.4521,
+      "synthetic-1671cae5c0": 1.4521,
+      "synthetic-193c7f3b02": 1.4521,
+      "synthetic-198c5f9c62": 1.4521,
+      "synthetic-1a4958d55f": 1.4521,
+      "synthetic-205744451e": 1.4521,
+      "synthetic-27780ba987": 1.4521,
+      "synthetic-2e2891fe55": 1.4521,
+      "synthetic-30e402f265": 1.4521,
+      "synthetic-337d044100": 1.4521,
+      "synthetic-33dd641922": 1.4521,
+      "synthetic-3636f86994": 1.4521,
+      "synthetic-3650b49af1": 1.4521,
+      "synthetic-447354cff5": 1.4521,
+      "synthetic-4f828a1e31": 1.4521,
+      "synthetic-534491a917": 1.4521,
+      "synthetic-5ad1b912fe": 1.4521,
+      "synthetic-5e49697231": 1.4521,
+      "synthetic-645e7e2d60": 1.4521,
+      "synthetic-6992694218": 1.4521,
+      "synthetic-6e7dd93494": 1.4521,
+      "synthetic-70f7f4e5e3": 1.4521,
+      "synthetic-79bb1c0367": 1.4521,
+      "synthetic-820129edbd": 1.4521,
+      "synthetic-888cf8259d": 1.4521,
+      "synthetic-939aab6260": 1.4521,
+      "synthetic-945b9220a2": 1.4521,
+      "synthetic-9838d0597a": 1.4521,
+      "synthetic-9de2012808": 1.4521,
+      "synthetic-a7d327758e": 1.4521,
+      "synthetic-b19d55c194": 1.4521,
+      "synthetic-b679d1c474": 1.4521,
+      "synthetic-b9a69015f5": 1.4521,
+      "synthetic-be1268222d": 1.4521,
+      "synthetic-c521f217da": 1.4521,
+      "synthetic-ca10be0e21": 1.4521,
+      "synthetic-cf22e744e0": 1.4521,
+      "synthetic-d021ce5108": 1.4521,
+      "synthetic-d0ee9abcd6": 1.4521,
+      "synthetic-d16dc8d463": 1.4521,
+      "synthetic-d6945c168a": 1.4521,
+      "synthetic-d8c25525cd": 1.4521,
+      "synthetic-db2c806a94": 1.4521,
+      "synthetic-db55261f35": 1.4521,
+      "synthetic-ea058998a1": 1.4521,
+      "synthetic-ea93a0a325": 1.4521,
+      "synthetic-ebca4b556d": 1.4521,
+      "synthetic-ecf0d6406e": 1.4521,
+      "synthetic-f435c08ae2": 1.4521,
+      "synthetic-fbb07bc694": 1.4521,
+      "synthetic-fd01a7c566": 1.4521,
+      "variant-0137d87ead": 1.4521,
+      "variant-02981de106": 1.4521,
+      "variant-0384139286": 1.4521,
+      "variant-086cda6299": 1.4521,
+      "variant-0870b72db8": 1.4521,
+      "variant-09089c5245": 1.3012,
+      "variant-0d2de05a27": 1.4521,
+      "variant-0ed05e7564": 1.4521,
+      "variant-0f9818b379": 1.4521,
+      "variant-10678d1d89": 1.4521,
+      "variant-121e61ec5e": 1.4521,
+      "variant-138901ee0f": 1.4521,
+      "variant-14f990d64e": 1.4521,
+      "variant-17ac93367e": 1.4521,
+      "variant-17ed84cd97": 1.4521,
+      "variant-18666df13e": 1.4521,
+      "variant-1ad00ee8d5": 1.4521,
+      "variant-1d8c2c20b6": 1.4521,
+      "variant-1e91d5b37d": 1.4521,
+      "variant-22017f21b3": 1.4521,
+      "variant-22041980b4": 1.4521,
+      "variant-22f664e97f": 1.4521,
+      "variant-23ab52d5dd": 1.4521,
+      "variant-253d131c69": 1.4521,
+      "variant-2593af4b3d": 1.4521,
+      "variant-262544c208": 1.4521,
+      "variant-26f114cde1": 1.4521,
+      "variant-29ca3070e7": 1.4521,
+      "variant-2b2298b726": 1.4521,
+      "variant-2b3afae3df": 1.4521,
+      "variant-2e605b3932": 1.4521,
+      "variant-2ed8ce369a": 1.4521,
+      "variant-31b423c493": 1.4521,
+      "variant-327ac989b7": 1.4521,
+      "variant-34f2381296": 1.4521,
+      "variant-36954efe8a": 1.4521,
+      "variant-3744a3f6e0": 1.4521,
+      "variant-3750b8d7c4": 1.4521,
+      "variant-375cfa14c8": 1.4521,
+      "variant-37d14c8015": 1.4521,
+      "variant-393fde4c3e": 1.4521,
+      "variant-3cf55527d6": 1.4521,
+      "variant-4040ee00e3": 1.4521,
+      "variant-4627b7d810": 1.4521,
+      "variant-464d9a8e0d": 1.4521,
+      "variant-46ded7ad0b": 1.4521,
+      "variant-473e136b8b": 1.4521,
+      "variant-487318ce21": 1.4521,
+      "variant-4bd52a5ba0": 1.4521,
+      "variant-4c1392c143": 1.4521,
+      "variant-4d07e91880": 1.4521,
+      "variant-4d28b8fa16": 1.4521,
+      "variant-4ddb326092": 1.4521,
+      "variant-5157ec30c1": 1.4521,
+      "variant-542c0e62da": 1.4521,
+      "variant-5555225f7a": 1.4521,
+      "variant-564073ba99": 1.3012,
+      "variant-56ec7eab0c": 1.4521,
+      "variant-57b74312ea": 1.4521,
+      "variant-582f03407b": 1.4521,
+      "variant-5a19d6a5bc": 1.4521,
+      "variant-5a7c6abadb": 1.4521,
+      "variant-5d9ccf1182": 1.4521,
+      "variant-600916eddd": 1.4521,
+      "variant-604de394fc": 1.4521,
+      "variant-61706a0d98": 1.4521,
+      "variant-618d1bf667": 1.4521,
+      "variant-6197691e47": 1.4521,
+      "variant-625732ec44": 1.4521,
+      "variant-6289a24f32": 1.4521,
+      "variant-6450a5ba63": 1.4521,
+      "variant-6502b37713": 1.4521,
+      "variant-6673374022": 1.4521,
+      "variant-672a3df8c9": 1.4521,
+      "variant-6d3b38841a": 1.4521,
+      "variant-6d5c1ad765": 1.4521,
+      "variant-6de0e1cf8f": 1.4521,
+      "variant-6e79183ae4": 1.4521,
+      "variant-6fa9f8163e": 1.4521,
+      "variant-71dc7d64f0": 1.4521,
+      "variant-73b71e5674": 1.4521,
+      "variant-7497df9b82": 1.4521,
+      "variant-74a453462b": 1.3012,
+      "variant-75a2630ea7": 1.4521,
+      "variant-75fa8bbe81": 1.4521,
+      "variant-76161a6853": 1.4521,
+      "variant-773185195b": 1.4521,
+      "variant-7942dbc3b2": 1.4521,
+      "variant-7a3db7a0ed": 1.4521,
+      "variant-7c2c8bbc36": 1.4521,
+      "variant-7eb4038e60": 1.4521,
+      "variant-7ef04ce0d3": 1.4521,
+      "variant-7f7cfe682e": 1.3012,
+      "variant-80790aff9f": 1.4521,
+      "variant-8148492763": 1.4521,
+      "variant-836c82f328": 1.4521,
+      "variant-851d74d5d9": 1.4521,
+      "variant-87e5f1dc2f": 1.4521,
+      "variant-880fd17cbb": 1.4521,
+      "variant-8846839469": 1.4521,
+      "variant-884db4aaf7": 1.4521,
+      "variant-88cd1a542a": 1.4521,
+      "variant-8970388097": 1.4521,
+      "variant-8b9391c26f": 1.4521,
+      "variant-8c45df8032": 1.4521,
+      "variant-8ec8e3949f": 1.4521,
+      "variant-8f09ec7314": 1.4521,
+      "variant-92496dd4aa": 1.4521,
+      "variant-93c48e837a": 1.4521,
+      "variant-95debdc115": 1.4521,
+      "variant-9c1eb7d93e": 1.4521,
+      "variant-9ecfb0d906": 1.4521,
+      "variant-a445c2f86b": 1.4521,
+      "variant-a44ce4a32e": 1.4521,
+      "variant-a5774e1745": 1.4521,
+      "variant-a830a3a0cc": 1.4521,
+      "variant-a90acc5979": 1.4521,
+      "variant-aaeae81eb8": 1.4521,
+      "variant-acc0861005": 1.3012,
+      "variant-adbaacafc1": 1.4521,
+      "variant-af91b39411": 1.4521,
+      "variant-b005c8b989": 1.4521,
+      "variant-b01ea270b0": 1.4521,
+      "variant-b08d2dd443": 1.4521,
+      "variant-b0eee92fec": 1.4521,
+      "variant-b19c3f21e2": 1.4521,
+      "variant-b6f36732b1": 1.4521,
+      "variant-b90d217d2c": 1.4521,
+      "variant-bd215f764e": 1.4521,
+      "variant-bee31c0aee": 1.4521,
+      "variant-c00c567297": 1.4521,
+      "variant-c164c9c118": 1.4521,
+      "variant-c2657d195a": 1.4521,
+      "variant-c326465e92": 1.4521,
+      "variant-c3c0043be0": 1.4521,
+      "variant-c6971fe0ba": 1.4521,
+      "variant-c85a0dc35e": 1.4521,
+      "variant-c9b979fc74": 1.4521,
+      "variant-c9c7bedf15": 1.4521,
+      "variant-cbf3f46082": 1.4521,
+      "variant-ce040d23e8": 1.4521,
+      "variant-cfe7dc0031": 1.4521,
+      "variant-d38e10afe1": 1.4521,
+      "variant-d55af9f777": 1.4521,
+      "variant-d5827bd2e2": 1.4521,
+      "variant-d62ad6e6fd": 1.4521,
+      "variant-d689e0c965": 1.4521,
+      "variant-d6c75687be": 1.4521,
+      "variant-d8b6bb4b89": 1.4521,
+      "variant-da3443cb97": 1.4521,
+      "variant-daabd052c4": 1.4521,
+      "variant-dac7dec6b1": 1.4521,
+      "variant-dae632a5b3": 1.4521,
+      "variant-df1cbc7740": 1.4521,
+      "variant-df72ab3949": 1.4521,
+      "variant-dfe5b5493f": 1.4521,
+      "variant-e1ea061579": 1.4521,
+      "variant-e4c0d21780": 1.4521,
+      "variant-e4ee145909": 1.4521,
+      "variant-e5a90eddee": 1.4521,
+      "variant-e66983e82f": 1.3012,
+      "variant-e838bb72fe": 1.4521,
+      "variant-eabc100c5d": 1.4521,
+      "variant-ee5512d26e": 1.4521,
+      "variant-ee79883f02": 1.4521,
+      "variant-eeefd48d73": 1.4521,
+      "variant-ef25cbfbb9": 1.4521,
+      "variant-f1cba2996f": 1.4521,
+      "variant-f22bea059b": 1.4521,
+      "variant-f35c97b1fe": 1.4521,
+      "variant-f5b36ade75": 1.4521,
+      "variant-f6169c6aa2": 1.4521,
+      "variant-f6aa576d4e": 1.4521,
+      "variant-f840fa2e34": 1.4521,
+      "variant-f925bed0b5": 1.4521,
+      "variant-fa2f847eda": 1.4521,
+      "variant-fdaf9655f3": 1.4521,
+      "variant-fe30e31c2f": 1.4521,
+      "variant-fea16d4e85": 1.4521,
+      "variant-ff3ced74da": 1.4521,
+      "variant-ffb689522a": 1.4521
+    },
+    "solver_se": {
+      "heuristic": 0.3429
+    },
+    "task_fit": {
+      "mined-14904c1996": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-2afaf96e1b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-490273d6e1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-abee4db986": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-c15e0e182d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-fa1dcad33d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-0aaec02221": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-0c8d9f006c": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-102363618b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-11ed2da2e0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-129aac5e2a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-13e84d3099": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-1671cae5c0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-193c7f3b02": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-198c5f9c62": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-1a4958d55f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-205744451e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-27780ba987": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-2e2891fe55": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-30e402f265": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-337d044100": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-33dd641922": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-3636f86994": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-3650b49af1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-447354cff5": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-4f828a1e31": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-534491a917": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-5ad1b912fe": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-5e49697231": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-645e7e2d60": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-6992694218": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-6e7dd93494": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-70f7f4e5e3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-79bb1c0367": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-820129edbd": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-888cf8259d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-939aab6260": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-945b9220a2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-9838d0597a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-9de2012808": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-a7d327758e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-b19d55c194": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-b679d1c474": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-b9a69015f5": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-be1268222d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-c521f217da": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-ca10be0e21": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-cf22e744e0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d021ce5108": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d0ee9abcd6": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d16dc8d463": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d6945c168a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d8c25525cd": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-db2c806a94": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-db55261f35": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-ea058998a1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-ea93a0a325": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-ebca4b556d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-ecf0d6406e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-f435c08ae2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-fbb07bc694": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-fd01a7c566": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0137d87ead": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-02981de106": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0384139286": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-086cda6299": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0870b72db8": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-09089c5245": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0d2de05a27": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0ed05e7564": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0f9818b379": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-10678d1d89": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-121e61ec5e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-138901ee0f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-14f990d64e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-17ac93367e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-17ed84cd97": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-18666df13e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-1ad00ee8d5": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-1d8c2c20b6": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-1e91d5b37d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-22017f21b3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-22041980b4": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-22f664e97f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-23ab52d5dd": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-253d131c69": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-2593af4b3d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-262544c208": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-26f114cde1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-29ca3070e7": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-2b2298b726": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-2b3afae3df": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-2e605b3932": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-2ed8ce369a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-31b423c493": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-327ac989b7": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-34f2381296": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-36954efe8a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-3744a3f6e0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-3750b8d7c4": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-375cfa14c8": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-37d14c8015": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-393fde4c3e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-3cf55527d6": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4040ee00e3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4627b7d810": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-464d9a8e0d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-46ded7ad0b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-473e136b8b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-487318ce21": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4bd52a5ba0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4c1392c143": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4d07e91880": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4d28b8fa16": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4ddb326092": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-5157ec30c1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-542c0e62da": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-5555225f7a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-564073ba99": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-56ec7eab0c": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-57b74312ea": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-582f03407b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-5a19d6a5bc": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-5a7c6abadb": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-5d9ccf1182": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-600916eddd": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-604de394fc": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-61706a0d98": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-618d1bf667": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6197691e47": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-625732ec44": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6289a24f32": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6450a5ba63": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6502b37713": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6673374022": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-672a3df8c9": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6d3b38841a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6d5c1ad765": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6de0e1cf8f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6e79183ae4": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-6fa9f8163e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-71dc7d64f0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-73b71e5674": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7497df9b82": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-74a453462b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-75a2630ea7": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-75fa8bbe81": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-76161a6853": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-773185195b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7942dbc3b2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7a3db7a0ed": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7c2c8bbc36": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7eb4038e60": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7ef04ce0d3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-7f7cfe682e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-80790aff9f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8148492763": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-836c82f328": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-851d74d5d9": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-87e5f1dc2f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-880fd17cbb": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8846839469": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-884db4aaf7": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-88cd1a542a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8970388097": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8b9391c26f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8c45df8032": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8ec8e3949f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-8f09ec7314": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-92496dd4aa": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-93c48e837a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-95debdc115": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-9c1eb7d93e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-9ecfb0d906": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a445c2f86b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a44ce4a32e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a5774e1745": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a830a3a0cc": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a90acc5979": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-aaeae81eb8": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-acc0861005": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-adbaacafc1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-af91b39411": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b005c8b989": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b01ea270b0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b08d2dd443": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b0eee92fec": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b19c3f21e2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b6f36732b1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-b90d217d2c": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-bd215f764e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-bee31c0aee": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c00c567297": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c164c9c118": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c2657d195a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c326465e92": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c3c0043be0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c6971fe0ba": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c85a0dc35e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c9b979fc74": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-c9c7bedf15": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-cbf3f46082": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ce040d23e8": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-cfe7dc0031": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d38e10afe1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d55af9f777": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d5827bd2e2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d62ad6e6fd": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d689e0c965": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d6c75687be": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-d8b6bb4b89": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-da3443cb97": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-daabd052c4": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-dac7dec6b1": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-dae632a5b3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-df1cbc7740": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-df72ab3949": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-dfe5b5493f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e1ea061579": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e4c0d21780": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e4ee145909": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e5a90eddee": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e66983e82f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-e838bb72fe": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-eabc100c5d": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ee5512d26e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ee79883f02": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-eeefd48d73": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ef25cbfbb9": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f1cba2996f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f22bea059b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f35c97b1fe": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f5b36ade75": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f6169c6aa2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f6aa576d4e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f840fa2e34": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f925bed0b5": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-fa2f847eda": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-fdaf9655f3": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-fe30e31c2f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-fea16d4e85": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ff3ced74da": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-ffb689522a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      }
+    },
+    "solver_fit": {
+      "heuristic": {
+        "n": 243,
+        "infit": 0.6149,
+        "outfit": 0.164
+      }
+    },
+    "misfit_tasks": [],
+    "converged": true,
+    "iterations": 9,
+    "log_likelihood": -19.4618,
+    "log_posterior": -27.5771,
+    "separation_reliability": {
+      "tasks": 0.0,
+      "solvers": null
+    },
+    "solver_expected_vs_observed": {
+      "heuristic": {
+        "observed": 0.0288,
+        "expected": 0.035
+      }
+    },
+    "wright_map": {
+      "bin_width": 0.5,
+      "range": [
+        -3.5,
+        0.5
+      ],
+      "bins": [
+        {
+          "lo": -3.5,
+          "hi": -3.0,
+          "solvers": [
+            "heuristic"
+          ],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -3.0,
+          "hi": -2.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.5,
+          "hi": -2.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.0,
+          "hi": -1.5,
+          "solvers": [],
+          "n_tasks": 7,
+          "task_ids": [
+            "synthetic-0aaec02221",
+            "variant-09089c5245",
+            "variant-564073ba99",
+            "variant-74a453462b",
+            "variant-7f7cfe682e",
+            "variant-acc0861005",
+            "variant-e66983e82f"
+          ]
+        },
+        {
+          "lo": -1.5,
+          "hi": -1.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.0,
+          "hi": -0.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -0.5,
+          "hi": 0.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": 0.0,
+          "hi": 0.5,
+          "solvers": [],
+          "n_tasks": 236,
+          "task_ids": [
+            "mined-14904c1996",
+            "mined-2afaf96e1b",
+            "mined-490273d6e1",
+            "mined-abee4db986",
+            "mined-c15e0e182d",
+            "mined-fa1dcad33d",
+            "synthetic-0c8d9f006c",
+            "synthetic-102363618b",
+            "synthetic-11ed2da2e0",
+            "synthetic-129aac5e2a",
+            "synthetic-13e84d3099",
+            "synthetic-1671cae5c0",
+            "synthetic-193c7f3b02",
+            "synthetic-198c5f9c62",
+            "synthetic-1a4958d55f",
+            "synthetic-205744451e",
+            "synthetic-27780ba987",
+            "synthetic-2e2891fe55",
+            "synthetic-30e402f265",
+            "synthetic-337d044100",
+            "synthetic-33dd641922",
+            "synthetic-3636f86994",
+            "synthetic-3650b49af1",
+            "synthetic-447354cff5",
+            "synthetic-4f828a1e31",
+            "synthetic-534491a917",
+            "synthetic-5ad1b912fe",
+            "synthetic-5e49697231",
+            "synthetic-645e7e2d60",
+            "synthetic-6992694218",
+            "synthetic-6e7dd93494",
+            "synthetic-70f7f4e5e3",
+            "synthetic-79bb1c0367",
+            "synthetic-820129edbd",
+            "synthetic-888cf8259d",
+            "synthetic-939aab6260",
+            "synthetic-945b9220a2",
+            "synthetic-9838d0597a",
+            "synthetic-9de2012808",
+            "synthetic-a7d327758e",
+            "synthetic-b19d55c194",
+            "synthetic-b679d1c474",
+            "synthetic-b9a69015f5",
+            "synthetic-be1268222d",
+            "synthetic-c521f217da",
+            "synthetic-ca10be0e21",
+            "synthetic-cf22e744e0",
+            "synthetic-d021ce5108",
+            "synthetic-d0ee9abcd6",
+            "synthetic-d16dc8d463"
+          ]
+        }
+      ],
+      "points": {
+        "solvers": [
+          {
+            "name": "heuristic",
+            "theta": -3.3813,
+            "se": 0.3429
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "synthetic-0aaec02221",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-09089c5245",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-564073ba99",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-74a453462b",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-7f7cfe682e",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-acc0861005",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "variant-e66983e82f",
+            "b": -1.8499,
+            "se": 1.3012
+          },
+          {
+            "task_id": "mined-14904c1996",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "mined-2afaf96e1b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "mined-490273d6e1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "mined-abee4db986",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "mined-c15e0e182d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "mined-fa1dcad33d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-0c8d9f006c",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-102363618b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-11ed2da2e0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-129aac5e2a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-13e84d3099",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-1671cae5c0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-193c7f3b02",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-198c5f9c62",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-1a4958d55f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-205744451e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-27780ba987",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-2e2891fe55",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-30e402f265",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-337d044100",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-33dd641922",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-3636f86994",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-3650b49af1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-447354cff5",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-4f828a1e31",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-534491a917",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-5ad1b912fe",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-5e49697231",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-645e7e2d60",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-6992694218",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-6e7dd93494",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-70f7f4e5e3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-79bb1c0367",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-820129edbd",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-888cf8259d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-939aab6260",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-945b9220a2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-9838d0597a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-9de2012808",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-a7d327758e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-b19d55c194",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-b679d1c474",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-b9a69015f5",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-be1268222d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-c521f217da",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-ca10be0e21",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-cf22e744e0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-d021ce5108",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-d0ee9abcd6",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-d16dc8d463",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-d6945c168a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-d8c25525cd",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-db2c806a94",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-db55261f35",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-ea058998a1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-ea93a0a325",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-ebca4b556d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-ecf0d6406e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-f435c08ae2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-fbb07bc694",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "synthetic-fd01a7c566",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0137d87ead",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-02981de106",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0384139286",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-086cda6299",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0870b72db8",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0d2de05a27",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0ed05e7564",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-0f9818b379",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-10678d1d89",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-121e61ec5e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-138901ee0f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-14f990d64e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-17ac93367e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-17ed84cd97",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-18666df13e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-1ad00ee8d5",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-1d8c2c20b6",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-1e91d5b37d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-22017f21b3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-22041980b4",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-22f664e97f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-23ab52d5dd",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-253d131c69",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-2593af4b3d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-262544c208",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-26f114cde1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-29ca3070e7",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-2b2298b726",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-2b3afae3df",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-2e605b3932",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-2ed8ce369a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-31b423c493",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-327ac989b7",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-34f2381296",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-36954efe8a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-3744a3f6e0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-3750b8d7c4",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-375cfa14c8",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-37d14c8015",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-393fde4c3e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-3cf55527d6",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4040ee00e3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4627b7d810",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-464d9a8e0d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-46ded7ad0b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-473e136b8b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-487318ce21",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4bd52a5ba0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4c1392c143",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4d07e91880",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4d28b8fa16",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-4ddb326092",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-5157ec30c1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-542c0e62da",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-5555225f7a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-56ec7eab0c",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-57b74312ea",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-582f03407b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-5a19d6a5bc",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-5a7c6abadb",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-5d9ccf1182",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-600916eddd",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-604de394fc",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-61706a0d98",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-618d1bf667",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6197691e47",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-625732ec44",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6289a24f32",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6450a5ba63",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6502b37713",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6673374022",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-672a3df8c9",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6d3b38841a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6d5c1ad765",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6de0e1cf8f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6e79183ae4",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-6fa9f8163e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-71dc7d64f0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-73b71e5674",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7497df9b82",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-75a2630ea7",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-75fa8bbe81",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-76161a6853",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-773185195b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7942dbc3b2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7a3db7a0ed",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7c2c8bbc36",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7eb4038e60",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-7ef04ce0d3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-80790aff9f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8148492763",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-836c82f328",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-851d74d5d9",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-87e5f1dc2f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-880fd17cbb",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8846839469",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-884db4aaf7",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-88cd1a542a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8970388097",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8b9391c26f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8c45df8032",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8ec8e3949f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-8f09ec7314",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-92496dd4aa",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-93c48e837a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-95debdc115",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-9c1eb7d93e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-9ecfb0d906",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-a445c2f86b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-a44ce4a32e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-a5774e1745",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-a830a3a0cc",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-a90acc5979",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-aaeae81eb8",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-adbaacafc1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-af91b39411",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b005c8b989",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b01ea270b0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b08d2dd443",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b0eee92fec",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b19c3f21e2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b6f36732b1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-b90d217d2c",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-bd215f764e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-bee31c0aee",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c00c567297",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c164c9c118",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c2657d195a",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c326465e92",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c3c0043be0",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c6971fe0ba",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c85a0dc35e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c9b979fc74",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-c9c7bedf15",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-cbf3f46082",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ce040d23e8",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-cfe7dc0031",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d38e10afe1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d55af9f777",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d5827bd2e2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d62ad6e6fd",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d689e0c965",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d6c75687be",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-d8b6bb4b89",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-da3443cb97",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-daabd052c4",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-dac7dec6b1",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-dae632a5b3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-df1cbc7740",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-df72ab3949",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-dfe5b5493f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-e1ea061579",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-e4c0d21780",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-e4ee145909",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-e5a90eddee",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-e838bb72fe",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-eabc100c5d",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ee5512d26e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ee79883f02",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-eeefd48d73",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ef25cbfbb9",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f1cba2996f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f22bea059b",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f35c97b1fe",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f5b36ade75",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f6169c6aa2",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f6aa576d4e",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f840fa2e34",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-f925bed0b5",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-fa2f847eda",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-fdaf9655f3",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-fe30e31c2f",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-fea16d4e85",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ff3ced74da",
+            "b": 0.0692,
+            "se": 1.4521
+          },
+          {
+            "task_id": "variant-ffb689522a",
+            "b": 0.0692,
+            "se": 1.4521
+          }
+        ]
+      }
+    },
+    "notes": [
+      "fewer than 2 graded solvers: difficulties only re-express pass rates (priors dominate)"
+    ],
+    "controls_included": false,
+    "tasks_scored": 243,
+    "difficulty": {
+      "min": -1.8499,
+      "mean": 0.0139,
+      "max": 0.0692
+    },
+    "hardest": [
+      {
+        "task_id": "variant-ffb689522a",
+        "difficulty": 0.0692
+      },
+      {
+        "task_id": "variant-ff3ced74da",
+        "difficulty": 0.0692
+      },
+      {
+        "task_id": "variant-fea16d4e85",
+        "difficulty": 0.0692
+      },
+      {
+        "task_id": "variant-fe30e31c2f",
+        "difficulty": 0.0692
+      },
+      {
+        "task_id": "variant-fdaf9655f3",
+        "difficulty": 0.0692
+      }
+    ]
+  },
+  "robustness": {
+    "schema": "forgebench.memorization/v1",
+    "tiers": [
+      "surface"
+    ],
+    "min_pairs": 5,
+    "confidence": 0.95,
+    "n_tasks": 243,
+    "n_originals": 62,
+    "n_variants": 75,
+    "n_pairs": 75,
+    "unpaired_variants": [],
+    "solvers": {
+      "heuristic": {
+        "n_pairs": 75,
+        "pairs_missing_calibration": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+        "orig_pass_rate": 0.0133,
+        "variant_pass_rate": 0.0133,
+        "gap": 0.0,
+        "mcnemar": {
+          "b_original_only": 0,
+          "c_variant_only": 0,
+          "p_value": null,
+          "note": "not applicable: no discordant pairs"
+        },
+        "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+      }
+    },
+    "families": {
+      "mined-14904c1996": {
+        "original": "mined-14904c1996",
+        "variants": [
+          "variant-6450a5ba63"
+        ],
+        "flags": []
+      },
+      "mined-2afaf96e1b": {
+        "original": "mined-2afaf96e1b",
+        "variants": [
+          "variant-f6aa576d4e"
+        ],
+        "flags": []
+      },
+      "mined-490273d6e1": {
+        "original": "mined-490273d6e1",
+        "variants": [
+          "variant-93c48e837a"
+        ],
+        "flags": []
+      },
+      "mined-abee4db986": {
+        "original": "mined-abee4db986",
+        "variants": [
+          "variant-0870b72db8"
+        ],
+        "flags": []
+      },
+      "mined-c15e0e182d": {
+        "original": "mined-c15e0e182d",
+        "variants": [
+          "variant-0ed05e7564"
+        ],
+        "flags": []
+      },
+      "mined-fa1dcad33d": {
+        "original": "mined-fa1dcad33d",
+        "variants": [
+          "variant-9c1eb7d93e"
+        ],
+        "flags": []
+      },
+      "synthetic-0aaec02221": {
+        "original": "synthetic-0aaec02221",
+        "variants": [
+          "variant-e66983e82f"
+        ],
+        "flags": []
+      },
+      "synthetic-0c8d9f006c": {
+        "original": "synthetic-0c8d9f006c",
+        "variants": [
+          "variant-57b74312ea"
+        ],
+        "flags": []
+      },
+      "synthetic-102363618b": {
+        "original": "synthetic-102363618b",
+        "variants": [
+          "variant-02981de106"
+        ],
+        "flags": []
+      },
+      "synthetic-11ed2da2e0": {
+        "original": "synthetic-11ed2da2e0",
+        "variants": [
+          "variant-6197691e47"
+        ],
+        "flags": []
+      },
+      "synthetic-129aac5e2a": {
+        "original": "synthetic-129aac5e2a",
+        "variants": [
+          "variant-56ec7eab0c"
+        ],
+        "flags": []
+      },
+      "synthetic-13e84d3099": {
+        "original": "synthetic-13e84d3099",
+        "variants": [
+          "variant-5a19d6a5bc",
+          "variant-c9c7bedf15"
+        ],
+        "flags": []
+      },
+      "synthetic-1671cae5c0": {
+        "original": "synthetic-1671cae5c0",
+        "variants": [
+          "variant-75fa8bbe81"
+        ],
+        "flags": []
+      },
+      "synthetic-193c7f3b02": {
+        "original": "synthetic-193c7f3b02",
+        "variants": [
+          "variant-2ed8ce369a"
+        ],
+        "flags": []
+      },
+      "synthetic-198c5f9c62": {
+        "original": "synthetic-198c5f9c62",
+        "variants": [
+          "variant-3cf55527d6",
+          "variant-d38e10afe1"
+        ],
+        "flags": []
+      },
+      "synthetic-1a4958d55f": {
+        "original": "synthetic-1a4958d55f",
+        "variants": [
+          "variant-17ed84cd97"
+        ],
+        "flags": []
+      },
+      "synthetic-205744451e": {
+        "original": "synthetic-205744451e",
+        "variants": [
+          "variant-0d2de05a27",
+          "variant-6de0e1cf8f"
+        ],
+        "flags": []
+      },
+      "synthetic-27780ba987": {
+        "original": "synthetic-27780ba987",
+        "variants": [
+          "variant-e4ee145909"
+        ],
+        "flags": []
+      },
+      "synthetic-2e2891fe55": {
+        "original": "synthetic-2e2891fe55",
+        "variants": [
+          "variant-ef25cbfbb9"
+        ],
+        "flags": []
+      },
+      "synthetic-30e402f265": {
+        "original": "synthetic-30e402f265",
+        "variants": [
+          "variant-121e61ec5e"
+        ],
+        "flags": []
+      },
+      "synthetic-337d044100": {
+        "original": "synthetic-337d044100",
+        "variants": [
+          "variant-1d8c2c20b6",
+          "variant-ee79883f02"
+        ],
+        "flags": []
+      },
+      "synthetic-33dd641922": {
+        "original": "synthetic-33dd641922",
+        "variants": [
+          "variant-ffb689522a"
+        ],
+        "flags": []
+      },
+      "synthetic-3636f86994": {
+        "original": "synthetic-3636f86994",
+        "variants": [
+          "variant-7ef04ce0d3"
+        ],
+        "flags": []
+      },
+      "synthetic-3650b49af1": {
+        "original": "synthetic-3650b49af1",
+        "variants": [
+          "variant-4c1392c143",
+          "variant-8b9391c26f"
+        ],
+        "flags": []
+      },
+      "synthetic-447354cff5": {
+        "original": "synthetic-447354cff5",
+        "variants": [
+          "variant-6d3b38841a"
+        ],
+        "flags": []
+      },
+      "synthetic-4f828a1e31": {
+        "original": "synthetic-4f828a1e31",
+        "variants": [
+          "variant-4bd52a5ba0",
+          "variant-f1cba2996f"
+        ],
+        "flags": []
+      },
+      "synthetic-534491a917": {
+        "original": "synthetic-534491a917",
+        "variants": [
+          "variant-aaeae81eb8"
+        ],
+        "flags": []
+      },
+      "synthetic-5ad1b912fe": {
+        "original": "synthetic-5ad1b912fe",
+        "variants": [
+          "variant-80790aff9f",
+          "variant-c85a0dc35e"
+        ],
+        "flags": []
+      },
+      "synthetic-5e49697231": {
+        "original": "synthetic-5e49697231",
+        "variants": [
+          "variant-34f2381296",
+          "variant-f5b36ade75"
+        ],
+        "flags": []
+      },
+      "synthetic-645e7e2d60": {
+        "original": "synthetic-645e7e2d60",
+        "variants": [
+          "variant-5157ec30c1",
+          "variant-836c82f328"
+        ],
+        "flags": []
+      },
+      "synthetic-6992694218": {
+        "original": "synthetic-6992694218",
+        "variants": [
+          "variant-0137d87ead"
+        ],
+        "flags": []
+      },
+      "synthetic-6e7dd93494": {
+        "original": "synthetic-6e7dd93494",
+        "variants": [
+          "variant-36954efe8a"
+        ],
+        "flags": []
+      },
+      "synthetic-70f7f4e5e3": {
+        "original": "synthetic-70f7f4e5e3",
+        "variants": [
+          "variant-4040ee00e3",
+          "variant-625732ec44"
+        ],
+        "flags": []
+      },
+      "synthetic-79bb1c0367": {
+        "original": "synthetic-79bb1c0367",
+        "variants": [
+          "variant-5d9ccf1182"
+        ],
+        "flags": []
+      },
+      "synthetic-820129edbd": {
+        "original": "synthetic-820129edbd",
+        "variants": [
+          "variant-87e5f1dc2f"
+        ],
+        "flags": []
+      },
+      "synthetic-888cf8259d": {
+        "original": "synthetic-888cf8259d",
+        "variants": [
+          "variant-542c0e62da"
+        ],
+        "flags": []
+      },
+      "synthetic-939aab6260": {
+        "original": "synthetic-939aab6260",
+        "variants": [
+          "variant-2e605b3932",
+          "variant-464d9a8e0d"
+        ],
+        "flags": []
+      },
+      "synthetic-945b9220a2": {
+        "original": "synthetic-945b9220a2",
+        "variants": [
+          "variant-4d07e91880"
+        ],
+        "flags": []
+      },
+      "synthetic-9838d0597a": {
+        "original": "synthetic-9838d0597a",
+        "variants": [
+          "variant-dae632a5b3"
+        ],
+        "flags": []
+      },
+      "synthetic-9de2012808": {
+        "original": "synthetic-9de2012808",
+        "variants": [
+          "variant-487318ce21"
+        ],
+        "flags": []
+      },
+      "synthetic-a7d327758e": {
+        "original": "synthetic-a7d327758e",
+        "variants": [
+          "variant-b08d2dd443"
+        ],
+        "flags": []
+      },
+      "synthetic-b19d55c194": {
+        "original": "synthetic-b19d55c194",
+        "variants": [
+          "variant-18666df13e"
+        ],
+        "flags": []
+      },
+      "synthetic-b679d1c474": {
+        "original": "synthetic-b679d1c474",
+        "variants": [
+          "variant-c164c9c118"
+        ],
+        "flags": []
+      },
+      "synthetic-b9a69015f5": {
+        "original": "synthetic-b9a69015f5",
+        "variants": [
+          "variant-37d14c8015"
+        ],
+        "flags": []
+      },
+      "synthetic-be1268222d": {
+        "original": "synthetic-be1268222d",
+        "variants": [
+          "variant-61706a0d98"
+        ],
+        "flags": []
+      },
+      "synthetic-c521f217da": {
+        "original": "synthetic-c521f217da",
+        "variants": [
+          "variant-8f09ec7314"
+        ],
+        "flags": []
+      },
+      "synthetic-ca10be0e21": {
+        "original": "synthetic-ca10be0e21",
+        "variants": [
+          "variant-8ec8e3949f"
+        ],
+        "flags": []
+      },
+      "synthetic-cf22e744e0": {
+        "original": "synthetic-cf22e744e0",
+        "variants": [
+          "variant-14f990d64e"
+        ],
+        "flags": []
+      },
+      "synthetic-d021ce5108": {
+        "original": "synthetic-d021ce5108",
+        "variants": [
+          "variant-7c2c8bbc36"
+        ],
+        "flags": []
+      },
+      "synthetic-d0ee9abcd6": {
+        "original": "synthetic-d0ee9abcd6",
+        "variants": [
+          "variant-b01ea270b0"
+        ],
+        "flags": []
+      },
+      "synthetic-d16dc8d463": {
+        "original": "synthetic-d16dc8d463",
+        "variants": [
+          "variant-fdaf9655f3"
+        ],
+        "flags": []
+      },
+      "synthetic-d6945c168a": {
+        "original": "synthetic-d6945c168a",
+        "variants": [
+          "variant-3744a3f6e0"
+        ],
+        "flags": []
+      },
+      "synthetic-d8c25525cd": {
+        "original": "synthetic-d8c25525cd",
+        "variants": [
+          "variant-75a2630ea7"
+        ],
+        "flags": []
+      },
+      "synthetic-db2c806a94": {
+        "original": "synthetic-db2c806a94",
+        "variants": [
+          "variant-b0eee92fec"
+        ],
+        "flags": []
+      },
+      "synthetic-db55261f35": {
+        "original": "synthetic-db55261f35",
+        "variants": [
+          "variant-7a3db7a0ed",
+          "variant-7eb4038e60"
+        ],
+        "flags": []
+      },
+      "synthetic-ea058998a1": {
+        "original": "synthetic-ea058998a1",
+        "variants": [
+          "variant-dac7dec6b1"
+        ],
+        "flags": []
+      },
+      "synthetic-ea93a0a325": {
+        "original": "synthetic-ea93a0a325",
+        "variants": [
+          "variant-22017f21b3"
+        ],
+        "flags": []
+      },
+      "synthetic-ebca4b556d": {
+        "original": "synthetic-ebca4b556d",
+        "variants": [
+          "variant-71dc7d64f0"
+        ],
+        "flags": []
+      },
+      "synthetic-ecf0d6406e": {
+        "original": "synthetic-ecf0d6406e",
+        "variants": [
+          "variant-bee31c0aee"
+        ],
+        "flags": []
+      },
+      "synthetic-f435c08ae2": {
+        "original": "synthetic-f435c08ae2",
+        "variants": [
+          "variant-b19c3f21e2"
+        ],
+        "flags": []
+      },
+      "synthetic-fbb07bc694": {
+        "original": "synthetic-fbb07bc694",
+        "variants": [
+          "variant-fea16d4e85"
+        ],
+        "flags": []
+      },
+      "synthetic-fd01a7c566": {
+        "original": "synthetic-fd01a7c566",
+        "variants": [
+          "variant-23ab52d5dd",
+          "variant-4627b7d810"
+        ],
+        "flags": []
+      }
+    },
+    "flagged_families": [],
+    "per_task": {},
+    "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=75)",
+    "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+  },
+  "report_card": {
+    "schema": "forgebench.report_card/v1",
+    "counts": {
+      "tasks": 243,
+      "kind": {
+        "bug_fix": 148,
+        "feature": 95
+      },
+      "language": {
+        "javascript": 36,
+        "python": 207
+      },
+      "origin": {
+        "mined": 6,
+        "synthetic": 56,
+        "variant": 181
+      },
+      "difficulty": {
+        "easy": 7,
+        "unsolved": 236
+      },
+      "tier": {
+        "original": 62,
+        "semantic": 40,
+        "structural": 66,
+        "surface": 75
+      },
+      "domain": {
+        "data-cleaning": 8,
+        "dates": 4,
+        "e-commerce": 85,
+        "education": 8,
+        "library-loans": 54,
+        "money": 12,
+        "pagination": 8,
+        "rate-limiting": 4,
+        "scheduling": 4,
+        "statistics": 16,
+        "text": 12,
+        "time": 4,
+        "validation": 4,
+        "versioning": 20
+      },
+      "generator": {
+        "git_miner": 19,
+        "repo_bug": 56,
+        "repo_feature": 52,
+        "spec": 56,
+        "synthetic": 60
+      },
+      "families": 62
+    },
+    "validity": {
+      "reports": 243,
+      "tasks_without_report": 0,
+      "valid": 243,
+      "valid_rate": 1.0,
+      "flaky": 0,
+      "reference_passes": 243,
+      "original_fails": 243,
+      "top_reasons": {},
+      "checks": {
+        "ac_coverage": {
+          "passed": 168,
+          "total": 168,
+          "rate": 1.0
+        },
+        "declared_lists": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "fail_to_pass": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "leakage": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "mutation": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "not_flaky": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "original_fails": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "reference_passes": {
+          "passed": 243,
+          "total": 243,
+          "rate": 1.0
+        },
+        "shortcut_probe": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1.0
+        },
+        "stub_probe": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1.0
+        }
+      }
+    },
+    "mutation": {
+      "n": 243,
+      "min": 0.5,
+      "p25": 0.9,
+      "median": 0.95,
+      "p75": 1.0,
+      "max": 1.0,
+      "mean": 0.9246,
+      "histogram": {
+        "0.0-0.2": 0,
+        "0.2-0.4": 0,
+        "0.4-0.6": 2,
+        "0.6-0.8": 13,
+        "0.8-1.0": 228
+      },
+      "threshold": 0.6,
+      "below_threshold": 2,
+      "below_threshold_ids": [
+        "mined-fa1dcad33d",
+        "variant-f925bed0b5"
+      ],
+      "mutants_total": 4856,
+      "mutants_killed": 4491
+    },
+    "amplification": {
+      "tasks_amplified": 0,
+      "tests_added": 0,
+      "mean_before": null,
+      "mean_after": null
+    },
+    "ac_coverage": {
+      "tasks_with_acs": 168,
+      "acs_total": 676,
+      "acs_covered": 676,
+      "coverage": 1.0,
+      "tasks_fully_covered": 168
+    },
+    "tests": {
+      "tasks_with_test_ids": 243,
+      "fail_to_pass_total": 1086,
+      "pass_to_pass_total": 9020,
+      "tasks_without_fail_to_pass": []
+    },
+    "solver_ladder": [
+      {
+        "solver": "null",
+        "control": true,
+        "tasks": 243,
+        "graded_tasks": 243,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "tests_failed": 243
+        }
+      },
+      {
+        "solver": "heuristic",
+        "control": false,
+        "tasks": 243,
+        "graded_tasks": 243,
+        "solved_tasks": 7,
+        "pass_rate": 0.0288,
+        "pass_at_k": {
+          "1": 0.0288
+        },
+        "modes": {
+          "no_patch": 95,
+          "passed": 7,
+          "regression": 7,
+          "tests_failed": 134
+        }
+      },
+      {
+        "solver": "reference",
+        "control": true,
+        "tasks": 243,
+        "graded_tasks": 243,
+        "solved_tasks": 243,
+        "pass_rate": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "modes": {
+          "passed": 243
+        }
+      }
+    ],
+    "irt": {
+      "available": true,
+      "source": "fit",
+      "tasks": 243,
+      "difficulty": {
+        "n": 243,
+        "min": -1.8499,
+        "p25": 0.0692,
+        "median": 0.0692,
+        "p75": 0.0692,
+        "max": 0.0692,
+        "mean": 0.0139
+      },
+      "solver_ability": {
+        "heuristic": -3.381
+      },
+      "converged": true
+    },
+    "near_duplicate_screen": {
+      "label": "near-duplicate screen (MinHash, signatures only)",
+      "corpora": [
+        {
+          "name": "HumanEval",
+          "license": "MIT",
+          "items": 164
+        },
+        {
+          "name": "MBPP",
+          "license": "CC-BY-4.0",
+          "items": 974
+        }
+      ],
+      "threshold": 0.8,
+      "screened": 207,
+      "flagged": 0,
+      "flagged_ids": [],
+      "max_score": 0.1875,
+      "top": [
+        {
+          "task_id": "variant-262544c208",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "variant-2b3afae3df",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "variant-327ac989b7",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "variant-af91b39411",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "variant-b6f36732b1",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        }
+      ],
+      "wording": "A near-duplicate screen against hashed signatures of public benchmarks. A low score does not prove a task is contamination-free: paraphrases can evade n-gram screens."
+    },
+    "false_pass_audit": {
+      "weak_solvers": [
+        "heuristic",
+        "null"
+      ],
+      "audited_tasks": 243,
+      "flagged_tasks": 5,
+      "false_pass_rate": 0.0206,
+      "items": [
+        {
+          "task_id": "synthetic-0aaec02221",
+          "solver": "heuristic",
+          "reason": "weak-solver patch passes but differs from the reference: weak tests or an alternative valid fix; expert review"
+        },
+        {
+          "task_id": "variant-e66983e82f",
+          "solver": "heuristic",
+          "reason": "weak-solver patch passes but differs from the reference: weak tests or an alternative valid fix; expert review"
+        },
+        {
+          "task_id": "variant-acc0861005",
+          "solver": "heuristic",
+          "reason": "weak-solver patch passes but differs from the reference: weak tests or an alternative valid fix; expert review"
+        },
+        {
+          "task_id": "variant-7f7cfe682e",
+          "solver": "heuristic",
+          "reason": "weak-solver patch passes but differs from the reference: weak tests or an alternative valid fix; expert review"
+        },
+        {
+          "task_id": "variant-564073ba99",
+          "solver": "heuristic",
+          "reason": "weak-solver patch passes but differs from the reference: weak tests or an alternative valid fix; expert review"
+        }
+      ],
+      "genuine_pattern_fixes": [
+        {
+          "task_id": "variant-74a453462b",
+          "solver": "heuristic"
+        },
+        {
+          "task_id": "variant-09089c5245",
+          "solver": "heuristic"
+        }
+      ],
+      "definition": "share of calibrated tasks that the null control or a weak baseline passes with a patch not equivalent to the reference; each is queued for expert review"
+    },
+    "review_queue": [
+      "mined-fa1dcad33d",
+      "synthetic-0aaec02221",
+      "variant-564073ba99",
+      "variant-7f7cfe682e",
+      "variant-acc0861005",
+      "variant-e66983e82f",
+      "variant-f925bed0b5"
+    ],
+    "notes": [],
+    "memorization": {
+      "n_pairs": 75,
+      "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=75)",
+      "flagged_families": [],
+      "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+    },
+    "diversity": {
+      "n_tasks": 243,
+      "params": {
+        "k": 5,
+        "num_perm": 128,
+        "bands": 32,
+        "near_dup_threshold": 0.8,
+        "max_pairs": 20000,
+        "seed": 0
+      },
+      "lexical_diversity": 0.9676,
+      "lexical_diversity_cross_family": 0.9755,
+      "mean_pairwise_jaccard": 0.0324,
+      "mean_intra_family_jaccard": 0.6721,
+      "pairs_compared": 20000,
+      "coverage_entropy": 0.779333,
+      "n_categories": 20,
+      "categories": {
+        "bug_fix|arithmetic|javascript": 8,
+        "bug_fix|arithmetic|python": 13,
+        "bug_fix|boundary|javascript": 4,
+        "bug_fix|boundary|python": 27,
+        "bug_fix|comparison|javascript": 1,
+        "bug_fix|comparison|python": 13,
+        "bug_fix|exception|javascript": 6,
+        "bug_fix|exception|python": 4,
+        "bug_fix|logic|javascript": 4,
+        "bug_fix|logic|python": 22,
+        "bug_fix|loop|python": 1,
+        "bug_fix|none|python": 18,
+        "bug_fix|null-check|python": 6,
+        "bug_fix|return|python": 9,
+        "bug_fix|string|javascript": 1,
+        "bug_fix|string|python": 4,
+        "bug_fix|type|javascript": 3,
+        "bug_fix|type|python": 4,
+        "feature|feature|javascript": 9,
+        "feature|feature|python": 86
+      },
+      "dimension_entropy": {
+        "kind": 0.965408,
+        "language": 0.605187,
+        "bug_tag": 0.79973,
+        "origin": 0.590778,
+        "generator": 0.963721,
+        "domain": 0.780047,
+        "tier": 0.982718
+      },
+      "dimension_counts": {
+        "kind": {
+          "bug_fix": 148,
+          "feature": 95
+        },
+        "language": {
+          "javascript": 36,
+          "python": 207
+        },
+        "bug_tag": {
+          "arithmetic": 21,
+          "boundary": 31,
+          "comparison": 14,
+          "exception": 10,
+          "feature": 95,
+          "logic": 26,
+          "loop": 1,
+          "none": 18,
+          "null-check": 6,
+          "return": 9,
+          "string": 5,
+          "type": 7
+        },
+        "origin": {
+          "mined": 6,
+          "synthetic": 56,
+          "variant": 181
+        },
+        "generator": {
+          "git_miner": 19,
+          "repo_bug": 56,
+          "repo_feature": 52,
+          "spec": 56,
+          "synthetic": 60
+        },
+        "domain": {
+          "data-cleaning": 8,
+          "dates": 4,
+          "e-commerce": 85,
+          "education": 8,
+          "library-loans": 54,
+          "money": 12,
+          "pagination": 8,
+          "rate-limiting": 4,
+          "scheduling": 4,
+          "statistics": 16,
+          "text": 12,
+          "time": 4,
+          "validation": 4,
+          "versioning": 20
+        },
+        "tier": {
+          "base": 62,
+          "semantic": 40,
+          "structural": 66,
+          "surface": 75
+        }
+      },
+      "diversity_score": 0.7541,
+      "near_duplicates": {
+        "threshold": 0.8,
+        "pairs_total": 156,
+        "pairs_cross_family": 3,
+        "pairs_intra_family": 153,
+        "near_dup_rate": 0.0206,
+        "strict_threshold": 0.9,
+        "pairs_any_at_strict": 108,
+        "near_dup_rate_any_pair_at_strict": 0.5926,
+        "target_rate": 0.05,
+        "meets_target": true,
+        "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+        "examples": [
+          {
+            "a": "variant-5555225f7a",
+            "b": "variant-a90acc5979",
+            "jaccard": 0.8062,
+            "same_family": false
+          },
+          {
+            "a": "variant-851d74d5d9",
+            "b": "variant-e838bb72fe",
+            "jaccard": 0.8656,
+            "same_family": false
+          },
+          {
+            "a": "variant-a90acc5979",
+            "b": "variant-f22bea059b",
+            "jaccard": 0.8034,
+            "same_family": false
+          }
+        ],
+        "intra_family_examples": [
+          {
+            "a": "mined-14904c1996",
+            "b": "variant-cfe7dc0031",
+            "jaccard": 0.9497,
+            "same_family": true
+          },
+          {
+            "a": "mined-2afaf96e1b",
+            "b": "variant-f35c97b1fe",
+            "jaccard": 1.0,
+            "same_family": true
+          },
+          {
+            "a": "mined-2afaf96e1b",
+            "b": "variant-f6aa576d4e",
+            "jaccard": 0.8423,
+            "same_family": true
+          },
+          {
+            "a": "mined-490273d6e1",
+            "b": "variant-672a3df8c9",
+            "jaccard": 0.9401,
+            "same_family": true
+          },
+          {
+            "a": "mined-abee4db986",
+            "b": "variant-0870b72db8",
+            "jaccard": 0.8529,
+            "same_family": true
+          },
+          {
+            "a": "mined-abee4db986",
+            "b": "variant-ce040d23e8",
+            "jaccard": 1.0,
+            "same_family": true
+          },
+          {
+            "a": "mined-c15e0e182d",
+            "b": "variant-0ed05e7564",
+            "jaccard": 0.8189,
+            "same_family": true
+          },
+          {
+            "a": "mined-c15e0e182d",
+            "b": "variant-df72ab3949",
+            "jaccard": 1.0,
+            "same_family": true
+          },
+          {
+            "a": "mined-fa1dcad33d",
+            "b": "variant-f925bed0b5",
+            "jaccard": 0.9457,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-0aaec02221",
+            "b": "variant-acc0861005",
+            "jaccard": 1.0,
+            "same_family": true
+          }
+        ]
+      },
+      "exact_duplicates": 0,
+      "families": {
+        "n_families": 62,
+        "mean_size": 3.9194,
+        "max_size": 4,
+        "size_histogram": {
+          "3": 5,
+          "4": 57
+        },
+        "multi_tier_families": 62,
+        "multi_tier_rate": 1.0
+      },
+      "variants": {
+        "n_variants": 181,
+        "by_variator": {
+          "bug_swap": 34,
+          "constant_change": 3,
+          "distractors": 26,
+          "module_move": 25,
+          "paraphrase": 32,
+          "rename": 43,
+          "requirement_change": 3,
+          "split_function": 15
+        },
+        "by_tier": {
+          "semantic": 40,
+          "structural": 66,
+          "surface": 75
+        },
+        "distance_by_tier": {
+          "semantic": {
+            "n": 40,
+            "mean": 0.3313,
+            "median": 0.3982,
+            "min": 0.0109,
+            "max": 0.4342,
+            "stdev": 0.1344,
+            "p25": 0.3058,
+            "p75": 0.4073,
+            "histogram": {
+              "0.0-0.1": 6,
+              "0.1-0.2": 0,
+              "0.2-0.3": 4,
+              "0.3-0.4": 15,
+              "0.4-0.5": 15,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "structural": {
+            "n": 66,
+            "mean": 0.0379,
+            "median": 0.0159,
+            "min": 0.0011,
+            "max": 0.2086,
+            "stdev": 0.0541,
+            "p25": 0.0099,
+            "p75": 0.0232,
+            "histogram": {
+              "0.0-0.1": 55,
+              "0.1-0.2": 9,
+              "0.2-0.3": 2,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "surface": {
+            "n": 75,
+            "mean": 0.1923,
+            "median": 0.2389,
+            "min": 0.007,
+            "max": 0.4591,
+            "stdev": 0.1482,
+            "p25": 0.0335,
+            "p75": 0.3184,
+            "histogram": {
+              "0.0-0.1": 32,
+              "0.1-0.2": 0,
+              "0.2-0.3": 20,
+              "0.3-0.4": 19,
+              "0.4-0.5": 4,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "distance_by_variator": {
+          "bug_swap": {
+            "n": 34,
+            "mean": 0.3842,
+            "median": 0.3997,
+            "min": 0.2358,
+            "max": 0.4342,
+            "stdev": 0.0506,
+            "p25": 0.3896,
+            "p75": 0.4082,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 4,
+              "0.3-0.4": 15,
+              "0.4-0.5": 15,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "constant_change": {
+            "n": 3,
+            "mean": 0.0168,
+            "median": 0.0195,
+            "min": 0.0109,
+            "max": 0.02,
+            "stdev": 0.0042,
+            "p25": 0.0152,
+            "p75": 0.0198,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "distractors": {
+            "n": 26,
+            "mean": 0.0726,
+            "median": 0.0171,
+            "min": 0.0037,
+            "max": 0.2086,
+            "stdev": 0.0732,
+            "p25": 0.0081,
+            "p75": 0.1335,
+            "histogram": {
+              "0.0-0.1": 15,
+              "0.1-0.2": 9,
+              "0.2-0.3": 2,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "module_move": {
+            "n": 25,
+            "mean": 0.0144,
+            "median": 0.0147,
+            "min": 0.0048,
+            "max": 0.0324,
+            "stdev": 0.0068,
+            "p25": 0.0093,
+            "p75": 0.0186,
+            "histogram": {
+              "0.0-0.1": 25,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "paraphrase": {
+            "n": 32,
+            "mean": 0.03,
+            "median": 0.0305,
+            "min": 0.007,
+            "max": 0.0598,
+            "stdev": 0.0153,
+            "p25": 0.0159,
+            "p75": 0.0415,
+            "histogram": {
+              "0.0-0.1": 32,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "rename": {
+            "n": 43,
+            "mean": 0.3131,
+            "median": 0.3092,
+            "min": 0.2047,
+            "max": 0.4591,
+            "stdev": 0.0627,
+            "p25": 0.259,
+            "p75": 0.3648,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 20,
+              "0.3-0.4": 19,
+              "0.4-0.5": 4,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "requirement_change": {
+            "n": 3,
+            "mean": 0.0462,
+            "median": 0.0462,
+            "min": 0.0398,
+            "max": 0.0527,
+            "stdev": 0.0053,
+            "p25": 0.043,
+            "p75": 0.0494,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "split_function": {
+            "n": 15,
+            "mean": 0.0167,
+            "median": 0.0167,
+            "min": 0.0011,
+            "max": 0.0247,
+            "stdev": 0.0052,
+            "p25": 0.0157,
+            "p75": 0.0185,
+            "histogram": {
+              "0.0-0.1": 15,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "components_by_tier": {
+          "semantic": {
+            "ast": {
+              "n": 40,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 40,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 40,
+              "mean": 0.0744,
+              "median": 0.0461,
+              "min": 0.0,
+              "max": 0.2755,
+              "stdev": 0.0833,
+              "p25": 0.0025,
+              "p75": 0.1137,
+              "histogram": {
+                "0.0-0.1": 29,
+                "0.1-0.2": 4,
+                "0.2-0.3": 7,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 40,
+              "mean": 0.7218,
+              "median": 0.9304,
+              "min": 0.0,
+              "max": 1.0,
+              "stdev": 0.3632,
+              "p25": 0.5289,
+              "p75": 0.9958,
+              "histogram": {
+                "0.0-0.1": 5,
+                "0.1-0.2": 2,
+                "0.2-0.3": 1,
+                "0.3-0.4": 1,
+                "0.4-0.5": 0,
+                "0.5-0.6": 2,
+                "0.6-0.7": 0,
+                "0.7-0.8": 3,
+                "0.8-0.9": 4,
+                "0.9-1.0": 22
+              }
+            },
+            "prompt": {
+              "n": 40,
+              "mean": 0.8328,
+              "median": 0.975,
+              "min": 0.0,
+              "max": 1.0,
+              "stdev": 0.3268,
+              "p25": 0.9318,
+              "p75": 0.992,
+              "histogram": {
+                "0.0-0.1": 4,
+                "0.1-0.2": 2,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 34
+              }
+            },
+            "tests": {
+              "n": 40,
+              "mean": 0.0119,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.1656,
+              "stdev": 0.0337,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 39,
+                "0.1-0.2": 1,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          },
+          "structural": {
+            "ast": {
+              "n": 66,
+              "mean": 0.07,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.5291,
+              "stdev": 0.1377,
+              "p25": 0.0,
+              "p75": 0.0418,
+              "histogram": {
+                "0.0-0.1": 54,
+                "0.1-0.2": 1,
+                "0.2-0.3": 4,
+                "0.3-0.4": 3,
+                "0.4-0.5": 3,
+                "0.5-0.6": 1,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 66,
+              "mean": 0.0722,
+              "median": 0.0276,
+              "min": 0.0,
+              "max": 0.4463,
+              "stdev": 0.1178,
+              "p25": 0.0029,
+              "p75": 0.0467,
+              "histogram": {
+                "0.0-0.1": 54,
+                "0.1-0.2": 1,
+                "0.2-0.3": 4,
+                "0.3-0.4": 4,
+                "0.4-0.5": 3,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 66,
+              "mean": 0.0047,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.1165,
+              "stdev": 0.0187,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 65,
+                "0.1-0.2": 1,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "prompt": {
+              "n": 66,
+              "mean": 0.0179,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.1224,
+              "stdev": 0.0307,
+              "p25": 0.0,
+              "p75": 0.0291,
+              "histogram": {
+                "0.0-0.1": 64,
+                "0.1-0.2": 2,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "tests": {
+              "n": 66,
+              "mean": 0.0086,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.059,
+              "stdev": 0.0133,
+              "p25": 0.0,
+              "p75": 0.0186,
+              "histogram": {
+                "0.0-0.1": 66,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          },
+          "surface": {
+            "ast": {
+              "n": 75,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 75,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 75,
+              "mean": 0.3036,
+              "median": 0.4626,
+              "min": 0.0,
+              "max": 0.7059,
+              "stdev": 0.2677,
+              "p25": 0.0,
+              "p75": 0.5143,
+              "histogram": {
+                "0.0-0.1": 32,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 16,
+                "0.5-0.6": 19,
+                "0.6-0.7": 7,
+                "0.7-0.8": 1,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 75,
+              "mean": 0.3076,
+              "median": 0.3478,
+              "min": 0.0,
+              "max": 0.9474,
+              "stdev": 0.3016,
+              "p25": 0.0,
+              "p75": 0.5484,
+              "histogram": {
+                "0.0-0.1": 33,
+                "0.1-0.2": 0,
+                "0.2-0.3": 2,
+                "0.3-0.4": 8,
+                "0.4-0.5": 8,
+                "0.5-0.6": 6,
+                "0.6-0.7": 10,
+                "0.7-0.8": 5,
+                "0.8-0.9": 1,
+                "0.9-1.0": 2
+              }
+            },
+            "prompt": {
+              "n": 75,
+              "mean": 0.1955,
+              "median": 0.1968,
+              "min": 0.0,
+              "max": 0.4444,
+              "stdev": 0.0908,
+              "p25": 0.1361,
+              "p75": 0.2513,
+              "histogram": {
+                "0.0-0.1": 12,
+                "0.1-0.2": 26,
+                "0.2-0.3": 29,
+                "0.3-0.4": 6,
+                "0.4-0.5": 2,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "tests": {
+              "n": 75,
+              "mean": 0.1056,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.499,
+              "stdev": 0.1483,
+              "p25": 0.0,
+              "p75": 0.1948,
+              "histogram": {
+                "0.0-0.1": 50,
+                "0.1-0.2": 6,
+                "0.2-0.3": 8,
+                "0.3-0.4": 7,
+                "0.4-0.5": 4,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          }
+        },
+        "semantic_delta_by_tier": {
+          "semantic": {
+            "n": 40,
+            "mean": 0.5463,
+            "median": 0.55,
+            "min": 0.0,
+            "max": 1.0,
+            "stdev": 0.3957,
+            "p25": 0.1429,
+            "p75": 1.0,
+            "histogram": {
+              "0.0-0.1": 8,
+              "0.1-0.2": 4,
+              "0.2-0.3": 1,
+              "0.3-0.4": 3,
+              "0.4-0.5": 1,
+              "0.5-0.6": 3,
+              "0.6-0.7": 2,
+              "0.7-0.8": 2,
+              "0.8-0.9": 3,
+              "0.9-1.0": 13
+            }
+          }
+        }
+      },
+      "method": {
+        "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+        "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+        "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+        "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+      }
+    }
+  },
+  "diversity": {
+    "n_tasks": 243,
+    "params": {
+      "k": 5,
+      "num_perm": 128,
+      "bands": 32,
+      "near_dup_threshold": 0.8,
+      "max_pairs": 20000,
+      "seed": 0
+    },
+    "lexical_diversity": 0.9676,
+    "lexical_diversity_cross_family": 0.9755,
+    "mean_pairwise_jaccard": 0.0324,
+    "mean_intra_family_jaccard": 0.6721,
+    "pairs_compared": 20000,
+    "coverage_entropy": 0.779333,
+    "n_categories": 20,
+    "categories": {
+      "bug_fix|arithmetic|javascript": 8,
+      "bug_fix|arithmetic|python": 13,
+      "bug_fix|boundary|javascript": 4,
+      "bug_fix|boundary|python": 27,
+      "bug_fix|comparison|javascript": 1,
+      "bug_fix|comparison|python": 13,
+      "bug_fix|exception|javascript": 6,
+      "bug_fix|exception|python": 4,
+      "bug_fix|logic|javascript": 4,
+      "bug_fix|logic|python": 22,
+      "bug_fix|loop|python": 1,
+      "bug_fix|none|python": 18,
+      "bug_fix|null-check|python": 6,
+      "bug_fix|return|python": 9,
+      "bug_fix|string|javascript": 1,
+      "bug_fix|string|python": 4,
+      "bug_fix|type|javascript": 3,
+      "bug_fix|type|python": 4,
+      "feature|feature|javascript": 9,
+      "feature|feature|python": 86
+    },
+    "dimension_entropy": {
+      "kind": 0.965408,
+      "language": 0.605187,
+      "bug_tag": 0.79973,
+      "origin": 0.590778,
+      "generator": 0.963721,
+      "domain": 0.780047,
+      "tier": 0.982718
+    },
+    "dimension_counts": {
+      "kind": {
+        "bug_fix": 148,
+        "feature": 95
+      },
+      "language": {
+        "javascript": 36,
+        "python": 207
+      },
+      "bug_tag": {
+        "arithmetic": 21,
+        "boundary": 31,
+        "comparison": 14,
+        "exception": 10,
+        "feature": 95,
+        "logic": 26,
+        "loop": 1,
+        "none": 18,
+        "null-check": 6,
+        "return": 9,
+        "string": 5,
+        "type": 7
+      },
+      "origin": {
+        "mined": 6,
+        "synthetic": 56,
+        "variant": 181
+      },
+      "generator": {
+        "git_miner": 19,
+        "repo_bug": 56,
+        "repo_feature": 52,
+        "spec": 56,
+        "synthetic": 60
+      },
+      "domain": {
+        "data-cleaning": 8,
+        "dates": 4,
+        "e-commerce": 85,
+        "education": 8,
+        "library-loans": 54,
+        "money": 12,
+        "pagination": 8,
+        "rate-limiting": 4,
+        "scheduling": 4,
+        "statistics": 16,
+        "text": 12,
+        "time": 4,
+        "validation": 4,
+        "versioning": 20
+      },
+      "tier": {
+        "base": 62,
+        "semantic": 40,
+        "structural": 66,
+        "surface": 75
+      }
+    },
+    "diversity_score": 0.7541,
+    "near_duplicates": {
+      "threshold": 0.8,
+      "pairs_total": 156,
+      "pairs_cross_family": 3,
+      "pairs_intra_family": 153,
+      "near_dup_rate": 0.0206,
+      "strict_threshold": 0.9,
+      "pairs_any_at_strict": 108,
+      "near_dup_rate_any_pair_at_strict": 0.5926,
+      "target_rate": 0.05,
+      "meets_target": true,
+      "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+      "examples": [
+        {
+          "a": "variant-5555225f7a",
+          "b": "variant-a90acc5979",
+          "jaccard": 0.8062,
+          "same_family": false
+        },
+        {
+          "a": "variant-851d74d5d9",
+          "b": "variant-e838bb72fe",
+          "jaccard": 0.8656,
+          "same_family": false
+        },
+        {
+          "a": "variant-a90acc5979",
+          "b": "variant-f22bea059b",
+          "jaccard": 0.8034,
+          "same_family": false
+        }
+      ],
+      "intra_family_examples": [
+        {
+          "a": "mined-14904c1996",
+          "b": "variant-cfe7dc0031",
+          "jaccard": 0.9497,
+          "same_family": true
+        },
+        {
+          "a": "mined-2afaf96e1b",
+          "b": "variant-f35c97b1fe",
+          "jaccard": 1.0,
+          "same_family": true
+        },
+        {
+          "a": "mined-2afaf96e1b",
+          "b": "variant-f6aa576d4e",
+          "jaccard": 0.8423,
+          "same_family": true
+        },
+        {
+          "a": "mined-490273d6e1",
+          "b": "variant-672a3df8c9",
+          "jaccard": 0.9401,
+          "same_family": true
+        },
+        {
+          "a": "mined-abee4db986",
+          "b": "variant-0870b72db8",
+          "jaccard": 0.8529,
+          "same_family": true
+        },
+        {
+          "a": "mined-abee4db986",
+          "b": "variant-ce040d23e8",
+          "jaccard": 1.0,
+          "same_family": true
+        },
+        {
+          "a": "mined-c15e0e182d",
+          "b": "variant-0ed05e7564",
+          "jaccard": 0.8189,
+          "same_family": true
+        },
+        {
+          "a": "mined-c15e0e182d",
+          "b": "variant-df72ab3949",
+          "jaccard": 1.0,
+          "same_family": true
+        },
+        {
+          "a": "mined-fa1dcad33d",
+          "b": "variant-f925bed0b5",
+          "jaccard": 0.9457,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-0aaec02221",
+          "b": "variant-acc0861005",
+          "jaccard": 1.0,
+          "same_family": true
+        }
+      ]
+    },
+    "exact_duplicates": 0,
+    "families": {
+      "n_families": 62,
+      "mean_size": 3.9194,
+      "max_size": 4,
+      "size_histogram": {
+        "3": 5,
+        "4": 57
+      },
+      "multi_tier_families": 62,
+      "multi_tier_rate": 1.0
+    },
+    "variants": {
+      "n_variants": 181,
+      "by_variator": {
+        "bug_swap": 34,
+        "constant_change": 3,
+        "distractors": 26,
+        "module_move": 25,
+        "paraphrase": 32,
+        "rename": 43,
+        "requirement_change": 3,
+        "split_function": 15
+      },
+      "by_tier": {
+        "semantic": 40,
+        "structural": 66,
+        "surface": 75
+      },
+      "distance_by_tier": {
+        "semantic": {
+          "n": 40,
+          "mean": 0.3313,
+          "median": 0.3982,
+          "min": 0.0109,
+          "max": 0.4342,
+          "stdev": 0.1344,
+          "p25": 0.3058,
+          "p75": 0.4073,
+          "histogram": {
+            "0.0-0.1": 6,
+            "0.1-0.2": 0,
+            "0.2-0.3": 4,
+            "0.3-0.4": 15,
+            "0.4-0.5": 15,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "structural": {
+          "n": 66,
+          "mean": 0.0379,
+          "median": 0.0159,
+          "min": 0.0011,
+          "max": 0.2086,
+          "stdev": 0.0541,
+          "p25": 0.0099,
+          "p75": 0.0232,
+          "histogram": {
+            "0.0-0.1": 55,
+            "0.1-0.2": 9,
+            "0.2-0.3": 2,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "surface": {
+          "n": 75,
+          "mean": 0.1923,
+          "median": 0.2389,
+          "min": 0.007,
+          "max": 0.4591,
+          "stdev": 0.1482,
+          "p25": 0.0335,
+          "p75": 0.3184,
+          "histogram": {
+            "0.0-0.1": 32,
+            "0.1-0.2": 0,
+            "0.2-0.3": 20,
+            "0.3-0.4": 19,
+            "0.4-0.5": 4,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "distance_by_variator": {
+        "bug_swap": {
+          "n": 34,
+          "mean": 0.3842,
+          "median": 0.3997,
+          "min": 0.2358,
+          "max": 0.4342,
+          "stdev": 0.0506,
+          "p25": 0.3896,
+          "p75": 0.4082,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 4,
+            "0.3-0.4": 15,
+            "0.4-0.5": 15,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "constant_change": {
+          "n": 3,
+          "mean": 0.0168,
+          "median": 0.0195,
+          "min": 0.0109,
+          "max": 0.02,
+          "stdev": 0.0042,
+          "p25": 0.0152,
+          "p75": 0.0198,
+          "histogram": {
+            "0.0-0.1": 3,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "distractors": {
+          "n": 26,
+          "mean": 0.0726,
+          "median": 0.0171,
+          "min": 0.0037,
+          "max": 0.2086,
+          "stdev": 0.0732,
+          "p25": 0.0081,
+          "p75": 0.1335,
+          "histogram": {
+            "0.0-0.1": 15,
+            "0.1-0.2": 9,
+            "0.2-0.3": 2,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "module_move": {
+          "n": 25,
+          "mean": 0.0144,
+          "median": 0.0147,
+          "min": 0.0048,
+          "max": 0.0324,
+          "stdev": 0.0068,
+          "p25": 0.0093,
+          "p75": 0.0186,
+          "histogram": {
+            "0.0-0.1": 25,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "paraphrase": {
+          "n": 32,
+          "mean": 0.03,
+          "median": 0.0305,
+          "min": 0.007,
+          "max": 0.0598,
+          "stdev": 0.0153,
+          "p25": 0.0159,
+          "p75": 0.0415,
+          "histogram": {
+            "0.0-0.1": 32,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "rename": {
+          "n": 43,
+          "mean": 0.3131,
+          "median": 0.3092,
+          "min": 0.2047,
+          "max": 0.4591,
+          "stdev": 0.0627,
+          "p25": 0.259,
+          "p75": 0.3648,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 20,
+            "0.3-0.4": 19,
+            "0.4-0.5": 4,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "requirement_change": {
+          "n": 3,
+          "mean": 0.0462,
+          "median": 0.0462,
+          "min": 0.0398,
+          "max": 0.0527,
+          "stdev": 0.0053,
+          "p25": 0.043,
+          "p75": 0.0494,
+          "histogram": {
+            "0.0-0.1": 3,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "split_function": {
+          "n": 15,
+          "mean": 0.0167,
+          "median": 0.0167,
+          "min": 0.0011,
+          "max": 0.0247,
+          "stdev": 0.0052,
+          "p25": 0.0157,
+          "p75": 0.0185,
+          "histogram": {
+            "0.0-0.1": 15,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "components_by_tier": {
+        "semantic": {
+          "ast": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 40,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 40,
+            "mean": 0.0744,
+            "median": 0.0461,
+            "min": 0.0,
+            "max": 0.2755,
+            "stdev": 0.0833,
+            "p25": 0.0025,
+            "p75": 0.1137,
+            "histogram": {
+              "0.0-0.1": 29,
+              "0.1-0.2": 4,
+              "0.2-0.3": 7,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 40,
+            "mean": 0.7218,
+            "median": 0.9304,
+            "min": 0.0,
+            "max": 1.0,
+            "stdev": 0.3632,
+            "p25": 0.5289,
+            "p75": 0.9958,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 2,
+              "0.2-0.3": 1,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 2,
+              "0.6-0.7": 0,
+              "0.7-0.8": 3,
+              "0.8-0.9": 4,
+              "0.9-1.0": 22
+            }
+          },
+          "prompt": {
+            "n": 40,
+            "mean": 0.8328,
+            "median": 0.975,
+            "min": 0.0,
+            "max": 1.0,
+            "stdev": 0.3268,
+            "p25": 0.9318,
+            "p75": 0.992,
+            "histogram": {
+              "0.0-0.1": 4,
+              "0.1-0.2": 2,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 34
+            }
+          },
+          "tests": {
+            "n": 40,
+            "mean": 0.0119,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.1656,
+            "stdev": 0.0337,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 39,
+              "0.1-0.2": 1,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "structural": {
+          "ast": {
+            "n": 66,
+            "mean": 0.07,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.5291,
+            "stdev": 0.1377,
+            "p25": 0.0,
+            "p75": 0.0418,
+            "histogram": {
+              "0.0-0.1": 54,
+              "0.1-0.2": 1,
+              "0.2-0.3": 4,
+              "0.3-0.4": 3,
+              "0.4-0.5": 3,
+              "0.5-0.6": 1,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 66,
+            "mean": 0.0722,
+            "median": 0.0276,
+            "min": 0.0,
+            "max": 0.4463,
+            "stdev": 0.1178,
+            "p25": 0.0029,
+            "p75": 0.0467,
+            "histogram": {
+              "0.0-0.1": 54,
+              "0.1-0.2": 1,
+              "0.2-0.3": 4,
+              "0.3-0.4": 4,
+              "0.4-0.5": 3,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 66,
+            "mean": 0.0047,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.1165,
+            "stdev": 0.0187,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 65,
+              "0.1-0.2": 1,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 66,
+            "mean": 0.0179,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.1224,
+            "stdev": 0.0307,
+            "p25": 0.0,
+            "p75": 0.0291,
+            "histogram": {
+              "0.0-0.1": 64,
+              "0.1-0.2": 2,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 66,
+            "mean": 0.0086,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.059,
+            "stdev": 0.0133,
+            "p25": 0.0,
+            "p75": 0.0186,
+            "histogram": {
+              "0.0-0.1": 66,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "surface": {
+          "ast": {
+            "n": 75,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 75,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 75,
+            "mean": 0.3036,
+            "median": 0.4626,
+            "min": 0.0,
+            "max": 0.7059,
+            "stdev": 0.2677,
+            "p25": 0.0,
+            "p75": 0.5143,
+            "histogram": {
+              "0.0-0.1": 32,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 16,
+              "0.5-0.6": 19,
+              "0.6-0.7": 7,
+              "0.7-0.8": 1,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 75,
+            "mean": 0.3076,
+            "median": 0.3478,
+            "min": 0.0,
+            "max": 0.9474,
+            "stdev": 0.3016,
+            "p25": 0.0,
+            "p75": 0.5484,
+            "histogram": {
+              "0.0-0.1": 33,
+              "0.1-0.2": 0,
+              "0.2-0.3": 2,
+              "0.3-0.4": 8,
+              "0.4-0.5": 8,
+              "0.5-0.6": 6,
+              "0.6-0.7": 10,
+              "0.7-0.8": 5,
+              "0.8-0.9": 1,
+              "0.9-1.0": 2
+            }
+          },
+          "prompt": {
+            "n": 75,
+            "mean": 0.1955,
+            "median": 0.1968,
+            "min": 0.0,
+            "max": 0.4444,
+            "stdev": 0.0908,
+            "p25": 0.1361,
+            "p75": 0.2513,
+            "histogram": {
+              "0.0-0.1": 12,
+              "0.1-0.2": 26,
+              "0.2-0.3": 29,
+              "0.3-0.4": 6,
+              "0.4-0.5": 2,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 75,
+            "mean": 0.1056,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.499,
+            "stdev": 0.1483,
+            "p25": 0.0,
+            "p75": 0.1948,
+            "histogram": {
+              "0.0-0.1": 50,
+              "0.1-0.2": 6,
+              "0.2-0.3": 8,
+              "0.3-0.4": 7,
+              "0.4-0.5": 4,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        }
+      },
+      "semantic_delta_by_tier": {
+        "semantic": {
+          "n": 40,
+          "mean": 0.5463,
+          "median": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "stdev": 0.3957,
+          "p25": 0.1429,
+          "p75": 1.0,
+          "histogram": {
+            "0.0-0.1": 8,
+            "0.1-0.2": 4,
+            "0.2-0.3": 1,
+            "0.3-0.4": 3,
+            "0.4-0.5": 1,
+            "0.5-0.6": 3,
+            "0.6-0.7": 2,
+            "0.7-0.8": 2,
+            "0.8-0.9": 3,
+            "0.9-1.0": 13
+          }
+        }
+      }
+    },
+    "method": {
+      "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+      "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+      "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+      "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+    }
+  },
+  "analysis_status": {
+    "irt": "ok",
+    "memorization": "ok",
+    "diversity": "ok",
+    "report_card": "ok"
+  },
+  "contamination": {
+    "checked": 243,
+    "flagged": 0,
+    "flagged_ids": [],
+    "threshold": 0.8,
+    "mean_score": 0.0931,
+    "max_score": 0.1875,
+    "nearest": [
+      {
+        "task_id": "variant-df72ab3949",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 112,
+        "units_total": 116,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "shopcart/common_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/755",
+            "source": "MBPP",
+            "score": 0.1719,
+            "unit": "dedupe_keep_order"
+          },
+          {
+            "id": "MBPP/533",
+            "source": "MBPP",
+            "score": 0.1328,
+            "unit": "dedupe_keep_order"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-262544c208",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 15,
+        "units_total": 15,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "common_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/921",
+            "source": "MBPP",
+            "score": 0.1797,
+            "unit": "chunked"
+          },
+          {
+            "id": "MBPP/755",
+            "source": "MBPP",
+            "score": 0.1719,
+            "unit": "dedupe_keep_order"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-327ac989b7",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 8,
+        "units_total": 8,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "common_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/581",
+            "source": "MBPP",
+            "score": 0.0859,
+            "unit": "convert_cents"
+          },
+          {
+            "id": "MBPP/151",
+            "source": "MBPP",
+            "score": 0.0781,
+            "unit": "convert_cents"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-b6f36732b1",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 78,
+        "units_total": 80,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "lendlib/value_utils.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/921",
+            "source": "MBPP",
+            "score": 0.1797,
+            "unit": "chunked"
+          },
+          {
+            "id": "MBPP/755",
+            "source": "MBPP",
+            "score": 0.1719,
+            "unit": "dedupe_keep_order"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-f35c97b1fe",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 113,
+        "units_total": 117,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "shopcart/format_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/921",
+            "source": "MBPP",
+            "score": 0.1797,
+            "unit": "chunked"
+          },
+          {
+            "id": "MBPP/755",
+            "source": "MBPP",
+            "score": 0.1719,
+            "unit": "dedupe_keep_order"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      }
+    ]
+  },
+  "rejected": {
+    "total": 7,
+    "by_stage": {
+      "validate_variants": 5,
+      "validate": 2
+    },
+    "by_generator": {
+      "git_miner": 5,
+      "repo_feature": 2
+    },
+    "reasons": {
+      "leakage": 9
+    }
+  },
+  "licenses": {
+    "MIT": 243
+  },
+  "timings_s": {
+    "generate": 124.819,
+    "validate": 160.162,
+    "amplify": 10.702,
+    "vary": 62.487,
+    "validate_variants": 567.012,
+    "calibrate": 223.562,
+    "analyse": 9.231
+  },
+  "components": {
+    "status": {
+      "amplifier": "real",
+      "calibrator": "real",
+      "contamination_checker": "real",
+      "diversity": "real",
+      "generator:git_miner": "real",
+      "generator:repo_bug": "real",
+      "generator:repo_feature": "real",
+      "generator:spec": "real",
+      "generator:synthetic": "real",
+      "irt": "real",
+      "memorization": "real",
+      "report_card": "real",
+      "runner": "real",
+      "solver:heuristic": "real",
+      "solver:null": "real",
+      "solver:reference": "real",
+      "validator": "real",
+      "variation_engine": "real"
+    },
+    "counts": {
+      "real": 18
+    }
+  },
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "159474b0578ab08c41c8c7b3bbed4e62bdb589ebb190dd32279c9cedb2a5d230",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "sorted": true,
+    "volatile_keys_removed": 0,
+    "tasks_jsonl_bytes": 11057984
+  },
+  "files": [
+    "tasks.jsonl",
+    "validation.jsonl",
+    "calibration.jsonl",
+    "summary.json",
+    "swebench_format.jsonl",
+    "datacard.md"
+  ]
+}

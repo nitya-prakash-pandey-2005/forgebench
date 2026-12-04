@@ -1,0 +1,23 @@
+{
+  "module": "dates",
+  "domain": "dates",
+  "summary": "Date helpers for a delivery-slot picker (ISO 'YYYY-MM-DD' strings as UTC days)",
+  "functions": {
+    "daysBetween": {
+      "requirements": [
+        {"text": "Returns the whole number of days from a to b, negative when b is earlier", "tests": ["days between in the same month", "days between across months and leap day", "days between is negative backwards"]},
+        {"text": "Throws RangeError for strings that are not 'YYYY-MM-DD'", "tests": ["days between rejects malformed dates"]},
+        {"text": "Throws RangeError for impossible calendar dates", "tests": ["days between rejects impossible dates"]}
+      ],
+      "examples": ["daysBetween('2026-01-30', '2026-02-02')", "daysBetween('2028-02-27', '2028-03-01')", "daysBetween('2026-06-15', '2026-06-01')", "daysBetween('2026-06-01', '2026-06-01')", "daysBetween('2026-06-31', '2026-07-01')", "daysBetween('2026/06/01', '2026-07-01')"]
+    },
+    "nextDeliveryDates": {
+      "requirements": [
+        {"text": "Returns the next `count` weekday dates strictly after `from` as ISO strings", "tests": ["next delivery dates skip weekends", "next delivery dates start strictly after from", "next delivery dates cross month end"]},
+        {"text": "Dates listed in `blocked` are skipped", "tests": ["next delivery dates skip blocked days"]},
+        {"text": "A count below 1 throws RangeError", "tests": ["next delivery dates reject bad count"]}
+      ],
+      "examples": ["nextDeliveryDates('2026-05-14', 4)", "nextDeliveryDates('2026-05-15', 1)", "nextDeliveryDates('2026-05-16', 2)", "nextDeliveryDates('2026-05-14', 2, ['2026-05-15'])", "nextDeliveryDates('2026-04-29', 3)", "nextDeliveryDates('2026-05-14', -1)"]
+    }
+  }
+}

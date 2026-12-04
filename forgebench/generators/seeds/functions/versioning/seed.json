@@ -1,0 +1,39 @@
+{
+  "module": "versioning",
+  "domain": "versioning",
+  "summary": "Semantic-version helpers for a package registry",
+  "functions": {
+    "parse_version": {
+      "requirements": [
+        {"text": "Parses 'MAJOR.MINOR.PATCH' into a tuple of three ints", "tests": ["test_parse_full"]},
+        {"text": "Allows surrounding whitespace and a leading 'v'; missing MINOR / PATCH default to 0", "tests": ["test_parse_prefix_and_whitespace", "test_parse_missing_parts_default_zero"]},
+        {"text": "Raises ValueError for more than three parts or empty / non-digit parts", "tests": ["test_parse_rejects_bad_input"]}
+      ],
+      "examples": ["parse_version('3.14.159')", "parse_version('v0.9')", "parse_version('7')", "parse_version('1.2.3.4')", "parse_version('1..0')", "parse_version('1.0.beta')", "parse_version('v')"]
+    },
+    "compare_versions": {
+      "requirements": [
+        {"text": "Returns -1, 0 or 1 for older, equal or newer", "tests": ["test_compare_each_component", "test_compare_equal_with_missing_parts"]},
+        {"text": "Components compare numerically, not as text", "tests": ["test_compare_numeric_not_lexicographic"]},
+        {"text": "Missing parts count as 0 and a 'v' prefix is ignored", "tests": ["test_compare_equal_with_missing_parts"]}
+      ],
+      "examples": ["compare_versions('2.10.1', '2.9.7')", "compare_versions('2.9.7', '2.10.1')", "compare_versions('3', '3.0.0')", "compare_versions('1.0.1', '1.0.0')", "compare_versions('0.1.0', '0.0.9')", "compare_versions('v5.0', '5.0.1')"]
+    },
+    "bump": {
+      "requirements": [
+        {"text": "Increments the requested part and resets every part after it to 0", "tests": ["test_bump_patch", "test_bump_minor_resets_patch", "test_bump_major_resets_rest"]},
+        {"text": "Returns the canonical 'X.Y.Z' string (no 'v', short versions padded)", "tests": ["test_bump_major_resets_rest", "test_bump_short_version"]},
+        {"text": "An unknown part raises ValueError", "tests": ["test_bump_rejects_unknown_part"]}
+      ],
+      "examples": ["bump('2.7.9', 'patch')", "bump('2.7.9', 'minor')", "bump('2.7.9', 'major')", "bump('v0.1', 'minor')", "bump('9', 'major')", "bump('1.0.0', 'Major')"]
+    },
+    "latest": {
+      "requirements": [
+        {"text": "Returns the newest version, compared numerically, exactly as written in the input", "tests": ["test_latest_picks_newest", "test_latest_returns_string_as_given", "test_latest_single_and_empty"]},
+        {"text": "Equal versions keep the first one listed", "tests": ["test_latest_ties_keep_first"]},
+        {"text": "An empty list raises ValueError", "tests": ["test_latest_single_and_empty"]}
+      ],
+      "examples": ["latest(['0.2.0', '0.10.0', '0.9.0'])", "latest(['v2', '1.9.9'])", "latest(['2.0', '2.0.0'])", "latest(['1.0.0', '1.0.1', '1.0.0'])", "latest([])"]
+    }
+  }
+}

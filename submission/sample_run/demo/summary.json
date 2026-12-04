@@ -1,0 +1,2778 @@
+{
+  "schema": "forgebench.summary/v2",
+  "generated_at": "2026-12-04T15:03:25Z",
+  "run": {
+    "run_id": "demo-check3",
+    "profile": "demo",
+    "seed": 7,
+    "n_tasks": 8,
+    "generators": [
+      "repo_feature",
+      "synthetic",
+      "spec"
+    ],
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic"
+    ],
+    "samples": 1,
+    "variants_per_task": 1,
+    "variation_tiers": [
+      "surface",
+      "structural",
+      "semantic"
+    ],
+    "max_mutants": 6,
+    "reruns": 3,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "contamination_threshold": 0.8,
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "forgebench_version": "0.2.0",
+    "python": "3.14.6",
+    "code_fingerprint": "022b59512bc67ba63edd4ccc4b7e48f7adf01177e8786cedfe7a30b5bdb63f93",
+    "name": "demo-check3"
+  },
+  "totals": {
+    "tasks": 16,
+    "base_tasks": 8,
+    "variants": 8,
+    "validated": 16,
+    "valid": 16,
+    "valid_pct": 1.0,
+    "calibrated": 16,
+    "contaminated": 0,
+    "exported": 16,
+    "generated": 8,
+    "families": 8,
+    "swebench_records": 16
+  },
+  "counts": {
+    "kind": {
+      "feature": 10,
+      "bug_fix": 6
+    },
+    "origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "language": {
+      "python": 12,
+      "javascript": 4
+    },
+    "difficulty": {
+      "unsolved": 16
+    },
+    "bug_type": {
+      "comparison": 2,
+      "type": 2,
+      "arithmetic": 1,
+      "exception": 1
+    },
+    "generator": {
+      "repo_feature": 3,
+      "synthetic": 3,
+      "spec": 2
+    },
+    "domain": {
+      "e-commerce": 6,
+      "dates": 2,
+      "library-loans": 2,
+      "money": 2,
+      "pagination": 2,
+      "statistics": 2
+    },
+    "tag": {
+      "python": 6,
+      "e-commerce": 6,
+      "kind:feature": 6,
+      "repo-level": 6,
+      "tier:surface": 4,
+      "variant:rename": 4,
+      "feature": 4,
+      "implement-function": 4,
+      "javascript": 4,
+      "repo:shopcart": 4,
+      "multi-file": 4,
+      "pricing": 4,
+      "tier:structural": 3,
+      "type": 2,
+      "pagination": 2,
+      "dates": 2,
+      "variant:distractors": 2,
+      "statistics": 2,
+      "template:discount_codes": 2,
+      "flagship": 2,
+      "discounts": 2,
+      "template:free_shipping": 2,
+      "shipping": 2,
+      "repo:lendlib": 2,
+      "library-loans": 2,
+      "template:fine_caps": 2,
+      "fines": 2,
+      "policy": 2,
+      "comparison": 2,
+      "money": 2,
+      "variant:module_move": 1,
+      "arithmetic": 1,
+      "exception": 1,
+      "tier:semantic": 1,
+      "variant:bug_swap": 1
+    },
+    "variator": {
+      "rename": 4,
+      "distractors": 2,
+      "bug_swap": 1,
+      "module_move": 1
+    },
+    "tier": {
+      "surface": 4,
+      "structural": 3,
+      "semantic": 1
+    },
+    "kind_x_difficulty": {
+      "bug_fix": {
+        "unsolved": 6
+      },
+      "feature": {
+        "unsolved": 10
+      }
+    }
+  },
+  "counts_valid": {
+    "kind": {
+      "feature": 10,
+      "bug_fix": 6
+    },
+    "language": {
+      "python": 12,
+      "javascript": 4
+    },
+    "difficulty": {
+      "unsolved": 16
+    },
+    "bug_type": {
+      "comparison": 2,
+      "type": 2,
+      "arithmetic": 1,
+      "exception": 1
+    }
+  },
+  "validation": {
+    "checked": 16,
+    "reference_passes": 16,
+    "original_fails": 16,
+    "not_flaky": 16,
+    "flaky": 0,
+    "valid": 16,
+    "yield": {
+      "reference_passes": 1.0,
+      "original_fails": 1.0,
+      "not_flaky": 1.0,
+      "valid": 1.0,
+      "base_valid": 1.0,
+      "variants_valid": 1.0
+    },
+    "by_origin": {
+      "synthetic": {
+        "total": 8,
+        "valid": 8
+      },
+      "variant": {
+        "total": 8,
+        "valid": 8
+      }
+    },
+    "reasons": {},
+    "certificates": 16
+  },
+  "funnel": [
+    {
+      "stage": "generated",
+      "label": "Generated",
+      "count": 8,
+      "detail": "base tasks from generators"
+    },
+    {
+      "stage": "valid",
+      "label": "Proof gate",
+      "count": 8,
+      "detail": "reference passes 3x, original fails, F2P/P2P measured, mutation-scored"
+    },
+    {
+      "stage": "amplified",
+      "label": "Amplified",
+      "count": 0,
+      "detail": "weak hidden tests hardened by mutation-guided amplification, then re-validated"
+    },
+    {
+      "stage": "varied",
+      "label": "Variants",
+      "count": 8,
+      "detail": "valid variants of 8 parents (every one re-validated)"
+    },
+    {
+      "stage": "calibrated",
+      "label": "Calibrated",
+      "count": 16,
+      "detail": "solver ladder + controls + contamination"
+    },
+    {
+      "stage": "exported",
+      "label": "Exported",
+      "count": 16,
+      "detail": "valid, controls hold, not contamination-flagged"
+    }
+  ],
+  "mutation": {
+    "scored": 16,
+    "mean": 0.9167,
+    "median": 1.0,
+    "min": 0.5,
+    "max": 1.0,
+    "share_ge_0_8": 0.875,
+    "mean_valid": 0.9167,
+    "mean_all_candidates": 0.9167,
+    "mutants_total": 64,
+    "mutants_killed": 58,
+    "histogram": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 1
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 1
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 3
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 11
+      }
+    ]
+  },
+  "amplification": {
+    "enabled": true,
+    "target": 0.8,
+    "candidates": 1,
+    "hardened": 0,
+    "failed": 0,
+    "unchanged": 1,
+    "skipped": null,
+    "exported_amplified": 0,
+    "mean_before": null,
+    "mean_after": null,
+    "mean_gain": null,
+    "tests_added": 0,
+    "tasks": []
+  },
+  "tests": {
+    "fail_to_pass": 90,
+    "pass_to_pass": 514,
+    "tasks_with_exact_lists": 16,
+    "mean_fail_to_pass": 5.625,
+    "hidden_tests_static": 204,
+    "list_source": {
+      "metadata": 16
+    }
+  },
+  "requirements": {
+    "tasks_with_requirements": 16,
+    "acceptance_criteria": 72,
+    "criteria_with_tests": 72,
+    "criteria_traced_to_existing_tests": 72,
+    "mapped_test_links": 100,
+    "coverage": 1.0,
+    "tasks_full_coverage": 16
+  },
+  "variants": {
+    "total": 8,
+    "valid": 8,
+    "generated": 8,
+    "validated": 8,
+    "valid_yield": 1.0,
+    "parents_with_variants": 8,
+    "mean_per_parent": 1.0,
+    "max_per_parent": 1,
+    "per_parent": {
+      "synthetic-102363618b": 1,
+      "synthetic-11ed2da2e0": 1,
+      "synthetic-129aac5e2a": 1,
+      "synthetic-205744451e": 1,
+      "synthetic-4f828a1e31": 1,
+      "synthetic-79bb1c0367": 1,
+      "synthetic-d0ee9abcd6": 1,
+      "synthetic-db2c806a94": 1
+    },
+    "by_variator": {
+      "rename": 4,
+      "distractors": 2,
+      "bug_swap": 1,
+      "module_move": 1
+    },
+    "valid_by_variator": {
+      "rename": 4,
+      "distractors": 2,
+      "bug_swap": 1,
+      "module_move": 1
+    },
+    "by_tier": {
+      "surface": 4,
+      "structural": 3,
+      "semantic": 1
+    }
+  },
+  "families": {
+    "families": 8,
+    "mean_size": 2.0,
+    "max_size": 2,
+    "with_variants": 8,
+    "variants_by_tier": {
+      "surface": 4,
+      "structural": 3,
+      "semantic": 1
+    },
+    "mean_variant_distance": 0.2423,
+    "mean_distance_by_tier": {
+      "semantic": 0.4082,
+      "structural": 0.1007,
+      "surface": 0.3069
+    }
+  },
+  "calibration": {
+    "calibrated": 16,
+    "mean_pass_rate": 0.0,
+    "difficulty": {
+      "unsolved": 16
+    },
+    "llm_task_ids": []
+  },
+  "controls": {
+    "null": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0
+    },
+    "reference": {
+      "attempts": 16,
+      "passed": 16,
+      "pass_rate": 1.0
+    },
+    "violations_rejected": 0,
+    "hold": true
+  },
+  "solvers": {
+    "heuristic": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 0.5426,
+      "oracle": false,
+      "control": false
+    },
+    "null": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 2.0019,
+      "oracle": false,
+      "control": true
+    },
+    "reference": {
+      "attempts": 16,
+      "passed": 16,
+      "pass_rate": 1.0,
+      "mean_duration_s": 1.679,
+      "oracle": true,
+      "control": true
+    }
+  },
+  "pass_at_k": {
+    "heuristic": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 16
+      }
+    },
+    "null": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 16
+      }
+    },
+    "reference": {
+      "1": {
+        "mean": 1.0,
+        "tasks": 16
+      }
+    }
+  },
+  "irt": {
+    "model": "rasch-1pl",
+    "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+    "prior_sd": {
+      "ability": 1.5,
+      "difficulty": 1.5
+    },
+    "n_tasks": 16,
+    "n_solvers": 1,
+    "n_responses": 16,
+    "solver_ability": {
+      "heuristic": -2.4592
+    },
+    "task_se": {
+      "synthetic-102363618b": 1.4029,
+      "synthetic-11ed2da2e0": 1.4029,
+      "synthetic-129aac5e2a": 1.4029,
+      "synthetic-205744451e": 1.4029,
+      "synthetic-4f828a1e31": 1.4029,
+      "synthetic-79bb1c0367": 1.4029,
+      "synthetic-d0ee9abcd6": 1.4029,
+      "synthetic-db2c806a94": 1.4029,
+      "variant-02981de106": 1.4029,
+      "variant-0d2de05a27": 1.4029,
+      "variant-262544c208": 1.4029,
+      "variant-327ac989b7": 1.4029,
+      "variant-4bd52a5ba0": 1.4029,
+      "variant-56ec7eab0c": 1.4029,
+      "variant-a90acc5979": 1.4029,
+      "variant-f840fa2e34": 1.4029
+    },
+    "solver_se": {
+      "heuristic": 0.8268
+    },
+    "task_fit": {
+      "synthetic-102363618b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-11ed2da2e0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-129aac5e2a": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-205744451e": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-4f828a1e31": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-79bb1c0367": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-d0ee9abcd6": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-db2c806a94": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-02981de106": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-0d2de05a27": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-262544c208": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-327ac989b7": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-4bd52a5ba0": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-56ec7eab0c": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-a90acc5979": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "variant-f840fa2e34": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      }
+    },
+    "solver_fit": {
+      "heuristic": {
+        "n": 16,
+        "infit": 0.0733,
+        "outfit": 0.0733
+      }
+    },
+    "misfit_tasks": [],
+    "converged": true,
+    "iterations": 8,
+    "log_likelihood": -1.1321,
+    "log_posterior": -2.5601,
+    "separation_reliability": {
+      "tasks": 0.0,
+      "solvers": null
+    },
+    "solver_expected_vs_observed": {
+      "heuristic": {
+        "observed": 0.0,
+        "expected": 0.0683
+      }
+    },
+    "wright_map": {
+      "bin_width": 0.5,
+      "range": [
+        -2.5,
+        0.5
+      ],
+      "bins": [
+        {
+          "lo": -2.5,
+          "hi": -2.0,
+          "solvers": [
+            "heuristic"
+          ],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.0,
+          "hi": -1.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.5,
+          "hi": -1.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.0,
+          "hi": -0.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -0.5,
+          "hi": 0.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": 0.0,
+          "hi": 0.5,
+          "solvers": [],
+          "n_tasks": 16,
+          "task_ids": [
+            "synthetic-102363618b",
+            "synthetic-11ed2da2e0",
+            "synthetic-129aac5e2a",
+            "synthetic-205744451e",
+            "synthetic-4f828a1e31",
+            "synthetic-79bb1c0367",
+            "synthetic-d0ee9abcd6",
+            "synthetic-db2c806a94",
+            "variant-02981de106",
+            "variant-0d2de05a27",
+            "variant-262544c208",
+            "variant-327ac989b7",
+            "variant-4bd52a5ba0",
+            "variant-56ec7eab0c",
+            "variant-a90acc5979",
+            "variant-f840fa2e34"
+          ]
+        }
+      ],
+      "points": {
+        "solvers": [
+          {
+            "name": "heuristic",
+            "theta": -2.4592,
+            "se": 0.8268
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "synthetic-102363618b",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-11ed2da2e0",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-129aac5e2a",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-205744451e",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-4f828a1e31",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-79bb1c0367",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-d0ee9abcd6",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "synthetic-db2c806a94",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-02981de106",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-0d2de05a27",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-262544c208",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-327ac989b7",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-4bd52a5ba0",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-56ec7eab0c",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-a90acc5979",
+            "b": 0.1537,
+            "se": 1.4029
+          },
+          {
+            "task_id": "variant-f840fa2e34",
+            "b": 0.1537,
+            "se": 1.4029
+          }
+        ]
+      }
+    },
+    "notes": [
+      "fewer than 2 graded solvers: difficulties only re-express pass rates (priors dominate)"
+    ],
+    "controls_included": false,
+    "tasks_scored": 16,
+    "difficulty": {
+      "min": 0.1537,
+      "mean": 0.1537,
+      "max": 0.1537
+    },
+    "hardest": [
+      {
+        "task_id": "variant-f840fa2e34",
+        "difficulty": 0.1537
+      },
+      {
+        "task_id": "variant-a90acc5979",
+        "difficulty": 0.1537
+      },
+      {
+        "task_id": "variant-56ec7eab0c",
+        "difficulty": 0.1537
+      },
+      {
+        "task_id": "variant-4bd52a5ba0",
+        "difficulty": 0.1537
+      },
+      {
+        "task_id": "variant-327ac989b7",
+        "difficulty": 0.1537
+      }
+    ]
+  },
+  "robustness": {
+    "schema": "forgebench.memorization/v1",
+    "tiers": [
+      "surface"
+    ],
+    "min_pairs": 5,
+    "confidence": 0.95,
+    "n_tasks": 16,
+    "n_originals": 8,
+    "n_variants": 4,
+    "n_pairs": 4,
+    "unpaired_variants": [],
+    "solvers": {
+      "heuristic": {
+        "n_pairs": 4,
+        "pairs_missing_calibration": 0,
+        "ci95": null,
+        "ci_note": "insufficient pairs (n=4 < 5): no confidence interval",
+        "orig_pass_rate": 0.0,
+        "variant_pass_rate": 0.0,
+        "gap": 0.0,
+        "mcnemar": {
+          "b_original_only": 0,
+          "c_variant_only": 0,
+          "p_value": null,
+          "note": "not applicable: no discordant pairs"
+        },
+        "verdict": "insufficient pairs (n=4 < 5): gap shown for transparency only, no claim either way"
+      }
+    },
+    "families": {
+      "synthetic-102363618b": {
+        "original": "synthetic-102363618b",
+        "variants": [
+          "variant-02981de106"
+        ],
+        "flags": []
+      },
+      "synthetic-129aac5e2a": {
+        "original": "synthetic-129aac5e2a",
+        "variants": [
+          "variant-56ec7eab0c"
+        ],
+        "flags": []
+      },
+      "synthetic-205744451e": {
+        "original": "synthetic-205744451e",
+        "variants": [
+          "variant-0d2de05a27"
+        ],
+        "flags": []
+      },
+      "synthetic-4f828a1e31": {
+        "original": "synthetic-4f828a1e31",
+        "variants": [
+          "variant-4bd52a5ba0"
+        ],
+        "flags": []
+      }
+    },
+    "flagged_families": [],
+    "per_task": {},
+    "summary": "4 original/surface-variant pair(s); fewer than 5 pairs per solver, so no confidence interval is reported (insufficient pairs)",
+    "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+  },
+  "report_card": {
+    "schema": "forgebench.report_card/v1",
+    "counts": {
+      "tasks": 16,
+      "kind": {
+        "bug_fix": 6,
+        "feature": 10
+      },
+      "language": {
+        "javascript": 4,
+        "python": 12
+      },
+      "origin": {
+        "synthetic": 8,
+        "variant": 8
+      },
+      "difficulty": {
+        "unsolved": 16
+      },
+      "tier": {
+        "original": 8,
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      },
+      "domain": {
+        "dates": 2,
+        "e-commerce": 6,
+        "library-loans": 2,
+        "money": 2,
+        "pagination": 2,
+        "statistics": 2
+      },
+      "generator": {
+        "repo_feature": 6,
+        "spec": 4,
+        "synthetic": 6
+      },
+      "families": 8
+    },
+    "validity": {
+      "reports": 16,
+      "tasks_without_report": 0,
+      "valid": 16,
+      "valid_rate": 1.0,
+      "flaky": 0,
+      "reference_passes": 16,
+      "original_fails": 16,
+      "top_reasons": {},
+      "checks": {
+        "ac_coverage": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "declared_lists": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "fail_to_pass": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "leakage": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "mutation": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "not_flaky": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "original_fails": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "reference_passes": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "shortcut_probe": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "stub_probe": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        }
+      }
+    },
+    "mutation": {
+      "n": 16,
+      "min": 0.5,
+      "p25": 0.8333,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0,
+      "mean": 0.9167,
+      "histogram": {
+        "0.0-0.2": 0,
+        "0.2-0.4": 0,
+        "0.4-0.6": 1,
+        "0.6-0.8": 1,
+        "0.8-1.0": 14
+      },
+      "threshold": 0.6,
+      "below_threshold": 1,
+      "below_threshold_ids": [
+        "variant-4bd52a5ba0"
+      ],
+      "mutants_total": 64,
+      "mutants_killed": 58
+    },
+    "amplification": {
+      "tasks_amplified": 0,
+      "tests_added": 0,
+      "mean_before": null,
+      "mean_after": null
+    },
+    "ac_coverage": {
+      "tasks_with_acs": 16,
+      "acs_total": 72,
+      "acs_covered": 72,
+      "coverage": 1.0,
+      "tasks_fully_covered": 16
+    },
+    "tests": {
+      "tasks_with_test_ids": 16,
+      "fail_to_pass_total": 90,
+      "pass_to_pass_total": 514,
+      "tasks_without_fail_to_pass": []
+    },
+    "solver_ladder": [
+      {
+        "solver": "heuristic",
+        "control": false,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "no_patch": 10,
+          "tests_failed": 6
+        }
+      },
+      {
+        "solver": "null",
+        "control": true,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "tests_failed": 16
+        }
+      },
+      {
+        "solver": "reference",
+        "control": true,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 16,
+        "pass_rate": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "modes": {
+          "passed": 16
+        }
+      }
+    ],
+    "irt": {
+      "available": true,
+      "source": "fit",
+      "tasks": 16,
+      "difficulty": {
+        "n": 16,
+        "min": 0.1537,
+        "p25": 0.1537,
+        "median": 0.1537,
+        "p75": 0.1537,
+        "max": 0.1537,
+        "mean": 0.1537
+      },
+      "solver_ability": {
+        "heuristic": -2.459
+      },
+      "converged": true
+    },
+    "near_duplicate_screen": {
+      "label": "near-duplicate screen (MinHash, signatures only)",
+      "corpora": [
+        {
+          "name": "HumanEval",
+          "license": "MIT",
+          "items": 164
+        },
+        {
+          "name": "MBPP",
+          "license": "CC-BY-4.0",
+          "items": 974
+        }
+      ],
+      "threshold": 0.8,
+      "screened": 12,
+      "flagged": 0,
+      "flagged_ids": [],
+      "max_score": 0.1875,
+      "top": [
+        {
+          "task_id": "variant-262544c208",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "variant-327ac989b7",
+          "score": 0.1875,
+          "nearest": "MBPP/959",
+          "source": "MBPP",
+          "code_similarity": 0.3281
+        },
+        {
+          "task_id": "synthetic-79bb1c0367",
+          "score": 0.125,
+          "nearest": "MBPP/785",
+          "source": "MBPP",
+          "code_similarity": 0.2031
+        },
+        {
+          "task_id": "variant-f840fa2e34",
+          "score": 0.125,
+          "nearest": "MBPP/785",
+          "source": "MBPP",
+          "code_similarity": 0.2031
+        },
+        {
+          "task_id": "synthetic-205744451e",
+          "score": 0.1015,
+          "nearest": "HumanEval/23",
+          "source": "HumanEval",
+          "code_similarity": 0.2578
+        }
+      ],
+      "wording": "A near-duplicate screen against hashed signatures of public benchmarks. A low score does not prove a task is contamination-free: paraphrases can evade n-gram screens."
+    },
+    "false_pass_audit": {
+      "weak_solvers": [
+        "heuristic",
+        "null"
+      ],
+      "audited_tasks": 16,
+      "flagged_tasks": 0,
+      "false_pass_rate": 0.0,
+      "items": [],
+      "genuine_pattern_fixes": [],
+      "definition": "share of calibrated tasks that the null control or a weak baseline passes with a patch not equivalent to the reference; each is queued for expert review"
+    },
+    "review_queue": [
+      "variant-4bd52a5ba0"
+    ],
+    "notes": [],
+    "memorization": {
+      "n_pairs": 4,
+      "summary": "4 original/surface-variant pair(s); fewer than 5 pairs per solver, so no confidence interval is reported (insufficient pairs)",
+      "flagged_families": [],
+      "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+    },
+    "diversity": {
+      "n_tasks": 16,
+      "params": {
+        "k": 5,
+        "num_perm": 128,
+        "bands": 32,
+        "near_dup_threshold": 0.8,
+        "max_pairs": 20000,
+        "seed": 0
+      },
+      "lexical_diversity": 0.9334,
+      "lexical_diversity_cross_family": 0.9846,
+      "mean_pairwise_jaccard": 0.0666,
+      "mean_intra_family_jaccard": 0.7833,
+      "pairs_compared": 120,
+      "coverage_entropy": 0.822062,
+      "n_categories": 6,
+      "categories": {
+        "bug_fix|arithmetic|javascript": 1,
+        "bug_fix|comparison|python": 2,
+        "bug_fix|exception|javascript": 1,
+        "bug_fix|type|python": 2,
+        "feature|feature|javascript": 2,
+        "feature|feature|python": 8
+      },
+      "dimension_entropy": {
+        "kind": 0.954434,
+        "language": 0.811278,
+        "bug_tag": 0.720864,
+        "origin": 1.0,
+        "generator": 0.985057,
+        "domain": 0.930628,
+        "tier": 0.85141
+      },
+      "dimension_counts": {
+        "kind": {
+          "bug_fix": 6,
+          "feature": 10
+        },
+        "language": {
+          "javascript": 4,
+          "python": 12
+        },
+        "bug_tag": {
+          "arithmetic": 1,
+          "comparison": 2,
+          "exception": 1,
+          "feature": 10,
+          "type": 2
+        },
+        "origin": {
+          "synthetic": 8,
+          "variant": 8
+        },
+        "generator": {
+          "repo_feature": 6,
+          "spec": 4,
+          "synthetic": 6
+        },
+        "domain": {
+          "dates": 2,
+          "e-commerce": 6,
+          "library-loans": 2,
+          "money": 2,
+          "pagination": 2,
+          "statistics": 2
+        },
+        "tier": {
+          "base": 8,
+          "semantic": 1,
+          "structural": 3,
+          "surface": 4
+        }
+      },
+      "diversity_score": 0.7673,
+      "near_duplicates": {
+        "threshold": 0.8,
+        "pairs_total": 3,
+        "pairs_cross_family": 0,
+        "pairs_intra_family": 3,
+        "near_dup_rate": 0.0,
+        "strict_threshold": 0.9,
+        "pairs_any_at_strict": 3,
+        "near_dup_rate_any_pair_at_strict": 0.375,
+        "target_rate": 0.05,
+        "meets_target": true,
+        "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+        "examples": [],
+        "intra_family_examples": [
+          {
+            "a": "synthetic-11ed2da2e0",
+            "b": "variant-262544c208",
+            "jaccard": 1.0,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-79bb1c0367",
+            "b": "variant-f840fa2e34",
+            "jaccard": 0.9894,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-db2c806a94",
+            "b": "variant-327ac989b7",
+            "jaccard": 1.0,
+            "same_family": true
+          }
+        ]
+      },
+      "exact_duplicates": 0,
+      "families": {
+        "n_families": 8,
+        "mean_size": 2.0,
+        "max_size": 2,
+        "size_histogram": {
+          "2": 8
+        },
+        "multi_tier_families": 0,
+        "multi_tier_rate": 0.0
+      },
+      "variants": {
+        "n_variants": 8,
+        "by_variator": {
+          "bug_swap": 1,
+          "distractors": 2,
+          "module_move": 1,
+          "rename": 4
+        },
+        "by_tier": {
+          "semantic": 1,
+          "structural": 3,
+          "surface": 4
+        },
+        "distance_by_tier": {
+          "semantic": {
+            "n": 1,
+            "mean": 0.4082,
+            "median": 0.4082,
+            "min": 0.4082,
+            "max": 0.4082,
+            "stdev": 0.0,
+            "p25": 0.4082,
+            "p75": 0.4082,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "structural": {
+            "n": 3,
+            "mean": 0.1007,
+            "median": 0.1081,
+            "min": 0.0084,
+            "max": 0.1857,
+            "stdev": 0.0726,
+            "p25": 0.0582,
+            "p75": 0.1469,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 2,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "surface": {
+            "n": 4,
+            "mean": 0.3069,
+            "median": 0.3089,
+            "min": 0.2389,
+            "max": 0.371,
+            "stdev": 0.0613,
+            "p25": 0.2493,
+            "p75": 0.3665,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 2,
+              "0.3-0.4": 2,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "distance_by_variator": {
+          "bug_swap": {
+            "n": 1,
+            "mean": 0.4082,
+            "median": 0.4082,
+            "min": 0.4082,
+            "max": 0.4082,
+            "stdev": 0.0,
+            "p25": 0.4082,
+            "p75": 0.4082,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "distractors": {
+            "n": 2,
+            "mean": 0.1469,
+            "median": 0.1469,
+            "min": 0.1081,
+            "max": 0.1857,
+            "stdev": 0.0388,
+            "p25": 0.1275,
+            "p75": 0.1663,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 2,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "module_move": {
+            "n": 1,
+            "mean": 0.0084,
+            "median": 0.0084,
+            "min": 0.0084,
+            "max": 0.0084,
+            "stdev": 0.0,
+            "p25": 0.0084,
+            "p75": 0.0084,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "rename": {
+            "n": 4,
+            "mean": 0.3069,
+            "median": 0.3089,
+            "min": 0.2389,
+            "max": 0.371,
+            "stdev": 0.0613,
+            "p25": 0.2493,
+            "p75": 0.3665,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 2,
+              "0.3-0.4": 2,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "components_by_tier": {
+          "semantic": {
+            "ast": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 1,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 1,
+              "mean": 0.0683,
+              "median": 0.0683,
+              "min": 0.0683,
+              "max": 0.0683,
+              "stdev": 0.0,
+              "p25": 0.0683,
+              "p75": 0.0683,
+              "histogram": {
+                "0.0-0.1": 1,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 1,
+              "mean": 0.9737,
+              "median": 0.9737,
+              "min": 0.9737,
+              "max": 0.9737,
+              "stdev": 0.0,
+              "p25": 0.9737,
+              "p75": 0.9737,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 1
+              }
+            },
+            "prompt": {
+              "n": 1,
+              "mean": 0.982,
+              "median": 0.982,
+              "min": 0.982,
+              "max": 0.982,
+              "stdev": 0.0,
+              "p25": 0.982,
+              "p75": 0.982,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 1
+              }
+            },
+            "tests": {
+              "n": 1,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 1,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          },
+          "structural": {
+            "ast": {
+              "n": 3,
+              "mean": 0.2221,
+              "median": 0.246,
+              "min": 0.0,
+              "max": 0.4202,
+              "stdev": 0.1724,
+              "p25": 0.123,
+              "p75": 0.3331,
+              "histogram": {
+                "0.0-0.1": 1,
+                "0.1-0.2": 0,
+                "0.2-0.3": 1,
+                "0.3-0.4": 0,
+                "0.4-0.5": 1,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 3,
+              "mean": 0.2156,
+              "median": 0.2355,
+              "min": 0.0045,
+              "max": 0.4067,
+              "stdev": 0.1648,
+              "p25": 0.12,
+              "p75": 0.3211,
+              "histogram": {
+                "0.0-0.1": 1,
+                "0.1-0.2": 0,
+                "0.2-0.3": 1,
+                "0.3-0.4": 0,
+                "0.4-0.5": 1,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 3,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 3,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "prompt": {
+              "n": 3,
+              "mean": 0.0045,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0134,
+              "stdev": 0.0063,
+              "p25": 0.0,
+              "p75": 0.0067,
+              "histogram": {
+                "0.0-0.1": 3,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "tests": {
+              "n": 3,
+              "mean": 0.0102,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0307,
+              "stdev": 0.0145,
+              "p25": 0.0,
+              "p75": 0.0154,
+              "histogram": {
+                "0.0-0.1": 3,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          },
+          "surface": {
+            "ast": {
+              "n": 4,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 4,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 4,
+              "mean": 0.5211,
+              "median": 0.494,
+              "min": 0.4626,
+              "max": 0.6338,
+              "stdev": 0.0699,
+              "p25": 0.4626,
+              "p75": 0.5524,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 2,
+                "0.5-0.6": 1,
+                "0.6-0.7": 1,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 4,
+              "mean": 0.5046,
+              "median": 0.4739,
+              "min": 0.2878,
+              "max": 0.7826,
+              "stdev": 0.1914,
+              "p25": 0.3516,
+              "p75": 0.6269,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 0,
+                "0.2-0.3": 1,
+                "0.3-0.4": 1,
+                "0.4-0.5": 0,
+                "0.5-0.6": 1,
+                "0.6-0.7": 0,
+                "0.7-0.8": 1,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "prompt": {
+              "n": 4,
+              "mean": 0.2417,
+              "median": 0.2662,
+              "min": 0.137,
+              "max": 0.2974,
+              "stdev": 0.0624,
+              "p25": 0.2251,
+              "p75": 0.2829,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 1,
+                "0.2-0.3": 3,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "tests": {
+              "n": 4,
+              "mean": 0.1827,
+              "median": 0.159,
+              "min": 0.0415,
+              "max": 0.3714,
+              "stdev": 0.132,
+              "p25": 0.069,
+              "p75": 0.2727,
+              "histogram": {
+                "0.0-0.1": 2,
+                "0.1-0.2": 0,
+                "0.2-0.3": 1,
+                "0.3-0.4": 1,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          }
+        },
+        "semantic_delta_by_tier": {
+          "semantic": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "p25": 1.0,
+            "p75": 1.0,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 1
+            }
+          }
+        }
+      },
+      "method": {
+        "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+        "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+        "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+        "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+      }
+    }
+  },
+  "diversity": {
+    "n_tasks": 16,
+    "params": {
+      "k": 5,
+      "num_perm": 128,
+      "bands": 32,
+      "near_dup_threshold": 0.8,
+      "max_pairs": 20000,
+      "seed": 0
+    },
+    "lexical_diversity": 0.9334,
+    "lexical_diversity_cross_family": 0.9846,
+    "mean_pairwise_jaccard": 0.0666,
+    "mean_intra_family_jaccard": 0.7833,
+    "pairs_compared": 120,
+    "coverage_entropy": 0.822062,
+    "n_categories": 6,
+    "categories": {
+      "bug_fix|arithmetic|javascript": 1,
+      "bug_fix|comparison|python": 2,
+      "bug_fix|exception|javascript": 1,
+      "bug_fix|type|python": 2,
+      "feature|feature|javascript": 2,
+      "feature|feature|python": 8
+    },
+    "dimension_entropy": {
+      "kind": 0.954434,
+      "language": 0.811278,
+      "bug_tag": 0.720864,
+      "origin": 1.0,
+      "generator": 0.985057,
+      "domain": 0.930628,
+      "tier": 0.85141
+    },
+    "dimension_counts": {
+      "kind": {
+        "bug_fix": 6,
+        "feature": 10
+      },
+      "language": {
+        "javascript": 4,
+        "python": 12
+      },
+      "bug_tag": {
+        "arithmetic": 1,
+        "comparison": 2,
+        "exception": 1,
+        "feature": 10,
+        "type": 2
+      },
+      "origin": {
+        "synthetic": 8,
+        "variant": 8
+      },
+      "generator": {
+        "repo_feature": 6,
+        "spec": 4,
+        "synthetic": 6
+      },
+      "domain": {
+        "dates": 2,
+        "e-commerce": 6,
+        "library-loans": 2,
+        "money": 2,
+        "pagination": 2,
+        "statistics": 2
+      },
+      "tier": {
+        "base": 8,
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      }
+    },
+    "diversity_score": 0.7673,
+    "near_duplicates": {
+      "threshold": 0.8,
+      "pairs_total": 3,
+      "pairs_cross_family": 0,
+      "pairs_intra_family": 3,
+      "near_dup_rate": 0.0,
+      "strict_threshold": 0.9,
+      "pairs_any_at_strict": 3,
+      "near_dup_rate_any_pair_at_strict": 0.375,
+      "target_rate": 0.05,
+      "meets_target": true,
+      "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+      "examples": [],
+      "intra_family_examples": [
+        {
+          "a": "synthetic-11ed2da2e0",
+          "b": "variant-262544c208",
+          "jaccard": 1.0,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-79bb1c0367",
+          "b": "variant-f840fa2e34",
+          "jaccard": 0.9894,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-db2c806a94",
+          "b": "variant-327ac989b7",
+          "jaccard": 1.0,
+          "same_family": true
+        }
+      ]
+    },
+    "exact_duplicates": 0,
+    "families": {
+      "n_families": 8,
+      "mean_size": 2.0,
+      "max_size": 2,
+      "size_histogram": {
+        "2": 8
+      },
+      "multi_tier_families": 0,
+      "multi_tier_rate": 0.0
+    },
+    "variants": {
+      "n_variants": 8,
+      "by_variator": {
+        "bug_swap": 1,
+        "distractors": 2,
+        "module_move": 1,
+        "rename": 4
+      },
+      "by_tier": {
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      },
+      "distance_by_tier": {
+        "semantic": {
+          "n": 1,
+          "mean": 0.4082,
+          "median": 0.4082,
+          "min": 0.4082,
+          "max": 0.4082,
+          "stdev": 0.0,
+          "p25": 0.4082,
+          "p75": 0.4082,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 1,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "structural": {
+          "n": 3,
+          "mean": 0.1007,
+          "median": 0.1081,
+          "min": 0.0084,
+          "max": 0.1857,
+          "stdev": 0.0726,
+          "p25": 0.0582,
+          "p75": 0.1469,
+          "histogram": {
+            "0.0-0.1": 1,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "surface": {
+          "n": 4,
+          "mean": 0.3069,
+          "median": 0.3089,
+          "min": 0.2389,
+          "max": 0.371,
+          "stdev": 0.0613,
+          "p25": 0.2493,
+          "p75": 0.3665,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "distance_by_variator": {
+        "bug_swap": {
+          "n": 1,
+          "mean": 0.4082,
+          "median": 0.4082,
+          "min": 0.4082,
+          "max": 0.4082,
+          "stdev": 0.0,
+          "p25": 0.4082,
+          "p75": 0.4082,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 1,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "distractors": {
+          "n": 2,
+          "mean": 0.1469,
+          "median": 0.1469,
+          "min": 0.1081,
+          "max": 0.1857,
+          "stdev": 0.0388,
+          "p25": 0.1275,
+          "p75": 0.1663,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "module_move": {
+          "n": 1,
+          "mean": 0.0084,
+          "median": 0.0084,
+          "min": 0.0084,
+          "max": 0.0084,
+          "stdev": 0.0,
+          "p25": 0.0084,
+          "p75": 0.0084,
+          "histogram": {
+            "0.0-0.1": 1,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "rename": {
+          "n": 4,
+          "mean": 0.3069,
+          "median": 0.3089,
+          "min": 0.2389,
+          "max": 0.371,
+          "stdev": 0.0613,
+          "p25": 0.2493,
+          "p75": 0.3665,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "components_by_tier": {
+        "semantic": {
+          "ast": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 1,
+            "mean": 0.0683,
+            "median": 0.0683,
+            "min": 0.0683,
+            "max": 0.0683,
+            "stdev": 0.0,
+            "p25": 0.0683,
+            "p75": 0.0683,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 1,
+            "mean": 0.9737,
+            "median": 0.9737,
+            "min": 0.9737,
+            "max": 0.9737,
+            "stdev": 0.0,
+            "p25": 0.9737,
+            "p75": 0.9737,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 1
+            }
+          },
+          "prompt": {
+            "n": 1,
+            "mean": 0.982,
+            "median": 0.982,
+            "min": 0.982,
+            "max": 0.982,
+            "stdev": 0.0,
+            "p25": 0.982,
+            "p75": 0.982,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 1
+            }
+          },
+          "tests": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "structural": {
+          "ast": {
+            "n": 3,
+            "mean": 0.2221,
+            "median": 0.246,
+            "min": 0.0,
+            "max": 0.4202,
+            "stdev": 0.1724,
+            "p25": 0.123,
+            "p75": 0.3331,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 3,
+            "mean": 0.2156,
+            "median": 0.2355,
+            "min": 0.0045,
+            "max": 0.4067,
+            "stdev": 0.1648,
+            "p25": 0.12,
+            "p75": 0.3211,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 3,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 3,
+            "mean": 0.0045,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0134,
+            "stdev": 0.0063,
+            "p25": 0.0,
+            "p75": 0.0067,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 3,
+            "mean": 0.0102,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0307,
+            "stdev": 0.0145,
+            "p25": 0.0,
+            "p75": 0.0154,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "surface": {
+          "ast": {
+            "n": 4,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 4,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 4,
+            "mean": 0.5211,
+            "median": 0.494,
+            "min": 0.4626,
+            "max": 0.6338,
+            "stdev": 0.0699,
+            "p25": 0.4626,
+            "p75": 0.5524,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 2,
+              "0.5-0.6": 1,
+              "0.6-0.7": 1,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 4,
+            "mean": 0.5046,
+            "median": 0.4739,
+            "min": 0.2878,
+            "max": 0.7826,
+            "stdev": 0.1914,
+            "p25": 0.3516,
+            "p75": 0.6269,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 1,
+              "0.6-0.7": 0,
+              "0.7-0.8": 1,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 4,
+            "mean": 0.2417,
+            "median": 0.2662,
+            "min": 0.137,
+            "max": 0.2974,
+            "stdev": 0.0624,
+            "p25": 0.2251,
+            "p75": 0.2829,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 1,
+              "0.2-0.3": 3,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 4,
+            "mean": 0.1827,
+            "median": 0.159,
+            "min": 0.0415,
+            "max": 0.3714,
+            "stdev": 0.132,
+            "p25": 0.069,
+            "p75": 0.2727,
+            "histogram": {
+              "0.0-0.1": 2,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        }
+      },
+      "semantic_delta_by_tier": {
+        "semantic": {
+          "n": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0,
+          "p25": 1.0,
+          "p75": 1.0,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 1
+          }
+        }
+      }
+    },
+    "method": {
+      "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+      "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+      "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+      "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+    }
+  },
+  "analysis_status": {
+    "irt": "ok",
+    "memorization": "ok",
+    "diversity": "ok",
+    "report_card": "ok"
+  },
+  "contamination": {
+    "checked": 16,
+    "flagged": 0,
+    "flagged_ids": [],
+    "threshold": 0.8,
+    "mean_score": 0.0835,
+    "max_score": 0.1875,
+    "nearest": [
+      {
+        "task_id": "variant-262544c208",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 15,
+        "units_total": 15,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "common_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/921",
+            "source": "MBPP",
+            "score": 0.1797,
+            "unit": "chunked"
+          },
+          {
+            "id": "MBPP/755",
+            "source": "MBPP",
+            "score": 0.1719,
+            "unit": "dedupe_keep_order"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-327ac989b7",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 8,
+        "units_total": 8,
+        "score": 0.1875,
+        "id": "MBPP/959",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "mean_or_none",
+        "path": "common_helpers.py",
+        "channel": "full",
+        "containment": 0.3913,
+        "top": [
+          {
+            "id": "MBPP/959",
+            "source": "MBPP",
+            "score": 0.1875,
+            "unit": "mean_or_none"
+          },
+          {
+            "id": "MBPP/581",
+            "source": "MBPP",
+            "score": 0.0859,
+            "unit": "convert_cents"
+          },
+          {
+            "id": "MBPP/151",
+            "source": "MBPP",
+            "score": 0.0781,
+            "unit": "convert_cents"
+          }
+        ],
+        "code_similarity": 0.3281,
+        "code_match": {
+          "id": "MBPP/959",
+          "source": "MBPP",
+          "unit": "mean_or_none"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-79bb1c0367",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 71,
+        "units_total": 73,
+        "score": 0.125,
+        "id": "MBPP/785",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "normalise_isbn",
+        "path": "lendlib/catalogue.py",
+        "channel": "full",
+        "containment": 0.2576,
+        "top": [
+          {
+            "id": "MBPP/785",
+            "source": "MBPP",
+            "score": 0.125,
+            "unit": "normalise_isbn"
+          },
+          {
+            "id": "HumanEval/53",
+            "source": "HumanEval",
+            "score": 0.1015,
+            "unit": "utc"
+          },
+          {
+            "id": "MBPP/161",
+            "source": "MBPP",
+            "score": 0.1015,
+            "unit": "MemberRegistry.active_members"
+          }
+        ],
+        "code_similarity": 0.2031,
+        "code_match": {
+          "id": "HumanEval/29",
+          "source": "HumanEval",
+          "unit": "MemberRegistry.active_members"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-f840fa2e34",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 71,
+        "units_total": 73,
+        "score": 0.125,
+        "id": "MBPP/785",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "normalise_isbn",
+        "path": "lendlib/catalogue.py",
+        "channel": "full",
+        "containment": 0.2576,
+        "top": [
+          {
+            "id": "MBPP/785",
+            "source": "MBPP",
+            "score": 0.125,
+            "unit": "normalise_isbn"
+          },
+          {
+            "id": "HumanEval/53",
+            "source": "HumanEval",
+            "score": 0.1015,
+            "unit": "utc"
+          },
+          {
+            "id": "MBPP/161",
+            "source": "MBPP",
+            "score": 0.1015,
+            "unit": "MemberRegistry.active_members"
+          }
+        ],
+        "code_similarity": 0.2031,
+        "code_match": {
+          "id": "HumanEval/29",
+          "source": "HumanEval",
+          "unit": "MemberRegistry.active_members"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-205744451e",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 118,
+        "units_total": 122,
+        "score": 0.1015,
+        "id": "HumanEval/23",
+        "source": "HumanEval",
+        "license": "MIT",
+        "unit": "normalise_code",
+        "path": "shopcart/discounts.py",
+        "channel": "full",
+        "containment": 0.2239,
+        "top": [
+          {
+            "id": "HumanEval/23",
+            "source": "HumanEval",
+            "score": 0.1015,
+            "unit": "normalise_code"
+          },
+          {
+            "id": "HumanEval/53",
+            "source": "HumanEval",
+            "score": 0.0937,
+            "unit": "utc"
+          },
+          {
+            "id": "MBPP/161",
+            "source": "MBPP",
+            "score": 0.0937,
+            "unit": "Catalog.active"
+          }
+        ],
+        "code_similarity": 0.2578,
+        "code_match": {
+          "id": "HumanEval/27",
+          "source": "HumanEval",
+          "unit": "normalise_code"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      }
+    ]
+  },
+  "rejected": {
+    "total": 0,
+    "by_stage": {},
+    "by_generator": {},
+    "reasons": {}
+  },
+  "licenses": {
+    "MIT": 16
+  },
+  "timings_s": {
+    "generate": 1.908,
+    "validate": 11.512,
+    "amplify": 2.801,
+    "vary": 2.363,
+    "validate_variants": 19.865,
+    "calibrate": 11.516,
+    "analyse": 0.427
+  },
+  "components": {
+    "status": {
+      "amplifier": "real",
+      "calibrator": "real",
+      "contamination_checker": "real",
+      "diversity": "real",
+      "generator:repo_feature": "real",
+      "generator:spec": "real",
+      "generator:synthetic": "real",
+      "irt": "real",
+      "memorization": "real",
+      "report_card": "real",
+      "runner": "real",
+      "solver:heuristic": "real",
+      "solver:null": "real",
+      "solver:reference": "real",
+      "validator": "real",
+      "variation_engine": "real"
+    },
+    "counts": {
+      "real": 16
+    }
+  },
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "94b19fd02b7bbb999b0b595321481fb8101c85b589a238c19e7ceb5df2cf8e84",
+    "code_fingerprint": "022b59512bc67ba63edd4ccc4b7e48f7adf01177e8786cedfe7a30b5bdb63f93",
+    "sorted": true,
+    "volatile_keys_removed": 0,
+    "tasks_jsonl_bytes": 660019
+  },
+  "files": [
+    "tasks.jsonl",
+    "validation.jsonl",
+    "calibration.jsonl",
+    "summary.json",
+    "swebench_format.jsonl",
+    "datacard.md"
+  ]
+}

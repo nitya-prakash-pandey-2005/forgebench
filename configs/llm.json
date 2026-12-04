@@ -1,0 +1,36 @@
+{
+  "_comment": "Adds the local LLM solver (Ollama qwen2.5:7b, CPU-only: ~30-90 s per attempt). Function-level tasks + one surface variant each, so the memorisation probe gets >= 5 original/variant pairs. Responses are cached in out/llm_cache so reruns replay offline.",
+  "description": "AI-in-the-loop: 8 function-level tasks (bug fixes + implement-from-spec) + 1 surface variant each, ladder null/reference/heuristic + local qwen2.5:7b on all 16; IRT + memorisation probe.",
+  "n_tasks": 8,
+  "seed": 7,
+  "generators": [
+    "synthetic",
+    "spec"
+  ],
+  "runner": "subprocess",
+  "max_mutants": 8,
+  "reruns": 3,
+  "amplify": true,
+  "amplify_target": 0.8,
+  "amplify_max_tasks": 1,
+  "amplify_max_new_tests": 6,
+  "amplify_time_budget_s": 25,
+  "variants_per_task": 1,
+  "variation_tiers": [
+    "surface"
+  ],
+  "solvers": [
+    "null",
+    "reference",
+    "heuristic",
+    "ollama:qwen2.5:7b"
+  ],
+  "samples": 1,
+  "llm_max_tasks": 16,
+  "contamination": true,
+  "irt": true,
+  "memorization": true,
+  "report_card": true,
+  "diversity": true,
+  "workers": 2
+}

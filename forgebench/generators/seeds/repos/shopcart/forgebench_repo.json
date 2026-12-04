@@ -1,0 +1,8 @@
+{
+  "name": "shopcart",
+  "packages": ["shopcart"],
+  "domain": "e-commerce",
+  "license": "MIT",
+  "description": "ShopCart: order-management backend of a small web shop (catalog, customers and tiers, carts, Decimal money, pricing pipeline, inventory reservations, order lifecycle).",
+  "exclude": ["history", "features", "forgebench_repo.json"]
+}

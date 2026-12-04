@@ -1,0 +1,24 @@
+{
+  "module": "paging",
+  "domain": "pagination",
+  "summary": "Pagination for a REST list endpoint",
+  "functions": {
+    "paginate": {
+      "requirements": [
+        {"text": "Returns the items of the 1-based page and the page number", "tests": ["first page", "last partial page", "middle page has both links", "one item per page"]},
+        {"text": "Reports totalPages, hasNext and hasPrev; pages after the last are empty and an empty list has 0 pages", "tests": ["first page", "last partial page", "page past the end is empty", "empty list has zero pages"]},
+        {"text": "page < 1 or perPage < 1 throws RangeError", "tests": ["paginate rejects bad arguments"]}
+      ],
+      "examples": ["paginate(['a', 'b', 'c', 'd', 'e'], 1, 2)", "paginate(['a', 'b', 'c', 'd', 'e'], 2, 2)", "paginate(['a', 'b', 'c', 'd', 'e'], 3, 2)", "paginate(['a', 'b', 'c', 'd', 'e'], 4, 2)", "paginate([], 3, 2)", "paginate(['a'], -1, 2)", "paginate(['a'], 1, 0)"]
+    },
+    "parsePageParams": {
+      "requirements": [
+        {"text": "Defaults to page 1 and perPage 20", "tests": ["page params defaults"]},
+        {"text": "Parses positive integer strings", "tests": ["page params parse numbers"]},
+        {"text": "perPage is clamped to at most 100", "tests": ["page params clamp per page"]},
+        {"text": "Non-numeric or non-positive values fall back to the defaults", "tests": ["page params fall back on bad input"]}
+      ],
+      "examples": ["parsePageParams('4', '25')", "parsePageParams(undefined, '250')", "parsePageParams('7', undefined)", "parsePageParams('x', 'y')", "parsePageParams('-2', '0')", "parsePageParams('2', '99')"]
+    }
+  }
+}

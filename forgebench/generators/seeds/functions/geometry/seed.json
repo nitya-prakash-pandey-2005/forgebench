@@ -1,0 +1,37 @@
+{
+  "module": "geometry",
+  "domain": "geometry",
+  "summary": "2-D geometry helpers for a floor-plan and map editor",
+  "functions": {
+    "polygon_area": {
+      "requirements": [
+        {"text": "Returns the area of a simple polygon from its ordered vertices (shoelace formula)", "tests": ["test_area_unit_square", "test_area_rectangle_and_triangle", "test_area_offset_polygon"]},
+        {"text": "The area is non-negative for clockwise and counter-clockwise vertex order", "tests": ["test_area_clockwise_is_positive"]},
+        {"text": "Raises ValueError for fewer than three vertices", "tests": ["test_area_rejects_too_few_points"]}
+      ],
+      "examples": ["polygon_area([(0, 0), (6, 0), (6, 2), (0, 2)])", "polygon_area([(0, 0), (0, 2), (6, 2), (6, 0)])", "polygon_area([(1, 1), (5, 1), (1, 4)])", "polygon_area([(2, 2), (4, 2), (4, 3), (3, 4), (2, 3)])", "polygon_area([(0, 0)])"]
+    },
+    "bounding_box": {
+      "requirements": [
+        {"text": "Returns (min_x, min_y, max_x, max_y) over all points", "tests": ["test_bbox_basic", "test_bbox_single_point"]},
+        {"text": "Raises ValueError for an empty point list", "tests": ["test_bbox_rejects_empty"]}
+      ],
+      "examples": ["bounding_box([(2, 9), (-5, 4), (7, -3)])", "bounding_box([(0, 0), (10, 10)])", "bounding_box([(-1, -1)])", "bounding_box([])"]
+    },
+    "point_in_rect": {
+      "requirements": [
+        {"text": "Returns True for points strictly inside the rectangle and False outside", "tests": ["test_point_inside", "test_point_outside", "test_non_square_rect"]},
+        {"text": "Points on the border count as inside", "tests": ["test_point_on_border_counts"]},
+        {"text": "The two rectangle corners may be given in any order", "tests": ["test_rect_corners_in_any_order"]}
+      ],
+      "examples": ["point_in_rect((1, 1), (0, 0, 2, 2))", "point_in_rect((2, 1), (0, 0, 2, 2))", "point_in_rect((1, 2), (0, 0, 2, 2))", "point_in_rect((0, 0), (0, 0, 2, 2))", "point_in_rect((3, 1), (0, 0, 2, 2))", "point_in_rect((1, -2), (0, 0, 2, 2))", "point_in_rect((1, 1), (2, 2, 0, 0))", "point_in_rect((1, 1), (2, 0, 0, 2))", "point_in_rect((-1, 1), (2, 2, 0, 0))"]
+    },
+    "path_length": {
+      "requirements": [
+        {"text": "Returns the summed Euclidean length of consecutive segments", "tests": ["test_path_length_straight", "test_path_length_multiple_segments", "test_path_length_negative_coordinates"]},
+        {"text": "An empty path or a single point has length 0.0", "tests": ["test_path_length_degenerate"]}
+      ],
+      "examples": ["path_length([(0, 0), (6, 8)])", "path_length([(0, 0), (0, 5), (12, 0)])", "path_length([(1, 1), (4, 5), (4, 5)])", "path_length([(9, 9)])", "path_length([])"]
+    }
+  }
+}

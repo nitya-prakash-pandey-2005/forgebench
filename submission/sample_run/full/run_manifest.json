@@ -1,0 +1,474 @@
+{
+  "manifest_version": 2,
+  "run_id": "full-sample",
+  "status": "completed",
+  "started_at": "2026-12-04T15:10:32+00:00",
+  "finished_at": "2026-12-04T15:29:51+00:00",
+  "duration_s": 1159.361,
+  "config": {
+    "n_tasks": 64,
+    "seed": 7,
+    "generators": [
+      "repo_feature",
+      "synthetic",
+      "spec",
+      "repo_bug",
+      "git_miner"
+    ],
+    "kinds": [],
+    "languages": [],
+    "git_repos": [],
+    "repo_paths": [],
+    "feature_templates": [],
+    "n_bugs": 1,
+    "oversample": 1.0,
+    "runner": "subprocess",
+    "max_mutants": 20,
+    "reruns": 3,
+    "min_mutation_score": 0.0,
+    "timeout_s": null,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "amplify_max_new_tests": 12,
+    "amplify_time_budget_s": 60.0,
+    "amplify_max_tasks": 0,
+    "variants_per_task": 3,
+    "variators": [],
+    "variation_tiers": [
+      "surface",
+      "structural",
+      "semantic"
+    ],
+    "validate_variants": true,
+    "variant_max_mutants": null,
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic"
+    ],
+    "samples": 1,
+    "llm_max_tasks": 3,
+    "calibrate": true,
+    "contamination": true,
+    "contamination_threshold": 0.8,
+    "drop_contaminated": true,
+    "irt": true,
+    "memorization": true,
+    "report_card": true,
+    "diversity": true,
+    "evidence": true,
+    "out_dir": "out/runs/full-sample",
+    "workers": 8,
+    "allow_fallbacks": false,
+    "log_level": "INFO",
+    "profile": "full",
+    "description": "Full dataset: 64 base tasks from all generators, 20 mutants, amplify every weak suite, 3 variants per task across surface/structural/semantic tiers, offline solver ladder, all analysis post-passes."
+  },
+  "counts": {
+    "generated": 64,
+    "valid_base": 62,
+    "amplified": 0,
+    "variants": 186,
+    "valid_variants": 181,
+    "calibrated": 243,
+    "contaminated": 0,
+    "control_violations": 0,
+    "exported": 243
+  },
+  "timings_s": {
+    "generate": 124.819,
+    "validate": 160.162,
+    "amplify": 10.702,
+    "vary": 62.487,
+    "validate_variants": 567.012,
+    "calibrate": 223.562,
+    "analyse": 9.231,
+    "export": 1.143
+  },
+  "dataset": {
+    "by_kind": {
+      "bug_fix": 148,
+      "feature": 95
+    },
+    "by_language": {
+      "python": 207,
+      "javascript": 36
+    },
+    "by_origin": {
+      "mined": 6,
+      "variant": 181,
+      "synthetic": 56
+    },
+    "by_difficulty": {
+      "unsolved": 236,
+      "easy": 7
+    }
+  },
+  "stages": {
+    "generate": {
+      "requested": 64,
+      "per_generator": {
+        "repo_feature": 15,
+        "synthetic": 15,
+        "spec": 14,
+        "repo_bug": 14,
+        "git_miner": 6
+      },
+      "errors": [],
+      "available_per_generator": {
+        "repo_feature": 19,
+        "synthetic": 19,
+        "spec": 19,
+        "repo_bug": 19,
+        "git_miner": 6
+      },
+      "generator_time_s": {
+        "repo_feature": 1.247,
+        "synthetic": 2.748,
+        "spec": 0.571,
+        "repo_bug": 103.446,
+        "git_miner": 16.769
+      },
+      "generated": 134,
+      "filtered_out": 0,
+      "duplicates": 52,
+      "kept": 64,
+      "by_kind": {
+        "feature": 29,
+        "bug_fix": 35
+      },
+      "by_language": {
+        "python": 55,
+        "javascript": 9
+      },
+      "duration_s": 124.819
+    },
+    "validate": {
+      "input": 64,
+      "valid": 62,
+      "invalid": 2,
+      "flaky": 0,
+      "reference_passes": 64,
+      "original_fails": 64,
+      "mean_mutation_score": 0.9256,
+      "fail_to_pass_tests": 265,
+      "pass_to_pass_tests": 2340,
+      "rejection_reasons": {
+        "leakage": 2
+      },
+      "duration_s": 160.162
+    },
+    "amplify": {
+      "target": 0.8,
+      "candidates": 4,
+      "hardened": 0,
+      "failed": 0,
+      "unchanged": 4,
+      "mean_gain": null,
+      "records": [
+        {
+          "task_id": "mined-fa1dcad33d",
+          "before": 0.55,
+          "status": "unchanged",
+          "reason": "no candidate input distinguishes a surviving mutant from the reference"
+        },
+        {
+          "task_id": "synthetic-f435c08ae2",
+          "before": 0.6,
+          "status": "unchanged",
+          "reason": "no candidate input distinguishes a surviving mutant from the reference"
+        },
+        {
+          "task_id": "synthetic-0aaec02221",
+          "before": 0.6842105263157895,
+          "status": "unchanged",
+          "reason": "no candidate input distinguishes a surviving mutant from the reference"
+        },
+        {
+          "task_id": "synthetic-27780ba987",
+          "before": 0.75,
+          "status": "unchanged",
+          "reason": "no candidate input distinguishes a surviving mutant from the reference"
+        }
+      ],
+      "duration_s": 10.702
+    },
+    "vary": {
+      "input": 62,
+      "k": 3,
+      "errors": 0,
+      "variants": 186,
+      "by_variator": {
+        "bug_swap": 39,
+        "constant_change": 3,
+        "distractors": 26,
+        "module_move": 25,
+        "paraphrase": 32,
+        "rename": 43,
+        "requirement_change": 3,
+        "split_function": 15
+      },
+      "by_tier": {
+        "semantic": 45,
+        "structural": 66,
+        "surface": 75
+      },
+      "duration_s": 62.487
+    },
+    "validate_variants": {
+      "input": 186,
+      "valid": 181,
+      "invalid": 5,
+      "flaky": 0,
+      "reference_passes": 186,
+      "original_fails": 186,
+      "mean_mutation_score": 0.9243,
+      "fail_to_pass_tests": 821,
+      "pass_to_pass_tests": 6680,
+      "rejection_reasons": {
+        "leakage": 7
+      },
+      "duration_s": 567.012
+    },
+    "calibrate": {
+      "input": 243,
+      "samples": 1,
+      "calibrated": 243,
+      "failures": 0,
+      "contaminated": 0,
+      "control_violations": 0,
+      "kept": 243,
+      "llm_tasks": [],
+      "by_difficulty": {
+        "easy": 7,
+        "unsolved": 236
+      },
+      "mean_pass_rate": 0.0288,
+      "solvers": {
+        "heuristic": {
+          "attempts": 243,
+          "passed": 7
+        },
+        "null": {
+          "attempts": 243,
+          "passed": 0
+        },
+        "reference": {
+          "attempts": 243,
+          "passed": 243
+        }
+      },
+      "duration_s": 223.562
+    },
+    "analyse": {
+      "status": {
+        "irt": "ok",
+        "memorization": "ok",
+        "diversity": "ok",
+        "report_card": "ok"
+      },
+      "timings_s": {
+        "irt": 0.01,
+        "memorization": 0.07,
+        "diversity": 9.11,
+        "report_card": 0.02
+      },
+      "duration_s": 9.231
+    },
+    "export": {
+      "tasks": 243,
+      "reports": 250,
+      "calibrations": 243,
+      "duration_s": 1.143,
+      "evidence_s": 0.226
+    }
+  },
+  "components": {
+    "amplifier": "forgebench.validate.amplify.TestAmplifier",
+    "calibrator": "forgebench.calibrate.calibrator.Calibrator",
+    "contamination_checker": "forgebench.calibrate.contamination.ContaminationChecker",
+    "diversity": "forgebench.variation.diversity.diversity_report",
+    "exporter": "forgebench.report.export.export_dataset",
+    "generator:git_miner": "forgebench.generators.git_miner.GitMinerGenerator",
+    "generator:repo_bug": "forgebench.generators.repo_bug.RepoBugGenerator",
+    "generator:repo_feature": "forgebench.generators.repo_feature.RepoFeatureGenerator",
+    "generator:spec": "forgebench.generators.spec.SpecFeatureGenerator",
+    "generator:synthetic": "forgebench.generators.synthetic.SyntheticBugGenerator",
+    "irt": "forgebench.calibrate.irt.fit_from_calibrations",
+    "memorization": "forgebench.calibrate.memorization.probe",
+    "report_card": "forgebench.calibrate.report_card.build",
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "solver:heuristic": "forgebench.calibrate.heuristic.HeuristicSolver",
+    "solver:null": "forgebench.calibrate.solvers.NullSolver",
+    "solver:reference": "forgebench.calibrate.solvers.ReferenceSolver",
+    "validator": "forgebench.validate.validator.Validator",
+    "variation_engine": "forgebench.variation.engine.VariationEngine"
+  },
+  "component_status": {
+    "amplifier": "real",
+    "calibrator": "real",
+    "contamination_checker": "real",
+    "diversity": "real",
+    "exporter": "real",
+    "generator:git_miner": "real",
+    "generator:repo_bug": "real",
+    "generator:repo_feature": "real",
+    "generator:spec": "real",
+    "generator:synthetic": "real",
+    "irt": "real",
+    "memorization": "real",
+    "report_card": "real",
+    "runner": "real",
+    "solver:heuristic": "real",
+    "solver:null": "real",
+    "solver:reference": "real",
+    "validator": "real",
+    "variation_engine": "real"
+  },
+  "component_counts": {
+    "real": 19,
+    "fallback": 0,
+    "unavailable": 0
+  },
+  "fallbacks_used": [],
+  "unavailable": [],
+  "llm_task_ids": [],
+  "warnings": [],
+  "errors": [],
+  "rejected": 7,
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "159474b0578ab08c41c8c7b3bbed4e62bdb589ebb190dd32279c9cedb2a5d230",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "volatile_keys_removed": 0
+  },
+  "provenance": {
+    "forgebench_version": "0.2.0",
+    "code_sha256": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "python": "3.14.6",
+    "implementation": "CPython",
+    "platform": "Windows-11",
+    "seed": 7,
+    "generated_tasks_sha256": "a1156b555c16038601ef948b7e6eb3e5bed14cffade7e6b166d5db430a2a5cc2",
+    "files": {
+      "tasks.jsonl": {
+        "sha256": "159474b0578ab08c41c8c7b3bbed4e62bdb589ebb190dd32279c9cedb2a5d230",
+        "bytes": 11057984
+      },
+      "validation.jsonl": {
+        "sha256": "d79381eb4129ba07979d29d9172e1ba3915aaeb928cbddd7ec584e6cf33e35e9",
+        "bytes": 5123124
+      },
+      "calibration.jsonl": {
+        "sha256": "c615c661732c22cbd8fb1378d6e97268c686cb179fb3f94789144a375af03f5c",
+        "bytes": 972929
+      },
+      "summary.json": {
+        "sha256": "ccc4ad5fdce19dc53e3924acba2a9aebf0fa1072fc7e02c344f47ced23f45426",
+        "bytes": 153200
+      },
+      "swebench_format.jsonl": {
+        "sha256": "b16f29f32ed127725a9c30cbf310c86347933f9fd657e0a2575e8c83a92b82d5",
+        "bytes": 2607214
+      },
+      "datacard.md": {
+        "sha256": "39a56e3cb0a50744db75a0f2761d236cbd4df06f98bb02d4908f1980ca0bc2b7",
+        "bytes": 6378
+      },
+      "irt.json": {
+        "sha256": "31825d3d5960f9aca8e9bfdbfc621c53d094b8a19a4d4639a392a07e53978f35",
+        "bytes": 69956
+      },
+      "memorization.json": {
+        "sha256": "44489b5da01b810b1e63015aae95c75123bc8dbb0515e4225efbcacf4f0cc14e",
+        "bytes": 11090
+      },
+      "report_card.json": {
+        "sha256": "ac01878450a80fdf5cfef7e2dc9f92bee6d77884e43531261900885ab2ace430",
+        "bytes": 29300
+      },
+      "diversity.json": {
+        "sha256": "9992bbf3b71e03d4edfb4f2d5aa893584f2aa017f36a6802fdb1bbc562d7e989",
+        "bytes": 19654
+      },
+      "stages/generated.jsonl": {
+        "sha256": "a1156b555c16038601ef948b7e6eb3e5bed14cffade7e6b166d5db430a2a5cc2",
+        "bytes": 2902361
+      },
+      "stages/amplified.jsonl": {
+        "sha256": "cdf202a7cd8554c829b745f47b63aa77c5eb5eecd06532d9de249965b8c7e80d",
+        "bytes": 2697
+      },
+      "stages/variants.jsonl": {
+        "sha256": "e29cad3f93566ccd78839a2ec9dd094bfdca7b238ef040759af4c31e3d370ff3",
+        "bytes": 8581560
+      },
+      "stages/rejected.jsonl": {
+        "sha256": "3c2cf29d641630bdb2443baafde31c632e08529f80470ddc166ee5bf9bd40396",
+        "bytes": 2662
+      }
+    }
+  },
+  "files": {
+    "tasks.jsonl": {
+      "sha256": "159474b0578ab08c41c8c7b3bbed4e62bdb589ebb190dd32279c9cedb2a5d230",
+      "bytes": 11057984
+    },
+    "validation.jsonl": {
+      "sha256": "d79381eb4129ba07979d29d9172e1ba3915aaeb928cbddd7ec584e6cf33e35e9",
+      "bytes": 5123124
+    },
+    "calibration.jsonl": {
+      "sha256": "c615c661732c22cbd8fb1378d6e97268c686cb179fb3f94789144a375af03f5c",
+      "bytes": 972929
+    },
+    "summary.json": {
+      "sha256": "ccc4ad5fdce19dc53e3924acba2a9aebf0fa1072fc7e02c344f47ced23f45426",
+      "bytes": 153200
+    },
+    "swebench_format.jsonl": {
+      "sha256": "b16f29f32ed127725a9c30cbf310c86347933f9fd657e0a2575e8c83a92b82d5",
+      "bytes": 2607214
+    },
+    "datacard.md": {
+      "sha256": "39a56e3cb0a50744db75a0f2761d236cbd4df06f98bb02d4908f1980ca0bc2b7",
+      "bytes": 6378
+    },
+    "EVIDENCE.md": {
+      "sha256": "28c89d73ba08eaf2024e8e7b375861d95fe786c1ef45d8816157f7d0138e3b95",
+      "bytes": 17055
+    },
+    "irt.json": {
+      "sha256": "31825d3d5960f9aca8e9bfdbfc621c53d094b8a19a4d4639a392a07e53978f35",
+      "bytes": 69956
+    },
+    "memorization.json": {
+      "sha256": "44489b5da01b810b1e63015aae95c75123bc8dbb0515e4225efbcacf4f0cc14e",
+      "bytes": 11090
+    },
+    "report_card.json": {
+      "sha256": "ac01878450a80fdf5cfef7e2dc9f92bee6d77884e43531261900885ab2ace430",
+      "bytes": 29300
+    },
+    "diversity.json": {
+      "sha256": "9992bbf3b71e03d4edfb4f2d5aa893584f2aa017f36a6802fdb1bbc562d7e989",
+      "bytes": 19654
+    },
+    "stages/generated.jsonl": {
+      "sha256": "a1156b555c16038601ef948b7e6eb3e5bed14cffade7e6b166d5db430a2a5cc2",
+      "bytes": 2902361
+    },
+    "stages/amplified.jsonl": {
+      "sha256": "cdf202a7cd8554c829b745f47b63aa77c5eb5eecd06532d9de249965b8c7e80d",
+      "bytes": 2697
+    },
+    "stages/variants.jsonl": {
+      "sha256": "e29cad3f93566ccd78839a2ec9dd094bfdca7b238ef040759af4c31e3d370ff3",
+      "bytes": 8581560
+    },
+    "stages/rejected.jsonl": {
+      "sha256": "3c2cf29d641630bdb2443baafde31c632e08529f80470ddc166ee5bf9bd40396",
+      "bytes": 2662
+    }
+  }
+}

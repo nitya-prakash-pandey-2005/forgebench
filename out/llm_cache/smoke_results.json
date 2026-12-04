@@ -1,0 +1,216 @@
+{
+  "model": "qwen2.5:7b",
+  "ollama_version": {
+    "version": "0.40.15"
+  },
+  "tasks": [
+    {
+      "fixture": "bugfix_valid",
+      "kind": "bug_fix",
+      "language": "python",
+      "readwrite": {
+        "cache_key": "d7d0db8acea852ed8b73064ab0902fdd8de0ced2d4f907fd4f1c5723babf57d3",
+        "cached": false,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 81,
+          "done_reason": "stop",
+          "eval_s": 19.712,
+          "load_duration_s": 14.171,
+          "prompt_tokens": 435,
+          "queue_s": 0.0,
+          "total_duration_s": 64.451,
+          "wall_s": 64.482
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "stats.py"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 66.8
+      },
+      "replay": {
+        "cache_key": "d7d0db8acea852ed8b73064ab0902fdd8de0ced2d4f907fd4f1c5723babf57d3",
+        "cached": true,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 81,
+          "done_reason": "stop",
+          "eval_s": 19.712,
+          "load_duration_s": 14.171,
+          "prompt_tokens": 435,
+          "queue_s": 0.0,
+          "total_duration_s": 64.451,
+          "wall_s": 64.482
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "stats.py"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 2.7
+      },
+      "replay_identical": true,
+      "task_id": "synthetic-7eda5ca1b8"
+    },
+    {
+      "fixture": "js_bugfix_valid",
+      "kind": "bug_fix",
+      "language": "javascript",
+      "readwrite": {
+        "cache_key": "185fdd4ff4636163568f2ae42115f2caaf96648fc50c2306df84ecdd12603fe8",
+        "cached": false,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 67,
+          "done_reason": "stop",
+          "eval_s": 16.728,
+          "load_duration_s": 0.011,
+          "prompt_tokens": 405,
+          "queue_s": 0.0,
+          "total_duration_s": 47.259,
+          "wall_s": 47.288
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "arrayutils.js"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 48.5
+      },
+      "replay": {
+        "cache_key": "185fdd4ff4636163568f2ae42115f2caaf96648fc50c2306df84ecdd12603fe8",
+        "cached": true,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 67,
+          "done_reason": "stop",
+          "eval_s": 16.728,
+          "load_duration_s": 0.011,
+          "prompt_tokens": 405,
+          "queue_s": 0.0,
+          "total_duration_s": 47.259,
+          "wall_s": 47.288
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "arrayutils.js"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 1.2
+      },
+      "replay_identical": true,
+      "task_id": "synthetic-38b2077c30"
+    },
+    {
+      "fixture": "feature_valid",
+      "kind": "feature",
+      "language": "python",
+      "readwrite": {
+        "cache_key": "57735df18001888e6a9b988342756642ab3c0dbc235047ed985e4f4e4a0910c9",
+        "cached": false,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 109,
+          "done_reason": "stop",
+          "eval_s": 26.51,
+          "load_duration_s": 0.008,
+          "prompt_tokens": 404,
+          "queue_s": 0.0,
+          "total_duration_s": 43.969,
+          "wall_s": 44.007
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "textutils.py"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 46.9
+      },
+      "replay": {
+        "cache_key": "57735df18001888e6a9b988342756642ab3c0dbc235047ed985e4f4e4a0910c9",
+        "cached": true,
+        "difficulty": "easy",
+        "error": null,
+        "harness_ok": true,
+        "llm": {
+          "completion_tokens": 109,
+          "done_reason": "stop",
+          "eval_s": 26.51,
+          "load_duration_s": 0.008,
+          "prompt_tokens": 404,
+          "queue_s": 0.0,
+          "total_duration_s": 43.969,
+          "wall_s": 44.007
+        },
+        "mode": "passed",
+        "parse": {
+          "files": [
+            "textutils.py"
+          ],
+          "merged": [],
+          "n_blocks": 1,
+          "rejected": [],
+          "style": "file-header",
+          "warnings": []
+        },
+        "pass_fraction": 1.0,
+        "passed": true,
+        "wall_s_calibrate": 2.8
+      },
+      "replay_identical": true,
+      "task_id": "synthetic-d238ed3a61"
+    }
+  ],
+  "temperature": 0.0
+}

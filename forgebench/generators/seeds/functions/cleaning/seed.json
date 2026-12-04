@@ -1,0 +1,38 @@
+{
+  "module": "cleaning",
+  "domain": "data-cleaning",
+  "summary": "Data-cleaning steps for a CRM import job",
+  "functions": {
+    "normalize_phone": {
+      "requirements": [
+        {"text": "Drops every non-digit and returns '+<digits>'", "tests": ["test_phone_national_number", "test_phone_with_plus_kept"]},
+        {"text": "A 10-digit number gets the country code; an 11-digit number starting with the code just gets '+'", "tests": ["test_phone_national_number", "test_phone_eleven_digits_with_country_code", "test_phone_custom_country_code", "test_phone_eleven_digits_wrong_prefix_rejected"]},
+        {"text": "Results must have 8-15 digits; anything else raises ValueError", "tests": ["test_phone_length_limits", "test_phone_garbage_rejected"]}
+      ],
+      "examples": ["normalize_phone('212.555.0199')", "normalize_phone('+49 30 901820')", "normalize_phone('1 (212) 555-0199')", "normalize_phone('0612345678', country_code='33')", "normalize_phone('72125550199')", "normalize_phone('+1234567')", "normalize_phone('+12345678')", "normalize_phone('+1234567890123456')", "normalize_phone('n/a')"]
+    },
+    "dedupe": {
+      "requirements": [
+        {"text": "Removes duplicates keeping the first occurrence in original order", "tests": ["test_dedupe_keeps_first_and_order", "test_dedupe_empty_and_unique", "test_dedupe_falsy_values"]},
+        {"text": "An optional key function decides which items count as duplicates", "tests": ["test_dedupe_with_key"]}
+      ],
+      "examples": ["dedupe(['b', 'a', 'b', 'c', 'a'])", "dedupe([5, 5, 5])", "dedupe([False, 0, '', None, False])", "dedupe(['Apple', 'apple', 'Pear'], key=str.lower)", "dedupe([])"]
+    },
+    "forward_fill": {
+      "requirements": [
+        {"text": "Replaces each None with the last non-None value before it", "tests": ["test_forward_fill_basic", "test_forward_fill_empty"]},
+        {"text": "Leading None values become `initial` (default None)", "tests": ["test_forward_fill_leading_none_uses_initial"]},
+        {"text": "Falsy values such as 0 and '' are real values and are carried forward", "tests": ["test_forward_fill_keeps_falsy_values"]}
+      ],
+      "examples": ["forward_fill([7, None, 8, None, None])", "forward_fill([None, None, 3])", "forward_fill([None, 1], initial=-1)", "forward_fill([0, None, None])", "forward_fill(['', None])"]
+    },
+    "parse_bool": {
+      "requirements": [
+        {"text": "'1', 'true', 'yes', 'y', 'on' parse as True and '0', 'false', 'no', 'n', 'off' as False", "tests": ["test_parse_bool_true_words", "test_parse_bool_false_words"]},
+        {"text": "Parsing ignores case and surrounding whitespace", "tests": ["test_parse_bool_case_and_whitespace"]},
+        {"text": "Any other text raises ValueError", "tests": ["test_parse_bool_rejects_other_text"]}
+      ],
+      "examples": ["parse_bool(' On ')", "parse_bool('N')", "parse_bool('off')", "parse_bool('Y')", "parse_bool('0')", "parse_bool('true ')", "parse_bool('nope')", "parse_bool('')"]
+    }
+  }
+}

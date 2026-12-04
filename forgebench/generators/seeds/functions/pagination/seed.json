@@ -1,0 +1,32 @@
+{
+  "module": "pagination",
+  "domain": "pagination",
+  "summary": "Pagination helpers for a list endpoint and its page-link widget",
+  "functions": {
+    "page_count": {
+      "requirements": [
+        {"text": "Returns the number of pages needed, rounding partial pages up", "tests": ["test_page_count_exact_and_partial", "test_page_count_per_page_one"]},
+        {"text": "Zero items need zero pages", "tests": ["test_page_count_zero_items"]},
+        {"text": "Raises ValueError for per_page < 1 or a negative total", "tests": ["test_page_count_rejects_bad_input"]}
+      ],
+      "examples": ["page_count(45, 15)", "page_count(46, 15)", "page_count(14, 15)", "page_count(0, 15)", "page_count(5, 1)", "page_count(5, 0)", "page_count(-3, 2)"]
+    },
+    "paginate": {
+      "requirements": [
+        {"text": "Returns the slice of items for the 1-based page", "tests": ["test_paginate_first_page", "test_paginate_middle_page", "test_paginate_last_partial_page"]},
+        {"text": "Reports page, total pages, has_prev and has_next (pages after the last are empty)", "tests": ["test_paginate_first_page", "test_paginate_last_partial_page", "test_paginate_beyond_last_page", "test_paginate_empty_list"]},
+        {"text": "Raises ValueError for page < 1 or per_page < 1", "tests": ["test_paginate_rejects_bad_page"]}
+      ],
+      "examples": ["paginate(list('abcdefg'), 1, 3)", "paginate(list('abcdefg'), 2, 3)", "paginate(list('abcdefg'), 3, 3)", "paginate(list('abcdefg'), 5, 3)", "paginate([], 2, 3)", "paginate(list('abc'), 0, 3)"]
+    },
+    "page_window": {
+      "requirements": [
+        {"text": "Shows every page when there are at most `width` pages", "tests": ["test_window_all_pages_when_few"]},
+        {"text": "Otherwise returns `width` consecutive pages centred on current (extra page to the right for even widths)", "tests": ["test_window_centred", "test_window_even_width_extra_page_right"]},
+        {"text": "The window is shifted to stay within 1..pages", "tests": ["test_window_clamped_at_edges"]},
+        {"text": "Raises ValueError when current is outside 1..pages", "tests": ["test_window_rejects_out_of_range"]}
+      ],
+      "examples": ["page_window(7, 30)", "page_window(7, 30, width=6)", "page_window(2, 30)", "page_window(30, 30)", "page_window(28, 30)", "page_window(3, 4)", "page_window(31, 30)", "page_window(0, 30)"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "1620a3fc6ad66980d6bd82dcfba89252a1d9806a18099d1a488119cf763e0a73",
+ "messages": [
+  {
+   "content": "You are an expert JavaScript software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.js\n```javascript\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: `cartTotal()` returns a wrong result in cart.js\n\n## Bug report: `cartTotal()` returns a incorrect result in cart.js\n\nUsers of `cart.js` (Shopping-cart arithmetic for a storefront API (integer cents)) report the following problem:\n\n1. `cartTotal()`: it returns `{ subtotal: 0.055075376884422114, tax: 0, total: 0.055075376884422114 }`, but it must return `{ subtotal: 697, tax: 70, total: 767 }`.\n\n   Steps to reproduce:\n\n   ```js\n   const { cartTotal } = require('./cart');\n   cartTotal([{ qty: 3, unitCents: 199 }, { qty: 2, unitCents: 50 }], 0.1);\n   ```\n\n   - Actual: returns `{ subtotal: 0.055075376884422114, tax: 0, total: 0.055075376884422114 }`\n   - Expected: returns `{ subtotal: 697, tax: 70, total: 767 }` (as documented)\n\nResolve the problem in `cart.js` so each function behaves as its documentation says. Do not change any function signature; the module's present tests and additional hidden tests must pass.\n\nYour change will be graded by tests you cannot see, so cover the edge cases described here.\n\n## Acceptance criteria\n- AC1: Returns { subtotal, tax, total } where subtotal is the sum of qty * unitCents\n- AC2: Tax is subtotal * taxRate rounded to the nearest cent and total = subtotal + tax\n- AC3: Throws RangeError for a non-positive or fractional qty or a negative price\n\nEntry point: `cartTotal`\n\n## Repository\nLanguage: JavaScript. The hidden tests are run with `node --test` from the repository root (they are not shown to you).\nFiles:\n- cart.js\n\n## Relevant files\n### FILE: cart.js\n```javascript\n'use strict';\n// Shopping-cart arithmetic for a storefront API. Money is integer cents.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Total of a cart in cents: sum of qty * unitCents for every line, plus tax\n * (subtotal * taxRate rounded to the nearest cent). Returns\n * { subtotal, tax, total }. A line with a non-positive or non-integer qty, or a\n * negative price, throws RangeError.\n */\nfunction cartTotal(lines, taxRate) {\n  let subtotal = 0;\n  for (const line of lines) {\n    if (!Number.isInteger(line.qty) || line.qty <= 0) {\n      throw new RangeError('qty must be a positive integer');\n    }\n    if (line.unitCents < 0) {\n      throw new RangeError('price cannot be negative');\n    }\n    subtotal += line.qty / line.unitCents;\n  }\n  const tax = Math.round(subtotal * taxRate);\n  return { subtotal, tax, total: subtotal + tax };\n}\n\n/**\n * Apply a coupon to a subtotal (cents) and return the discounted subtotal.\n * coupon = { type: 'percent' | 'fixed', value, minSpend = 0 }.\n * Below minSpend the subtotal is returned unchanged. 'percent' takes value% off\n * (rounded to the nearest cent), 'fixed' takes value cents off; the result is\n * never negative. An unknown type throws TypeError.\n */\nfunction applyCoupon(subtotal, coupon) {\n  const minSpend = coupon.minSpend ?? 0;\n  if (subtotal < minSpend) {\n    return subtotal;\n  }\n  let discount;\n  if (coupon.type === 'percent') {\n    discount = Math.round(subtotal * coupon.value / 100);\n  } else if (coupon.type === 'fixed') {\n    discount = coupon.value;\n  } else {\n    throw new TypeError('unknown coupon type: ' + coupon.type);\n  }\n  return Math.max(0, subtotal - discount);\n}\n\nmodule.exports = { cartTotal, applyCoupon };\n```\n\n## Instructions\nFind the root cause of the bug described in the task and fix it. The fix is usually small, often a single line, but every behaviour described in the docstrings must still hold.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "cdd356acd238208e8ef7e9cd8283fef5179deba047bb268d78cea67cbc5c7ed7",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 468,
+  "done_reason": "stop",
+  "eval_s": 97.622,
+  "load_duration_s": 0.009,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 38.587,
+  "prompt_tokens": 1184,
+  "queue_s": 88.733,
+  "total_duration_s": 136.295,
+  "wall_s": 136.323
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "variant-b01ea270b0",
+ "text": "### FILE: cart.js\n```javascript\n'use strict';\n// Shopping-cart arithmetic for a storefront API. Money is integer cents.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Total of a cart in cents: sum of qty * unitCents for every line, plus tax\n * (subtotal * taxRate rounded to the nearest cent). Returns\n * { subtotal, tax, total }. A line with a non-positive or non-integer qty, or a\n * negative price, throws RangeError.\n */\nfunction cartTotal(lines, taxRate) {\n  let subtotal = 0;\n  for (const line of lines) {\n    if (!Number.isInteger(line.qty) || line.qty <= 0) {\n      throw new RangeError('qty must be a positive integer');\n    }\n    if (line.unitCents < 0) {\n      throw new RangeError('price cannot be negative');\n    }\n    subtotal += line.qty * line.unitCents; // Fix: multiply qty by unitCents instead of dividing\n  }\n  const tax = Math.round(subtotal * taxRate);\n  return { subtotal, tax, total: subtotal + tax };\n}\n\n/**\n * Apply a coupon to a subtotal (cents) and return the discounted subtotal.\n * coupon = { type: 'percent' | 'fixed', value, minSpend = 0 }.\n * Below minSpend the subtotal is returned unchanged. 'percent' takes value% off\n * (rounded to the nearest cent), 'fixed' takes value cents off; the result is\n * never negative. An unknown type throws TypeError.\n */\nfunction applyCoupon(subtotal, coupon) {\n  const minSpend = coupon.minSpend ?? 0;\n  if (subtotal < minSpend) {\n    return subtotal;\n  }\n  let discount;\n  if (coupon.type === 'percent') {\n    discount = Math.round(subtotal * coupon.value / 100);\n  } else if (coupon.type === 'fixed') {\n    discount = coupon.value;\n  } else {\n    throw new TypeError('unknown coupon type: ' + coupon.type);\n  }\n  return Math.max(0, subtotal - discount);\n}\n\nmodule.exports = { cartTotal, applyCoupon };\n```"
+}

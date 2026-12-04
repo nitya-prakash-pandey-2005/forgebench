@@ -1,0 +1,2216 @@
+{
+  "schema": "forgebench.summary/v2",
+  "generated_at": "2026-12-04T16:13:25Z",
+  "run": {
+    "run_id": "llm-sample",
+    "profile": "llm",
+    "seed": 7,
+    "n_tasks": 8,
+    "generators": [
+      "synthetic",
+      "spec"
+    ],
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic",
+      "ollama:qwen2.5:7b"
+    ],
+    "samples": 1,
+    "variants_per_task": 1,
+    "variation_tiers": [
+      "surface"
+    ],
+    "max_mutants": 8,
+    "reruns": 3,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "contamination_threshold": 0.8,
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "forgebench_version": "0.2.0",
+    "python": "3.14.6",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "name": "llm-sample"
+  },
+  "totals": {
+    "tasks": 16,
+    "base_tasks": 8,
+    "variants": 8,
+    "validated": 16,
+    "valid": 16,
+    "valid_pct": 1.0,
+    "calibrated": 16,
+    "contaminated": 0,
+    "exported": 16,
+    "generated": 8,
+    "families": 8,
+    "swebench_records": 16
+  },
+  "counts": {
+    "kind": {
+      "bug_fix": 8,
+      "feature": 8
+    },
+    "origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "language": {
+      "javascript": 8,
+      "python": 8
+    },
+    "difficulty": {
+      "medium": 12,
+      "unsolved": 4
+    },
+    "bug_type": {
+      "arithmetic": 2,
+      "comparison": 2,
+      "logic": 2,
+      "type": 2
+    },
+    "generator": {
+      "spec": 4,
+      "synthetic": 4
+    },
+    "domain": {
+      "e-commerce": 6,
+      "dates": 2,
+      "money": 2,
+      "pagination": 2,
+      "scheduling": 2,
+      "statistics": 2
+    },
+    "tag": {
+      "python": 8,
+      "tier:surface": 8,
+      "feature": 8,
+      "implement-function": 8,
+      "javascript": 8,
+      "e-commerce": 6,
+      "variant:paraphrase": 5,
+      "variant:rename": 3,
+      "type": 2,
+      "pagination": 2,
+      "dates": 2,
+      "statistics": 2,
+      "logic": 2,
+      "arithmetic": 2,
+      "comparison": 2,
+      "money": 2,
+      "scheduling": 2
+    },
+    "variator": {
+      "paraphrase": 5,
+      "rename": 3
+    },
+    "tier": {
+      "surface": 8
+    },
+    "kind_x_difficulty": {
+      "bug_fix": {
+        "medium": 8
+      },
+      "feature": {
+        "medium": 4,
+        "unsolved": 4
+      }
+    }
+  },
+  "counts_valid": {
+    "kind": {
+      "bug_fix": 8,
+      "feature": 8
+    },
+    "language": {
+      "javascript": 8,
+      "python": 8
+    },
+    "difficulty": {
+      "medium": 12,
+      "unsolved": 4
+    },
+    "bug_type": {
+      "arithmetic": 2,
+      "comparison": 2,
+      "logic": 2,
+      "type": 2
+    }
+  },
+  "validation": {
+    "checked": 16,
+    "reference_passes": 16,
+    "original_fails": 16,
+    "not_flaky": 16,
+    "flaky": 0,
+    "valid": 16,
+    "yield": {
+      "reference_passes": 1.0,
+      "original_fails": 1.0,
+      "not_flaky": 1.0,
+      "valid": 1.0,
+      "base_valid": 1.0,
+      "variants_valid": 1.0
+    },
+    "by_origin": {
+      "synthetic": {
+        "total": 8,
+        "valid": 8
+      },
+      "variant": {
+        "total": 8,
+        "valid": 8
+      }
+    },
+    "reasons": {},
+    "certificates": 16
+  },
+  "funnel": [
+    {
+      "stage": "generated",
+      "label": "Generated",
+      "count": 8,
+      "detail": "base tasks from generators"
+    },
+    {
+      "stage": "valid",
+      "label": "Proof gate",
+      "count": 8,
+      "detail": "reference passes 3x, original fails, F2P/P2P measured, mutation-scored"
+    },
+    {
+      "stage": "amplified",
+      "label": "Amplified",
+      "count": 0,
+      "detail": "weak hidden tests hardened by mutation-guided amplification, then re-validated"
+    },
+    {
+      "stage": "varied",
+      "label": "Variants",
+      "count": 8,
+      "detail": "valid variants of 8 parents (every one re-validated)"
+    },
+    {
+      "stage": "calibrated",
+      "label": "Calibrated",
+      "count": 16,
+      "detail": "solver ladder + controls + contamination"
+    },
+    {
+      "stage": "exported",
+      "label": "Exported",
+      "count": 16,
+      "detail": "valid, controls hold, not contamination-flagged"
+    }
+  ],
+  "mutation": {
+    "scored": 16,
+    "mean": 0.9766,
+    "median": 1.0,
+    "min": 0.875,
+    "max": 1.0,
+    "share_ge_0_8": 1.0,
+    "mean_valid": 0.9766,
+    "mean_all_candidates": 0.9766,
+    "mutants_total": 128,
+    "mutants_killed": 125,
+    "histogram": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 0
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 0
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 3
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 13
+      }
+    ]
+  },
+  "amplification": {
+    "enabled": true,
+    "target": 0.8,
+    "candidates": 0,
+    "hardened": 0,
+    "failed": 0,
+    "unchanged": 0,
+    "skipped": "no valid task below the target mutation score",
+    "exported_amplified": 0,
+    "mean_before": null,
+    "mean_after": null,
+    "mean_gain": null,
+    "tests_added": 0,
+    "tasks": []
+  },
+  "tests": {
+    "fail_to_pass": 72,
+    "pass_to_pass": 156,
+    "tasks_with_exact_lists": 16,
+    "mean_fail_to_pass": 4.5,
+    "hidden_tests_static": 228,
+    "list_source": {
+      "metadata": 16
+    }
+  },
+  "requirements": {
+    "tasks_with_requirements": 16,
+    "acceptance_criteria": 52,
+    "criteria_with_tests": 52,
+    "criteria_traced_to_existing_tests": 52,
+    "mapped_test_links": 82,
+    "coverage": 1.0,
+    "tasks_full_coverage": 16
+  },
+  "variants": {
+    "total": 8,
+    "valid": 8,
+    "generated": 8,
+    "validated": 8,
+    "valid_yield": 1.0,
+    "parents_with_variants": 8,
+    "mean_per_parent": 1.0,
+    "max_per_parent": 1,
+    "per_parent": {
+      "synthetic-102363618b": 1,
+      "synthetic-11ed2da2e0": 1,
+      "synthetic-129aac5e2a": 1,
+      "synthetic-3636f86994": 1,
+      "synthetic-945b9220a2": 1,
+      "synthetic-d0ee9abcd6": 1,
+      "synthetic-db2c806a94": 1,
+      "synthetic-db55261f35": 1
+    },
+    "by_variator": {
+      "paraphrase": 5,
+      "rename": 3
+    },
+    "valid_by_variator": {
+      "paraphrase": 5,
+      "rename": 3
+    },
+    "by_tier": {
+      "surface": 8
+    }
+  },
+  "families": {
+    "families": 8,
+    "mean_size": 2.0,
+    "max_size": 2,
+    "with_variants": 8,
+    "variants_by_tier": {
+      "surface": 8
+    },
+    "mean_variant_distance": 0.152,
+    "mean_distance_by_tier": {
+      "surface": 0.152
+    }
+  },
+  "calibration": {
+    "calibrated": 16,
+    "mean_pass_rate": 0.375,
+    "difficulty": {
+      "medium": 12,
+      "unsolved": 4
+    },
+    "llm_task_ids": [
+      "synthetic-102363618b",
+      "synthetic-129aac5e2a",
+      "synthetic-d0ee9abcd6",
+      "synthetic-11ed2da2e0",
+      "synthetic-db2c806a94",
+      "synthetic-db55261f35",
+      "synthetic-945b9220a2",
+      "synthetic-3636f86994",
+      "variant-02981de106",
+      "variant-56ec7eab0c",
+      "variant-b01ea270b0",
+      "variant-6197691e47",
+      "variant-b0eee92fec",
+      "variant-7a3db7a0ed",
+      "variant-4d07e91880",
+      "variant-7ef04ce0d3"
+    ]
+  },
+  "controls": {
+    "null": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0
+    },
+    "reference": {
+      "attempts": 16,
+      "passed": 16,
+      "pass_rate": 1.0
+    },
+    "violations_rejected": 0,
+    "hold": true
+  },
+  "solvers": {
+    "heuristic": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 0.5314,
+      "oracle": false,
+      "control": false
+    },
+    "null": {
+      "attempts": 16,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 1.0049,
+      "oracle": false,
+      "control": true
+    },
+    "ollama:qwen2.5:7b": {
+      "attempts": 16,
+      "passed": 12,
+      "pass_rate": 0.75,
+      "mean_duration_s": 308.6405,
+      "oracle": false,
+      "control": false
+    },
+    "reference": {
+      "attempts": 16,
+      "passed": 16,
+      "pass_rate": 1.0,
+      "mean_duration_s": 0.863,
+      "oracle": true,
+      "control": true
+    }
+  },
+  "pass_at_k": {
+    "heuristic": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 16
+      }
+    },
+    "null": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 16
+      }
+    },
+    "ollama:qwen2.5:7b": {
+      "1": {
+        "mean": 0.75,
+        "tasks": 16
+      }
+    },
+    "reference": {
+      "1": {
+        "mean": 1.0,
+        "tasks": 16
+      }
+    }
+  },
+  "irt": {
+    "model": "rasch-1pl",
+    "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+    "prior_sd": {
+      "ability": 1.5,
+      "difficulty": 1.5
+    },
+    "n_tasks": 16,
+    "n_solvers": 2,
+    "n_responses": 32,
+    "solver_ability": {
+      "heuristic": -2.5934,
+      "ollama:qwen2.5:7b": 1.1041
+    },
+    "task_se": {
+      "synthetic-102363618b": 1.2063,
+      "synthetic-11ed2da2e0": 1.2063,
+      "synthetic-129aac5e2a": 1.1811,
+      "synthetic-3636f86994": 1.2063,
+      "synthetic-945b9220a2": 1.2063,
+      "synthetic-d0ee9abcd6": 1.2063,
+      "synthetic-db2c806a94": 1.2063,
+      "synthetic-db55261f35": 1.1811,
+      "variant-02981de106": 1.2063,
+      "variant-4d07e91880": 1.2063,
+      "variant-56ec7eab0c": 1.1811,
+      "variant-6197691e47": 1.2063,
+      "variant-7a3db7a0ed": 1.1811,
+      "variant-7ef04ce0d3": 1.2063,
+      "variant-b01ea270b0": 1.2063,
+      "variant-b0eee92fec": 1.2063
+    },
+    "solver_se": {
+      "heuristic": 0.8162,
+      "ollama:qwen2.5:7b": 0.5431
+    },
+    "task_fit": {
+      "synthetic-102363618b": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-11ed2da2e0": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-129aac5e2a": {
+        "n": 2,
+        "infit": 0.8773,
+        "outfit": 0.489
+      },
+      "synthetic-3636f86994": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-945b9220a2": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-d0ee9abcd6": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-db2c806a94": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "synthetic-db55261f35": {
+        "n": 2,
+        "infit": 0.8773,
+        "outfit": 0.489
+      },
+      "variant-02981de106": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "variant-4d07e91880": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "variant-56ec7eab0c": {
+        "n": 2,
+        "infit": 0.8773,
+        "outfit": 0.489
+      },
+      "variant-6197691e47": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "variant-7a3db7a0ed": {
+        "n": 2,
+        "infit": 0.8773,
+        "outfit": 0.489
+      },
+      "variant-7ef04ce0d3": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "variant-b01ea270b0": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      },
+      "variant-b0eee92fec": {
+        "n": 2,
+        "infit": 0.203,
+        "outfit": 0.1763
+      }
+    },
+    "solver_fit": {
+      "heuristic": {
+        "n": 16,
+        "infit": 0.0907,
+        "outfit": 0.0786
+      },
+      "ollama:qwen2.5:7b": {
+        "n": 16,
+        "infit": 0.4928,
+        "outfit": 0.4304
+      }
+    },
+    "misfit_tasks": [],
+    "converged": true,
+    "iterations": 12,
+    "log_likelihood": -6.6167,
+    "log_posterior": -9.7388,
+    "separation_reliability": {
+      "tasks": 0.0,
+      "solvers": 0.9297
+    },
+    "solver_expected_vs_observed": {
+      "heuristic": {
+        "observed": 0.0,
+        "expected": 0.072
+      },
+      "ollama:qwen2.5:7b": {
+        "observed": 0.75,
+        "expected": 0.7193
+      }
+    },
+    "wright_map": {
+      "bin_width": 0.5,
+      "range": [
+        -3.0,
+        1.5
+      ],
+      "bins": [
+        {
+          "lo": -3.0,
+          "hi": -2.5,
+          "solvers": [
+            "heuristic"
+          ],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.5,
+          "hi": -2.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.0,
+          "hi": -1.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.5,
+          "hi": -1.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.0,
+          "hi": -0.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -0.5,
+          "hi": 0.0,
+          "solvers": [],
+          "n_tasks": 12,
+          "task_ids": [
+            "synthetic-102363618b",
+            "synthetic-11ed2da2e0",
+            "synthetic-3636f86994",
+            "synthetic-945b9220a2",
+            "synthetic-d0ee9abcd6",
+            "synthetic-db2c806a94",
+            "variant-02981de106",
+            "variant-4d07e91880",
+            "variant-6197691e47",
+            "variant-7ef04ce0d3",
+            "variant-b01ea270b0",
+            "variant-b0eee92fec"
+          ]
+        },
+        {
+          "lo": 0.0,
+          "hi": 0.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": 0.5,
+          "hi": 1.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": 1.0,
+          "hi": 1.5,
+          "solvers": [
+            "ollama:qwen2.5:7b"
+          ],
+          "n_tasks": 4,
+          "task_ids": [
+            "synthetic-129aac5e2a",
+            "synthetic-db55261f35",
+            "variant-56ec7eab0c",
+            "variant-7a3db7a0ed"
+          ]
+        }
+      ],
+      "points": {
+        "solvers": [
+          {
+            "name": "heuristic",
+            "theta": -2.5934,
+            "se": 0.8162
+          },
+          {
+            "name": "ollama:qwen2.5:7b",
+            "theta": 1.1041,
+            "se": 0.5431
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "synthetic-102363618b",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-11ed2da2e0",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-3636f86994",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-945b9220a2",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-d0ee9abcd6",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-db2c806a94",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-02981de106",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-4d07e91880",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-6197691e47",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-7ef04ce0d3",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-b01ea270b0",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "variant-b0eee92fec",
+            "b": -0.2595,
+            "se": 1.2063
+          },
+          {
+            "task_id": "synthetic-129aac5e2a",
+            "b": 1.1507,
+            "se": 1.1811
+          },
+          {
+            "task_id": "synthetic-db55261f35",
+            "b": 1.1507,
+            "se": 1.1811
+          },
+          {
+            "task_id": "variant-56ec7eab0c",
+            "b": 1.1507,
+            "se": 1.1811
+          },
+          {
+            "task_id": "variant-7a3db7a0ed",
+            "b": 1.1507,
+            "se": 1.1811
+          }
+        ]
+      }
+    },
+    "notes": [],
+    "controls_included": false,
+    "tasks_scored": 16,
+    "difficulty": {
+      "min": -0.2595,
+      "mean": 0.0931,
+      "max": 1.1507
+    },
+    "hardest": [
+      {
+        "task_id": "variant-7a3db7a0ed",
+        "difficulty": 1.1507
+      },
+      {
+        "task_id": "variant-56ec7eab0c",
+        "difficulty": 1.1507
+      },
+      {
+        "task_id": "synthetic-db55261f35",
+        "difficulty": 1.1507
+      },
+      {
+        "task_id": "synthetic-129aac5e2a",
+        "difficulty": 1.1507
+      },
+      {
+        "task_id": "variant-b0eee92fec",
+        "difficulty": -0.2595
+      }
+    ]
+  },
+  "robustness": {
+    "schema": "forgebench.memorization/v1",
+    "tiers": [
+      "surface"
+    ],
+    "min_pairs": 5,
+    "confidence": 0.95,
+    "n_tasks": 16,
+    "n_originals": 8,
+    "n_variants": 8,
+    "n_pairs": 8,
+    "unpaired_variants": [],
+    "solvers": {
+      "heuristic": {
+        "n_pairs": 8,
+        "pairs_missing_calibration": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+        "orig_pass_rate": 0.0,
+        "variant_pass_rate": 0.0,
+        "gap": 0.0,
+        "mcnemar": {
+          "b_original_only": 0,
+          "c_variant_only": 0,
+          "p_value": null,
+          "note": "not applicable: no discordant pairs"
+        },
+        "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+      },
+      "ollama:qwen2.5:7b": {
+        "n_pairs": 8,
+        "pairs_missing_calibration": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+        "orig_pass_rate": 0.75,
+        "variant_pass_rate": 0.75,
+        "gap": 0.0,
+        "mcnemar": {
+          "b_original_only": 0,
+          "c_variant_only": 0,
+          "p_value": null,
+          "note": "not applicable: no discordant pairs"
+        },
+        "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+      }
+    },
+    "families": {
+      "synthetic-102363618b": {
+        "original": "synthetic-102363618b",
+        "variants": [
+          "variant-02981de106"
+        ],
+        "flags": []
+      },
+      "synthetic-11ed2da2e0": {
+        "original": "synthetic-11ed2da2e0",
+        "variants": [
+          "variant-6197691e47"
+        ],
+        "flags": []
+      },
+      "synthetic-129aac5e2a": {
+        "original": "synthetic-129aac5e2a",
+        "variants": [
+          "variant-56ec7eab0c"
+        ],
+        "flags": []
+      },
+      "synthetic-3636f86994": {
+        "original": "synthetic-3636f86994",
+        "variants": [
+          "variant-7ef04ce0d3"
+        ],
+        "flags": []
+      },
+      "synthetic-945b9220a2": {
+        "original": "synthetic-945b9220a2",
+        "variants": [
+          "variant-4d07e91880"
+        ],
+        "flags": []
+      },
+      "synthetic-d0ee9abcd6": {
+        "original": "synthetic-d0ee9abcd6",
+        "variants": [
+          "variant-b01ea270b0"
+        ],
+        "flags": []
+      },
+      "synthetic-db2c806a94": {
+        "original": "synthetic-db2c806a94",
+        "variants": [
+          "variant-b0eee92fec"
+        ],
+        "flags": []
+      },
+      "synthetic-db55261f35": {
+        "original": "synthetic-db55261f35",
+        "variants": [
+          "variant-7a3db7a0ed"
+        ],
+        "flags": []
+      }
+    },
+    "flagged_families": [],
+    "per_task": {},
+    "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=8); ollama:qwen2.5:7b: gap +0.00 (95% CI +0.00..+0.00, n=8)",
+    "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+  },
+  "report_card": {
+    "schema": "forgebench.report_card/v1",
+    "counts": {
+      "tasks": 16,
+      "kind": {
+        "bug_fix": 8,
+        "feature": 8
+      },
+      "language": {
+        "javascript": 8,
+        "python": 8
+      },
+      "origin": {
+        "synthetic": 8,
+        "variant": 8
+      },
+      "difficulty": {
+        "medium": 12,
+        "unsolved": 4
+      },
+      "tier": {
+        "original": 8,
+        "surface": 8
+      },
+      "domain": {
+        "dates": 2,
+        "e-commerce": 6,
+        "money": 2,
+        "pagination": 2,
+        "scheduling": 2,
+        "statistics": 2
+      },
+      "generator": {
+        "spec": 8,
+        "synthetic": 8
+      },
+      "families": 8
+    },
+    "validity": {
+      "reports": 16,
+      "tasks_without_report": 0,
+      "valid": 16,
+      "valid_rate": 1.0,
+      "flaky": 0,
+      "reference_passes": 16,
+      "original_fails": 16,
+      "top_reasons": {},
+      "checks": {
+        "ac_coverage": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "declared_lists": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "fail_to_pass": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "leakage": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "mutation": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "not_flaky": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "original_fails": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "reference_passes": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "shortcut_probe": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        },
+        "stub_probe": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        }
+      }
+    },
+    "mutation": {
+      "n": 16,
+      "min": 0.875,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0,
+      "mean": 0.9766,
+      "histogram": {
+        "0.0-0.2": 0,
+        "0.2-0.4": 0,
+        "0.4-0.6": 0,
+        "0.6-0.8": 0,
+        "0.8-1.0": 16
+      },
+      "threshold": 0.6,
+      "below_threshold": 0,
+      "below_threshold_ids": [],
+      "mutants_total": 128,
+      "mutants_killed": 125
+    },
+    "amplification": {
+      "tasks_amplified": 0,
+      "tests_added": 0,
+      "mean_before": null,
+      "mean_after": null
+    },
+    "ac_coverage": {
+      "tasks_with_acs": 16,
+      "acs_total": 52,
+      "acs_covered": 52,
+      "coverage": 1.0,
+      "tasks_fully_covered": 16
+    },
+    "tests": {
+      "tasks_with_test_ids": 16,
+      "fail_to_pass_total": 72,
+      "pass_to_pass_total": 156,
+      "tasks_without_fail_to_pass": []
+    },
+    "solver_ladder": [
+      {
+        "solver": "heuristic",
+        "control": false,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "no_patch": 8,
+          "tests_failed": 8
+        }
+      },
+      {
+        "solver": "null",
+        "control": true,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "tests_failed": 16
+        }
+      },
+      {
+        "solver": "ollama:qwen2.5:7b",
+        "control": false,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 12,
+        "pass_rate": 0.75,
+        "pass_at_k": {
+          "1": 0.75
+        },
+        "modes": {
+          "passed": 12,
+          "tests_failed": 4
+        }
+      },
+      {
+        "solver": "reference",
+        "control": true,
+        "tasks": 16,
+        "graded_tasks": 16,
+        "solved_tasks": 16,
+        "pass_rate": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "modes": {
+          "passed": 16
+        }
+      }
+    ],
+    "irt": {
+      "available": true,
+      "source": "fit",
+      "tasks": 16,
+      "difficulty": {
+        "n": 16,
+        "min": -0.2595,
+        "p25": -0.2595,
+        "median": -0.2595,
+        "p75": 0.0931,
+        "max": 1.1507,
+        "mean": 0.0931
+      },
+      "solver_ability": {
+        "heuristic": -2.593,
+        "ollama:qwen2.5:7b": 1.104
+      },
+      "converged": true
+    },
+    "near_duplicate_screen": {
+      "label": "near-duplicate screen (MinHash, signatures only)",
+      "corpora": [
+        {
+          "name": "HumanEval",
+          "license": "MIT",
+          "items": 164
+        },
+        {
+          "name": "MBPP",
+          "license": "CC-BY-4.0",
+          "items": 974
+        }
+      ],
+      "threshold": 0.8,
+      "screened": 8,
+      "flagged": 0,
+      "flagged_ids": [],
+      "max_score": 0.1015,
+      "top": [
+        {
+          "task_id": "synthetic-db55261f35",
+          "score": 0.1015,
+          "nearest": "MBPP/778",
+          "source": "MBPP",
+          "code_similarity": 0.2656
+        },
+        {
+          "task_id": "variant-7a3db7a0ed",
+          "score": 0.1015,
+          "nearest": "MBPP/778",
+          "source": "MBPP",
+          "code_similarity": 0.2656
+        },
+        {
+          "task_id": "synthetic-11ed2da2e0",
+          "score": 0.0937,
+          "nearest": "MBPP/190",
+          "source": "MBPP",
+          "code_similarity": 0.164
+        },
+        {
+          "task_id": "variant-6197691e47",
+          "score": 0.0937,
+          "nearest": "MBPP/190",
+          "source": "MBPP",
+          "code_similarity": 0.164
+        },
+        {
+          "task_id": "synthetic-db2c806a94",
+          "score": 0.0859,
+          "nearest": "MBPP/581",
+          "source": "MBPP",
+          "code_similarity": 0.2734
+        }
+      ],
+      "wording": "A near-duplicate screen against hashed signatures of public benchmarks. A low score does not prove a task is contamination-free: paraphrases can evade n-gram screens."
+    },
+    "false_pass_audit": {
+      "weak_solvers": [
+        "heuristic",
+        "null"
+      ],
+      "audited_tasks": 16,
+      "flagged_tasks": 0,
+      "false_pass_rate": 0.0,
+      "items": [],
+      "genuine_pattern_fixes": [],
+      "definition": "share of calibrated tasks that the null control or a weak baseline passes with a patch not equivalent to the reference; each is queued for expert review"
+    },
+    "review_queue": [],
+    "notes": [],
+    "memorization": {
+      "n_pairs": 8,
+      "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=8); ollama:qwen2.5:7b: gap +0.00 (95% CI +0.00..+0.00, n=8)",
+      "flagged_families": [],
+      "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+    },
+    "diversity": {
+      "n_tasks": 16,
+      "params": {
+        "k": 5,
+        "num_perm": 128,
+        "bands": 32,
+        "near_dup_threshold": 0.8,
+        "max_pairs": 20000,
+        "seed": 0
+      },
+      "lexical_diversity": 0.8651,
+      "lexical_diversity_cross_family": 0.9133,
+      "mean_pairwise_jaccard": 0.1349,
+      "mean_intra_family_jaccard": 0.8098,
+      "pairs_compared": 120,
+      "coverage_entropy": 0.967132,
+      "n_categories": 6,
+      "categories": {
+        "bug_fix|arithmetic|javascript": 2,
+        "bug_fix|comparison|python": 2,
+        "bug_fix|logic|javascript": 2,
+        "bug_fix|type|python": 2,
+        "feature|feature|javascript": 4,
+        "feature|feature|python": 4
+      },
+      "dimension_entropy": {
+        "kind": 1.0,
+        "language": 1.0,
+        "bug_tag": 0.861353,
+        "origin": 1.0,
+        "generator": 1.0,
+        "domain": 0.930628,
+        "tier": 1.0
+      },
+      "dimension_counts": {
+        "kind": {
+          "bug_fix": 8,
+          "feature": 8
+        },
+        "language": {
+          "javascript": 8,
+          "python": 8
+        },
+        "bug_tag": {
+          "arithmetic": 2,
+          "comparison": 2,
+          "feature": 8,
+          "logic": 2,
+          "type": 2
+        },
+        "origin": {
+          "synthetic": 8,
+          "variant": 8
+        },
+        "generator": {
+          "spec": 8,
+          "synthetic": 8
+        },
+        "domain": {
+          "dates": 2,
+          "e-commerce": 6,
+          "money": 2,
+          "pagination": 2,
+          "scheduling": 2,
+          "statistics": 2
+        },
+        "tier": {
+          "base": 8,
+          "surface": 8
+        }
+      },
+      "diversity_score": 0.8366,
+      "near_duplicates": {
+        "threshold": 0.8,
+        "pairs_total": 5,
+        "pairs_cross_family": 0,
+        "pairs_intra_family": 5,
+        "near_dup_rate": 0.0,
+        "strict_threshold": 0.9,
+        "pairs_any_at_strict": 1,
+        "near_dup_rate_any_pair_at_strict": 0.125,
+        "target_rate": 0.05,
+        "meets_target": true,
+        "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+        "examples": [],
+        "intra_family_examples": [
+          {
+            "a": "synthetic-11ed2da2e0",
+            "b": "variant-6197691e47",
+            "jaccard": 0.8496,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-3636f86994",
+            "b": "variant-7ef04ce0d3",
+            "jaccard": 0.9385,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-d0ee9abcd6",
+            "b": "variant-b01ea270b0",
+            "jaccard": 0.8941,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-db2c806a94",
+            "b": "variant-b0eee92fec",
+            "jaccard": 0.8084,
+            "same_family": true
+          },
+          {
+            "a": "synthetic-db55261f35",
+            "b": "variant-7a3db7a0ed",
+            "jaccard": 0.8974,
+            "same_family": true
+          }
+        ]
+      },
+      "exact_duplicates": 0,
+      "families": {
+        "n_families": 8,
+        "mean_size": 2.0,
+        "max_size": 2,
+        "size_histogram": {
+          "2": 8
+        },
+        "multi_tier_families": 0,
+        "multi_tier_rate": 0.0
+      },
+      "variants": {
+        "n_variants": 8,
+        "by_variator": {
+          "paraphrase": 5,
+          "rename": 3
+        },
+        "by_tier": {
+          "surface": 8
+        },
+        "distance_by_tier": {
+          "surface": {
+            "n": 8,
+            "mean": 0.152,
+            "median": 0.0469,
+            "min": 0.0333,
+            "max": 0.371,
+            "stdev": 0.146,
+            "p25": 0.0403,
+            "p75": 0.2979,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 2,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "distance_by_variator": {
+          "paraphrase": {
+            "n": 5,
+            "mean": 0.0409,
+            "median": 0.042,
+            "min": 0.0333,
+            "max": 0.0474,
+            "stdev": 0.0057,
+            "p25": 0.0352,
+            "p75": 0.0465,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "rename": {
+            "n": 3,
+            "mean": 0.3372,
+            "median": 0.365,
+            "min": 0.2755,
+            "max": 0.371,
+            "stdev": 0.0437,
+            "p25": 0.3203,
+            "p75": 0.368,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 2,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "components_by_tier": {
+          "surface": {
+            "ast": {
+              "n": 8,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "p25": 0.0,
+              "p75": 0.0,
+              "histogram": {
+                "0.0-0.1": 8,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "code": {
+              "n": 8,
+              "mean": 0.2031,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.6338,
+              "stdev": 0.2657,
+              "p25": 0.0,
+              "p75": 0.4808,
+              "histogram": {
+                "0.0-0.1": 5,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 1,
+                "0.5-0.6": 1,
+                "0.6-0.7": 1,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "patch": {
+              "n": 8,
+              "mean": 0.2349,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.7826,
+              "stdev": 0.311,
+              "p25": 0.0,
+              "p75": 0.535,
+              "histogram": {
+                "0.0-0.1": 5,
+                "0.1-0.2": 0,
+                "0.2-0.3": 0,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 2,
+                "0.6-0.7": 0,
+                "0.7-0.8": 1,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "prompt": {
+              "n": 8,
+              "mean": 0.1951,
+              "median": 0.193,
+              "min": 0.1235,
+              "max": 0.2781,
+              "stdev": 0.0499,
+              "p25": 0.1593,
+              "p75": 0.2337,
+              "histogram": {
+                "0.0-0.1": 0,
+                "0.1-0.2": 4,
+                "0.2-0.3": 4,
+                "0.3-0.4": 0,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            },
+            "tests": {
+              "n": 8,
+              "mean": 0.1014,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.3714,
+              "stdev": 0.1384,
+              "p25": 0.0,
+              "p75": 0.21,
+              "histogram": {
+                "0.0-0.1": 5,
+                "0.1-0.2": 0,
+                "0.2-0.3": 2,
+                "0.3-0.4": 1,
+                "0.4-0.5": 0,
+                "0.5-0.6": 0,
+                "0.6-0.7": 0,
+                "0.7-0.8": 0,
+                "0.8-0.9": 0,
+                "0.9-1.0": 0
+              }
+            }
+          }
+        },
+        "semantic_delta_by_tier": {}
+      },
+      "method": {
+        "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+        "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+        "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+        "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+      }
+    }
+  },
+  "diversity": {
+    "n_tasks": 16,
+    "params": {
+      "k": 5,
+      "num_perm": 128,
+      "bands": 32,
+      "near_dup_threshold": 0.8,
+      "max_pairs": 20000,
+      "seed": 0
+    },
+    "lexical_diversity": 0.8651,
+    "lexical_diversity_cross_family": 0.9133,
+    "mean_pairwise_jaccard": 0.1349,
+    "mean_intra_family_jaccard": 0.8098,
+    "pairs_compared": 120,
+    "coverage_entropy": 0.967132,
+    "n_categories": 6,
+    "categories": {
+      "bug_fix|arithmetic|javascript": 2,
+      "bug_fix|comparison|python": 2,
+      "bug_fix|logic|javascript": 2,
+      "bug_fix|type|python": 2,
+      "feature|feature|javascript": 4,
+      "feature|feature|python": 4
+    },
+    "dimension_entropy": {
+      "kind": 1.0,
+      "language": 1.0,
+      "bug_tag": 0.861353,
+      "origin": 1.0,
+      "generator": 1.0,
+      "domain": 0.930628,
+      "tier": 1.0
+    },
+    "dimension_counts": {
+      "kind": {
+        "bug_fix": 8,
+        "feature": 8
+      },
+      "language": {
+        "javascript": 8,
+        "python": 8
+      },
+      "bug_tag": {
+        "arithmetic": 2,
+        "comparison": 2,
+        "feature": 8,
+        "logic": 2,
+        "type": 2
+      },
+      "origin": {
+        "synthetic": 8,
+        "variant": 8
+      },
+      "generator": {
+        "spec": 8,
+        "synthetic": 8
+      },
+      "domain": {
+        "dates": 2,
+        "e-commerce": 6,
+        "money": 2,
+        "pagination": 2,
+        "scheduling": 2,
+        "statistics": 2
+      },
+      "tier": {
+        "base": 8,
+        "surface": 8
+      }
+    },
+    "diversity_score": 0.8366,
+    "near_duplicates": {
+      "threshold": 0.8,
+      "pairs_total": 5,
+      "pairs_cross_family": 0,
+      "pairs_intra_family": 5,
+      "near_dup_rate": 0.0,
+      "strict_threshold": 0.9,
+      "pairs_any_at_strict": 1,
+      "near_dup_rate_any_pair_at_strict": 0.125,
+      "target_rate": 0.05,
+      "meets_target": true,
+      "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+      "examples": [],
+      "intra_family_examples": [
+        {
+          "a": "synthetic-11ed2da2e0",
+          "b": "variant-6197691e47",
+          "jaccard": 0.8496,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-3636f86994",
+          "b": "variant-7ef04ce0d3",
+          "jaccard": 0.9385,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-d0ee9abcd6",
+          "b": "variant-b01ea270b0",
+          "jaccard": 0.8941,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-db2c806a94",
+          "b": "variant-b0eee92fec",
+          "jaccard": 0.8084,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-db55261f35",
+          "b": "variant-7a3db7a0ed",
+          "jaccard": 0.8974,
+          "same_family": true
+        }
+      ]
+    },
+    "exact_duplicates": 0,
+    "families": {
+      "n_families": 8,
+      "mean_size": 2.0,
+      "max_size": 2,
+      "size_histogram": {
+        "2": 8
+      },
+      "multi_tier_families": 0,
+      "multi_tier_rate": 0.0
+    },
+    "variants": {
+      "n_variants": 8,
+      "by_variator": {
+        "paraphrase": 5,
+        "rename": 3
+      },
+      "by_tier": {
+        "surface": 8
+      },
+      "distance_by_tier": {
+        "surface": {
+          "n": 8,
+          "mean": 0.152,
+          "median": 0.0469,
+          "min": 0.0333,
+          "max": 0.371,
+          "stdev": 0.146,
+          "p25": 0.0403,
+          "p75": 0.2979,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 0,
+            "0.2-0.3": 1,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "distance_by_variator": {
+        "paraphrase": {
+          "n": 5,
+          "mean": 0.0409,
+          "median": 0.042,
+          "min": 0.0333,
+          "max": 0.0474,
+          "stdev": 0.0057,
+          "p25": 0.0352,
+          "p75": 0.0465,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "rename": {
+          "n": 3,
+          "mean": 0.3372,
+          "median": 0.365,
+          "min": 0.2755,
+          "max": 0.371,
+          "stdev": 0.0437,
+          "p25": 0.3203,
+          "p75": 0.368,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 1,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "components_by_tier": {
+        "surface": {
+          "ast": {
+            "n": 8,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 8,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 8,
+            "mean": 0.2031,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.6338,
+            "stdev": 0.2657,
+            "p25": 0.0,
+            "p75": 0.4808,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 1,
+              "0.6-0.7": 1,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 8,
+            "mean": 0.2349,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.7826,
+            "stdev": 0.311,
+            "p25": 0.0,
+            "p75": 0.535,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 2,
+              "0.6-0.7": 0,
+              "0.7-0.8": 1,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 8,
+            "mean": 0.1951,
+            "median": 0.193,
+            "min": 0.1235,
+            "max": 0.2781,
+            "stdev": 0.0499,
+            "p25": 0.1593,
+            "p75": 0.2337,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 4,
+              "0.2-0.3": 4,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 8,
+            "mean": 0.1014,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3714,
+            "stdev": 0.1384,
+            "p25": 0.0,
+            "p75": 0.21,
+            "histogram": {
+              "0.0-0.1": 5,
+              "0.1-0.2": 0,
+              "0.2-0.3": 2,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        }
+      },
+      "semantic_delta_by_tier": {}
+    },
+    "method": {
+      "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+      "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+      "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+      "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+    }
+  },
+  "analysis_status": {
+    "irt": "ok",
+    "memorization": "ok",
+    "diversity": "ok",
+    "report_card": "ok"
+  },
+  "contamination": {
+    "checked": 16,
+    "flagged": 0,
+    "flagged_ids": [],
+    "threshold": 0.8,
+    "mean_score": 0.0439,
+    "max_score": 0.1015,
+    "nearest": [
+      {
+        "task_id": "synthetic-db55261f35",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 5,
+        "units_total": 5,
+        "score": 0.1015,
+        "id": "MBPP/778",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "total_covered",
+        "path": "intervals.py",
+        "channel": "full",
+        "containment": 0.1757,
+        "top": [
+          {
+            "id": "MBPP/778",
+            "source": "MBPP",
+            "score": 0.1015,
+            "unit": "total_covered"
+          },
+          {
+            "id": "MBPP/110",
+            "source": "MBPP",
+            "score": 0.0625,
+            "unit": "merge_intervals"
+          },
+          {
+            "id": "MBPP/142",
+            "source": "MBPP",
+            "score": 0.0547,
+            "unit": "free_slots"
+          }
+        ],
+        "code_similarity": 0.2656,
+        "code_match": {
+          "id": "MBPP/105",
+          "source": "MBPP",
+          "unit": "total_covered"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-7a3db7a0ed",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 5,
+        "units_total": 5,
+        "score": 0.1015,
+        "id": "MBPP/778",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "total_covered",
+        "path": "intervals.py",
+        "channel": "full",
+        "containment": 0.1757,
+        "top": [
+          {
+            "id": "MBPP/778",
+            "source": "MBPP",
+            "score": 0.1015,
+            "unit": "total_covered"
+          },
+          {
+            "id": "MBPP/110",
+            "source": "MBPP",
+            "score": 0.0625,
+            "unit": "merge_intervals"
+          },
+          {
+            "id": "MBPP/142",
+            "source": "MBPP",
+            "score": 0.0547,
+            "unit": "free_slots"
+          }
+        ],
+        "code_similarity": 0.2656,
+        "code_match": {
+          "id": "MBPP/105",
+          "source": "MBPP",
+          "unit": "total_covered"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-11ed2da2e0",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 7,
+        "units_total": 7,
+        "score": 0.0937,
+        "id": "MBPP/190",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "bookings_overlap",
+        "path": "scheduling.py",
+        "channel": "full",
+        "containment": 0.2711,
+        "top": [
+          {
+            "id": "MBPP/190",
+            "source": "MBPP",
+            "score": 0.0937,
+            "unit": "bookings_overlap"
+          },
+          {
+            "id": "MBPP/810",
+            "source": "MBPP",
+            "score": 0.0859,
+            "unit": "bookings_overlap"
+          },
+          {
+            "id": "HumanEval/45",
+            "source": "HumanEval",
+            "score": 0.0781,
+            "unit": "days_in_month"
+          }
+        ],
+        "code_similarity": 0.164,
+        "code_match": {
+          "id": "HumanEval/138",
+          "source": "HumanEval",
+          "unit": "is_leap_year"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "variant-6197691e47",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 7,
+        "units_total": 7,
+        "score": 0.0937,
+        "id": "MBPP/190",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "bookings_overlap",
+        "path": "scheduling.py",
+        "channel": "full",
+        "containment": 0.2711,
+        "top": [
+          {
+            "id": "MBPP/190",
+            "source": "MBPP",
+            "score": 0.0937,
+            "unit": "bookings_overlap"
+          },
+          {
+            "id": "MBPP/810",
+            "source": "MBPP",
+            "score": 0.0859,
+            "unit": "bookings_overlap"
+          },
+          {
+            "id": "HumanEval/45",
+            "source": "HumanEval",
+            "score": 0.0781,
+            "unit": "days_in_month"
+          }
+        ],
+        "code_similarity": 0.164,
+        "code_match": {
+          "id": "HumanEval/138",
+          "source": "HumanEval",
+          "unit": "is_leap_year"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-db2c806a94",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 5,
+        "units_total": 5,
+        "score": 0.0859,
+        "id": "MBPP/581",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "convert_cents",
+        "path": "money_format.py",
+        "channel": "full",
+        "containment": 0.2426,
+        "top": [
+          {
+            "id": "MBPP/581",
+            "source": "MBPP",
+            "score": 0.0859,
+            "unit": "convert_cents"
+          },
+          {
+            "id": "MBPP/151",
+            "source": "MBPP",
+            "score": 0.0781,
+            "unit": "convert_cents"
+          },
+          {
+            "id": "MBPP/344",
+            "source": "MBPP",
+            "score": 0.0781,
+            "unit": "convert_cents"
+          }
+        ],
+        "code_similarity": 0.2734,
+        "code_match": {
+          "id": "MBPP/405",
+          "source": "MBPP",
+          "unit": "convert_cents"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      }
+    ]
+  },
+  "rejected": {
+    "total": 0,
+    "by_stage": {},
+    "by_generator": {},
+    "reasons": {}
+  },
+  "licenses": {
+    "MIT": 16
+  },
+  "timings_s": {
+    "generate": 1.079,
+    "validate": 18.419,
+    "amplify": 0.0,
+    "vary": 2.326,
+    "validate_variants": 18.959,
+    "calibrate": 2542.726,
+    "analyse": 0.592
+  },
+  "components": {
+    "status": {
+      "calibrator": "real",
+      "calibrator:llm": "real",
+      "contamination_checker": "real",
+      "diversity": "real",
+      "generator:spec": "real",
+      "generator:synthetic": "real",
+      "irt": "real",
+      "memorization": "real",
+      "report_card": "real",
+      "runner": "real",
+      "solver:heuristic": "real",
+      "solver:null": "real",
+      "solver:ollama:qwen2.5:7b": "real",
+      "solver:reference": "real",
+      "validator": "real",
+      "variation_engine": "real"
+    },
+    "counts": {
+      "real": 16
+    }
+  },
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "6be1d9b216f86b0f5253cbd104f793aae9745a3882c73b22e00bdda4be619093",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "sorted": true,
+    "volatile_keys_removed": 0,
+    "tasks_jsonl_bytes": 161504
+  },
+  "files": [
+    "tasks.jsonl",
+    "validation.jsonl",
+    "calibration.jsonl",
+    "summary.json",
+    "swebench_format.jsonl",
+    "datacard.md"
+  ]
+}

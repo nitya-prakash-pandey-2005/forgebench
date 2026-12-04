@@ -1,0 +1,40 @@
+{
+  "module": "invoicing",
+  "domain": "money",
+  "summary": "Invoice arithmetic for a small billing service",
+  "functions": {
+    "line_total": {
+      "requirements": [
+        {"text": "Returns quantity * unit_price as a Decimal rounded to cents with ROUND_HALF_UP", "tests": ["test_line_total_multiplies", "test_line_total_rounds_half_up", "test_line_total_single_unit", "test_line_total_free_item"]},
+        {"text": "Raises ValueError unless quantity is a positive integer", "tests": ["test_line_total_rejects_zero_quantity", "test_line_total_rejects_negative_quantity", "test_line_total_rejects_fractional_quantity"]},
+        {"text": "Raises ValueError for a negative unit price", "tests": ["test_line_total_rejects_negative_price"]}
+      ],
+      "examples": ["line_total(4, '2.50')", "line_total(7, '0.115')", "line_total(1, '0')", "line_total(0, '3.00')", "line_total(-1, '3.00')", "line_total(2, '-5')", "line_total(2.0, '1')"]
+    },
+    "apply_discount": {
+      "requirements": [
+        {"text": "Reduces the subtotal by the given percentage and rounds to cents (ROUND_HALF_UP)", "tests": ["test_discount_basic", "test_discount_rounds_to_cents", "test_discount_fractional_percent"]},
+        {"text": "0 percent keeps the amount and 100 percent makes it free", "tests": ["test_discount_zero_percent_keeps_amount", "test_discount_hundred_percent_is_free"]},
+        {"text": "Raises ValueError when percent is outside 0..100", "tests": ["test_discount_rejects_out_of_range"]}
+      ],
+      "examples": ["apply_discount('80.00', 25)", "apply_discount('9.99', 10)", "apply_discount('0.15', 50)", "apply_discount('30', 100)", "apply_discount('30', 0)", "apply_discount('30', 100.5)", "apply_discount('30', -5)"]
+    },
+    "invoice_total": {
+      "requirements": [
+        {"text": "Returns (subtotal, tax, total) where subtotal is the sum of rounded line totals", "tests": ["test_invoice_total_with_tax", "test_invoice_total_sums_rounded_lines"]},
+        {"text": "Tax is subtotal * tax_rate rounded to cents and total = subtotal + tax", "tests": ["test_invoice_total_with_tax"]},
+        {"text": "An empty invoice totals zero", "tests": ["test_invoice_total_empty"]},
+        {"text": "Raises ValueError for a negative tax rate or an invalid line", "tests": ["test_invoice_total_rejects_negative_tax", "test_invoice_total_propagates_bad_lines"]}
+      ],
+      "examples": ["invoice_total([(3, '4.00'), (1, '0.99')], '0.10')", "invoice_total([(1, '0.335'), (2, '0.335')], '0.05')", "invoice_total([], '0.07')", "invoice_total([(1, '10')], '-0.5')"]
+    },
+    "split_evenly": {
+      "requirements": [
+        {"text": "Returns `people` integer shares that add up exactly to total_cents", "tests": ["test_split_evenly_exact", "test_split_evenly_sum_preserved", "test_split_evenly_single_payer", "test_split_evenly_zero_total"]},
+        {"text": "The first total_cents % people payers pay one extra cent", "tests": ["test_split_evenly_remainder_goes_first", "test_split_evenly_more_people_than_cents"]},
+        {"text": "Raises ValueError for fewer than one payer or a negative total", "tests": ["test_split_evenly_rejects_bad_input"]}
+      ],
+      "examples": ["split_evenly(1000, 6)", "split_evenly(500, 5)", "split_evenly(3, 5)", "split_evenly(10, 1)", "split_evenly(5, 0)", "split_evenly(-10, 3)"]
+    }
+  }
+}

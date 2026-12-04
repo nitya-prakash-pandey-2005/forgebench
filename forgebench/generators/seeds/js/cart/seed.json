@@ -1,0 +1,24 @@
+{
+  "module": "cart",
+  "domain": "e-commerce",
+  "summary": "Shopping-cart arithmetic for a storefront API (integer cents)",
+  "functions": {
+    "cartTotal": {
+      "requirements": [
+        {"text": "Returns { subtotal, tax, total } where subtotal is the sum of qty * unitCents", "tests": ["cart total sums lines", "empty cart totals zero", "free items are allowed"]},
+        {"text": "Tax is subtotal * taxRate rounded to the nearest cent and total = subtotal + tax", "tests": ["cart total adds rounded tax"]},
+        {"text": "Throws RangeError for a non-positive or fractional qty or a negative price", "tests": ["cart rejects bad quantities", "cart rejects negative prices"]}
+      ],
+      "examples": ["cartTotal([{ qty: 3, unitCents: 199 }, { qty: 2, unitCents: 50 }], 0.1)", "cartTotal([{ qty: 1, unitCents: 1999 }], 0.075)", "cartTotal([], 0.1)", "cartTotal([{ qty: 0, unitCents: 10 }], 0)", "cartTotal([{ qty: 2.5, unitCents: 10 }], 0)", "cartTotal([{ qty: 1, unitCents: -10 }], 0)"]
+    },
+    "applyCoupon": {
+      "requirements": [
+        {"text": "A 'percent' coupon takes value% off (rounded to the nearest cent) and a 'fixed' coupon takes value cents off", "tests": ["percent coupon", "fixed coupon"]},
+        {"text": "Below minSpend (inclusive threshold) the subtotal is unchanged", "tests": ["minimum spend is inclusive"]},
+        {"text": "The result is never negative", "tests": ["coupon never makes total negative", "zero subtotal stays zero"]},
+        {"text": "An unknown coupon type throws TypeError", "tests": ["unknown coupon type throws"]}
+      ],
+      "examples": ["applyCoupon(8000, { type: 'percent', value: 25 })", "applyCoupon(1999, { type: 'percent', value: 15 })", "applyCoupon(8000, { type: 'fixed', value: 1500 })", "applyCoupon(1000, { type: 'fixed', value: 1500 })", "applyCoupon(2999, { type: 'percent', value: 10, minSpend: 3000 })", "applyCoupon(3000, { type: 'percent', value: 10, minSpend: 3000 })", "applyCoupon(3000, { type: 'free-gift', value: 1 })"]
+    }
+  }
+}

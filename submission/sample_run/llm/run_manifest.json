@@ -1,0 +1,458 @@
+{
+  "manifest_version": 2,
+  "run_id": "llm-sample",
+  "status": "completed",
+  "started_at": "2026-12-04T15:30:21+00:00",
+  "finished_at": "2026-12-04T16:13:25+00:00",
+  "duration_s": 2584.379,
+  "config": {
+    "n_tasks": 8,
+    "seed": 7,
+    "generators": [
+      "synthetic",
+      "spec"
+    ],
+    "kinds": [],
+    "languages": [],
+    "git_repos": [],
+    "repo_paths": [],
+    "feature_templates": [],
+    "n_bugs": 1,
+    "oversample": 1.0,
+    "runner": "subprocess",
+    "max_mutants": 8,
+    "reruns": 3,
+    "min_mutation_score": 0.0,
+    "timeout_s": null,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "amplify_max_new_tests": 6,
+    "amplify_time_budget_s": 25.0,
+    "amplify_max_tasks": 1,
+    "variants_per_task": 1,
+    "variators": [],
+    "variation_tiers": [
+      "surface"
+    ],
+    "validate_variants": true,
+    "variant_max_mutants": null,
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic",
+      "ollama:qwen2.5:7b"
+    ],
+    "samples": 1,
+    "llm_max_tasks": 16,
+    "calibrate": true,
+    "contamination": true,
+    "contamination_threshold": 0.8,
+    "drop_contaminated": true,
+    "irt": true,
+    "memorization": true,
+    "report_card": true,
+    "diversity": true,
+    "evidence": true,
+    "out_dir": "out/runs/llm-sample",
+    "workers": 2,
+    "allow_fallbacks": false,
+    "log_level": "INFO",
+    "profile": "llm",
+    "description": "AI-in-the-loop: 8 function-level tasks (bug fixes + implement-from-spec) + 1 surface variant each, ladder null/reference/heuristic + local qwen2.5:7b on all 16; IRT + memorisation probe."
+  },
+  "counts": {
+    "generated": 8,
+    "valid_base": 8,
+    "amplified": 0,
+    "variants": 8,
+    "valid_variants": 8,
+    "calibrated": 16,
+    "contaminated": 0,
+    "control_violations": 0,
+    "exported": 16
+  },
+  "timings_s": {
+    "generate": 1.079,
+    "validate": 18.419,
+    "amplify": 0.0,
+    "vary": 2.326,
+    "validate_variants": 18.959,
+    "calibrate": 2542.726,
+    "analyse": 0.592,
+    "export": 0.085
+  },
+  "dataset": {
+    "by_kind": {
+      "bug_fix": 8,
+      "feature": 8
+    },
+    "by_language": {
+      "python": 8,
+      "javascript": 8
+    },
+    "by_origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "by_difficulty": {
+      "medium": 12,
+      "unsolved": 4
+    }
+  },
+  "stages": {
+    "generate": {
+      "requested": 8,
+      "per_generator": {
+        "synthetic": 4,
+        "spec": 4
+      },
+      "errors": [],
+      "available_per_generator": {
+        "synthetic": 4,
+        "spec": 4
+      },
+      "generator_time_s": {
+        "synthetic": 0.831,
+        "spec": 0.203
+      },
+      "generated": 8,
+      "filtered_out": 0,
+      "duplicates": 0,
+      "kept": 8,
+      "by_kind": {
+        "bug_fix": 4,
+        "feature": 4
+      },
+      "by_language": {
+        "python": 4,
+        "javascript": 4
+      },
+      "duration_s": 1.079
+    },
+    "validate": {
+      "input": 8,
+      "valid": 8,
+      "invalid": 0,
+      "flaky": 0,
+      "reference_passes": 8,
+      "original_fails": 8,
+      "mean_mutation_score": 0.9688,
+      "fail_to_pass_tests": 36,
+      "pass_to_pass_tests": 78,
+      "rejection_reasons": {},
+      "duration_s": 18.419
+    },
+    "amplify": {
+      "target": 0.8,
+      "candidates": 0,
+      "hardened": 0,
+      "failed": 0,
+      "unchanged": 0,
+      "skipped": "no valid task below the target mutation score",
+      "mean_gain": null,
+      "records": [],
+      "duration_s": 0.0
+    },
+    "vary": {
+      "input": 8,
+      "k": 1,
+      "errors": 0,
+      "variants": 8,
+      "by_variator": {
+        "paraphrase": 5,
+        "rename": 3
+      },
+      "by_tier": {
+        "surface": 8
+      },
+      "duration_s": 2.326
+    },
+    "validate_variants": {
+      "input": 8,
+      "valid": 8,
+      "invalid": 0,
+      "flaky": 0,
+      "reference_passes": 8,
+      "original_fails": 8,
+      "mean_mutation_score": 0.9844,
+      "fail_to_pass_tests": 36,
+      "pass_to_pass_tests": 78,
+      "rejection_reasons": {},
+      "duration_s": 18.959
+    },
+    "calibrate": {
+      "input": 16,
+      "samples": 1,
+      "calibrated": 16,
+      "failures": 0,
+      "contaminated": 0,
+      "control_violations": 0,
+      "kept": 16,
+      "llm_tasks": [
+        "synthetic-102363618b",
+        "synthetic-129aac5e2a",
+        "synthetic-d0ee9abcd6",
+        "synthetic-11ed2da2e0",
+        "synthetic-db2c806a94",
+        "synthetic-db55261f35",
+        "synthetic-945b9220a2",
+        "synthetic-3636f86994",
+        "variant-02981de106",
+        "variant-56ec7eab0c",
+        "variant-b01ea270b0",
+        "variant-6197691e47",
+        "variant-b0eee92fec",
+        "variant-7a3db7a0ed",
+        "variant-4d07e91880",
+        "variant-7ef04ce0d3"
+      ],
+      "by_difficulty": {
+        "medium": 12,
+        "unsolved": 4
+      },
+      "mean_pass_rate": 0.375,
+      "solvers": {
+        "heuristic": {
+          "attempts": 16,
+          "passed": 0
+        },
+        "null": {
+          "attempts": 16,
+          "passed": 0
+        },
+        "ollama:qwen2.5:7b": {
+          "attempts": 16,
+          "passed": 12
+        },
+        "reference": {
+          "attempts": 16,
+          "passed": 16
+        }
+      },
+      "duration_s": 2542.726
+    },
+    "analyse": {
+      "status": {
+        "irt": "ok",
+        "memorization": "ok",
+        "diversity": "ok",
+        "report_card": "ok"
+      },
+      "timings_s": {
+        "irt": 0.01,
+        "memorization": 0.02,
+        "diversity": 0.51,
+        "report_card": 0.01
+      },
+      "duration_s": 0.592
+    },
+    "export": {
+      "tasks": 16,
+      "reports": 16,
+      "calibrations": 16,
+      "duration_s": 0.085,
+      "evidence_s": 0.018
+    }
+  },
+  "components": {
+    "calibrator": "forgebench.calibrate.calibrator.Calibrator",
+    "calibrator:llm": "forgebench.calibrate.calibrator.Calibrator",
+    "contamination_checker": "forgebench.calibrate.contamination.ContaminationChecker",
+    "diversity": "forgebench.variation.diversity.diversity_report",
+    "exporter": "forgebench.report.export.export_dataset",
+    "generator:spec": "forgebench.generators.spec.SpecFeatureGenerator",
+    "generator:synthetic": "forgebench.generators.synthetic.SyntheticBugGenerator",
+    "irt": "forgebench.calibrate.irt.fit_from_calibrations",
+    "memorization": "forgebench.calibrate.memorization.probe",
+    "report_card": "forgebench.calibrate.report_card.build",
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "solver:heuristic": "forgebench.calibrate.heuristic.HeuristicSolver",
+    "solver:null": "forgebench.calibrate.solvers.NullSolver",
+    "solver:ollama:qwen2.5:7b": "forgebench.calibrate.solvers.OllamaSolver",
+    "solver:reference": "forgebench.calibrate.solvers.ReferenceSolver",
+    "validator": "forgebench.validate.validator.Validator",
+    "variation_engine": "forgebench.variation.engine.VariationEngine"
+  },
+  "component_status": {
+    "calibrator": "real",
+    "calibrator:llm": "real",
+    "contamination_checker": "real",
+    "diversity": "real",
+    "exporter": "real",
+    "generator:spec": "real",
+    "generator:synthetic": "real",
+    "irt": "real",
+    "memorization": "real",
+    "report_card": "real",
+    "runner": "real",
+    "solver:heuristic": "real",
+    "solver:null": "real",
+    "solver:ollama:qwen2.5:7b": "real",
+    "solver:reference": "real",
+    "validator": "real",
+    "variation_engine": "real"
+  },
+  "component_counts": {
+    "real": 17,
+    "fallback": 0,
+    "unavailable": 0
+  },
+  "fallbacks_used": [],
+  "unavailable": [],
+  "llm_task_ids": [
+    "synthetic-102363618b",
+    "synthetic-129aac5e2a",
+    "synthetic-d0ee9abcd6",
+    "synthetic-11ed2da2e0",
+    "synthetic-db2c806a94",
+    "synthetic-db55261f35",
+    "synthetic-945b9220a2",
+    "synthetic-3636f86994",
+    "variant-02981de106",
+    "variant-56ec7eab0c",
+    "variant-b01ea270b0",
+    "variant-6197691e47",
+    "variant-b0eee92fec",
+    "variant-7a3db7a0ed",
+    "variant-4d07e91880",
+    "variant-7ef04ce0d3"
+  ],
+  "warnings": [],
+  "errors": [],
+  "rejected": 0,
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "6be1d9b216f86b0f5253cbd104f793aae9745a3882c73b22e00bdda4be619093",
+    "code_fingerprint": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "volatile_keys_removed": 0
+  },
+  "provenance": {
+    "forgebench_version": "0.2.0",
+    "code_sha256": "6ece663ed2f73ace6424c08f7cbe5d59ad27c081b7f4e589f7c8d427bdb0af43",
+    "python": "3.14.6",
+    "implementation": "CPython",
+    "platform": "Windows-11",
+    "seed": 7,
+    "generated_tasks_sha256": "327211efb596f02b713333817d7f22f33e98cecb0a540d27395b4a00d67cde06",
+    "files": {
+      "tasks.jsonl": {
+        "sha256": "6be1d9b216f86b0f5253cbd104f793aae9745a3882c73b22e00bdda4be619093",
+        "bytes": 161504
+      },
+      "validation.jsonl": {
+        "sha256": "a5aad254b1b49e9d045893d002a4937ff2041e015e3558ca071bad273e7584eb",
+        "bytes": 155278
+      },
+      "calibration.jsonl": {
+        "sha256": "7c574e4e61cabb6e21b98e4ddf1bb90caf8efee6a996a56af4830ae1083dc84b",
+        "bytes": 78726
+      },
+      "summary.json": {
+        "sha256": "2f959bf7c54d2b42471d93c43a07a3a0e6b19a8f8b940c54ad25e01cbb752327",
+        "bytes": 52814
+      },
+      "swebench_format.jsonl": {
+        "sha256": "b600a1381a5415a71611b07962e6c3f0805d0ac6325ca51d0b9d7c58aea98163",
+        "bytes": 97057
+      },
+      "datacard.md": {
+        "sha256": "52e9cde626780d7782fbbf15d13c96d341d2a98490d5f47897a9dfc235d1dc02",
+        "bytes": 6232
+      },
+      "irt.json": {
+        "sha256": "be0a0afa7f0b7cf456e2da067175d24d32de5214504ee3316cf5b39d6d572edd",
+        "bytes": 7654
+      },
+      "memorization.json": {
+        "sha256": "0a36b5a976ca62433e59c17bed1ddefaf485e88e043473214b464edf31ff88cc",
+        "bytes": 3045
+      },
+      "report_card.json": {
+        "sha256": "15bdf4bc2a02c844474920ca599dd5e55f32a610072394c3ce27782f61763fd4",
+        "bytes": 14687
+      },
+      "diversity.json": {
+        "sha256": "efb082d9ddefe3cdea0cf63b73f11462fad880cbdb63505956e1ffc9fb896520",
+        "bytes": 7658
+      },
+      "stages/generated.jsonl": {
+        "sha256": "327211efb596f02b713333817d7f22f33e98cecb0a540d27395b4a00d67cde06",
+        "bytes": 74849
+      },
+      "stages/amplified.jsonl": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stages/variants.jsonl": {
+        "sha256": "e1daada76df6437570fd9f2015471934fd9eb0cd29da9a206dd0e51f59a1e258",
+        "bytes": 80773
+      },
+      "stages/rejected.jsonl": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "files": {
+    "tasks.jsonl": {
+      "sha256": "6be1d9b216f86b0f5253cbd104f793aae9745a3882c73b22e00bdda4be619093",
+      "bytes": 161504
+    },
+    "validation.jsonl": {
+      "sha256": "a5aad254b1b49e9d045893d002a4937ff2041e015e3558ca071bad273e7584eb",
+      "bytes": 155278
+    },
+    "calibration.jsonl": {
+      "sha256": "7c574e4e61cabb6e21b98e4ddf1bb90caf8efee6a996a56af4830ae1083dc84b",
+      "bytes": 78726
+    },
+    "summary.json": {
+      "sha256": "2f959bf7c54d2b42471d93c43a07a3a0e6b19a8f8b940c54ad25e01cbb752327",
+      "bytes": 52814
+    },
+    "swebench_format.jsonl": {
+      "sha256": "b600a1381a5415a71611b07962e6c3f0805d0ac6325ca51d0b9d7c58aea98163",
+      "bytes": 97057
+    },
+    "datacard.md": {
+      "sha256": "52e9cde626780d7782fbbf15d13c96d341d2a98490d5f47897a9dfc235d1dc02",
+      "bytes": 6232
+    },
+    "EVIDENCE.md": {
+      "sha256": "e800a75b9731f53c709bf1bc2c462d72c487f3761afbc9ab95472c1049fb516d",
+      "bytes": 13589
+    },
+    "irt.json": {
+      "sha256": "be0a0afa7f0b7cf456e2da067175d24d32de5214504ee3316cf5b39d6d572edd",
+      "bytes": 7654
+    },
+    "memorization.json": {
+      "sha256": "0a36b5a976ca62433e59c17bed1ddefaf485e88e043473214b464edf31ff88cc",
+      "bytes": 3045
+    },
+    "report_card.json": {
+      "sha256": "15bdf4bc2a02c844474920ca599dd5e55f32a610072394c3ce27782f61763fd4",
+      "bytes": 14687
+    },
+    "diversity.json": {
+      "sha256": "efb082d9ddefe3cdea0cf63b73f11462fad880cbdb63505956e1ffc9fb896520",
+      "bytes": 7658
+    },
+    "stages/generated.jsonl": {
+      "sha256": "327211efb596f02b713333817d7f22f33e98cecb0a540d27395b4a00d67cde06",
+      "bytes": 74849
+    },
+    "stages/amplified.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stages/variants.jsonl": {
+      "sha256": "e1daada76df6437570fd9f2015471934fd9eb0cd29da9a206dd0e51f59a1e258",
+      "bytes": 80773
+    },
+    "stages/rejected.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

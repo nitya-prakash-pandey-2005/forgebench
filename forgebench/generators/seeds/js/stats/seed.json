@@ -1,0 +1,23 @@
+{
+  "module": "stats",
+  "domain": "statistics",
+  "summary": "Small statistics helpers for a browser analytics widget",
+  "functions": {
+    "median": {
+      "requirements": [
+        {"text": "Returns the middle value (odd length) or the mean of the two middle values (even length)", "tests": ["median of odd length", "median of even length"]},
+        {"text": "Values are ordered numerically, not as strings", "tests": ["median sorts numerically"]},
+        {"text": "Does not modify the input; an empty array throws RangeError", "tests": ["median does not modify input", "median of empty throws"]}
+      ],
+      "examples": ["median([7, 3, 5])", "median([8, 2, 4, 6])", "median([1, 1000, 25])", "median([-1, -3, -2, -4])", "median([42])", "median([])"]
+    },
+    "ema": {
+      "requirements": [
+        {"text": "The first output equals the first value and an empty input gives []", "tests": ["ema starts with first value"]},
+        {"text": "Each later output is alpha * value + (1 - alpha) * previous output", "tests": ["ema smooths values", "ema with alpha one copies input"]},
+        {"text": "alpha outside (0, 1] (including NaN) throws RangeError", "tests": ["ema rejects bad alpha"]}
+      ],
+      "examples": ["ema([4, 8, 16], 0.5)", "ema([100, 0, 0], 0.25)", "ema([5, 9], 1)", "ema([], 0.3)", "ema([1, 2], 0)", "ema([1, 2], 2)"]
+    }
+  }
+}

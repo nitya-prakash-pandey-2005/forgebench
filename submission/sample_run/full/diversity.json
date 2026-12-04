@@ -1,0 +1,847 @@
+{
+  "n_tasks": 243,
+  "params": {
+    "k": 5,
+    "num_perm": 128,
+    "bands": 32,
+    "near_dup_threshold": 0.8,
+    "max_pairs": 20000,
+    "seed": 0
+  },
+  "lexical_diversity": 0.9676,
+  "lexical_diversity_cross_family": 0.9755,
+  "mean_pairwise_jaccard": 0.0324,
+  "mean_intra_family_jaccard": 0.6721,
+  "pairs_compared": 20000,
+  "coverage_entropy": 0.779333,
+  "n_categories": 20,
+  "categories": {
+    "bug_fix|arithmetic|javascript": 8,
+    "bug_fix|arithmetic|python": 13,
+    "bug_fix|boundary|javascript": 4,
+    "bug_fix|boundary|python": 27,
+    "bug_fix|comparison|javascript": 1,
+    "bug_fix|comparison|python": 13,
+    "bug_fix|exception|javascript": 6,
+    "bug_fix|exception|python": 4,
+    "bug_fix|logic|javascript": 4,
+    "bug_fix|logic|python": 22,
+    "bug_fix|loop|python": 1,
+    "bug_fix|none|python": 18,
+    "bug_fix|null-check|python": 6,
+    "bug_fix|return|python": 9,
+    "bug_fix|string|javascript": 1,
+    "bug_fix|string|python": 4,
+    "bug_fix|type|javascript": 3,
+    "bug_fix|type|python": 4,
+    "feature|feature|javascript": 9,
+    "feature|feature|python": 86
+  },
+  "dimension_entropy": {
+    "kind": 0.965408,
+    "language": 0.605187,
+    "bug_tag": 0.79973,
+    "origin": 0.590778,
+    "generator": 0.963721,
+    "domain": 0.780047,
+    "tier": 0.982718
+  },
+  "dimension_counts": {
+    "kind": {
+      "bug_fix": 148,
+      "feature": 95
+    },
+    "language": {
+      "javascript": 36,
+      "python": 207
+    },
+    "bug_tag": {
+      "arithmetic": 21,
+      "boundary": 31,
+      "comparison": 14,
+      "exception": 10,
+      "feature": 95,
+      "logic": 26,
+      "loop": 1,
+      "none": 18,
+      "null-check": 6,
+      "return": 9,
+      "string": 5,
+      "type": 7
+    },
+    "origin": {
+      "mined": 6,
+      "synthetic": 56,
+      "variant": 181
+    },
+    "generator": {
+      "git_miner": 19,
+      "repo_bug": 56,
+      "repo_feature": 52,
+      "spec": 56,
+      "synthetic": 60
+    },
+    "domain": {
+      "data-cleaning": 8,
+      "dates": 4,
+      "e-commerce": 85,
+      "education": 8,
+      "library-loans": 54,
+      "money": 12,
+      "pagination": 8,
+      "rate-limiting": 4,
+      "scheduling": 4,
+      "statistics": 16,
+      "text": 12,
+      "time": 4,
+      "validation": 4,
+      "versioning": 20
+    },
+    "tier": {
+      "base": 62,
+      "semantic": 40,
+      "structural": 66,
+      "surface": 75
+    }
+  },
+  "diversity_score": 0.7541,
+  "near_duplicates": {
+    "threshold": 0.8,
+    "pairs_total": 156,
+    "pairs_cross_family": 3,
+    "pairs_intra_family": 153,
+    "near_dup_rate": 0.0206,
+    "strict_threshold": 0.9,
+    "pairs_any_at_strict": 108,
+    "near_dup_rate_any_pair_at_strict": 0.5926,
+    "target_rate": 0.05,
+    "meets_target": true,
+    "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+    "examples": [
+      {
+        "a": "variant-5555225f7a",
+        "b": "variant-a90acc5979",
+        "jaccard": 0.8062,
+        "same_family": false
+      },
+      {
+        "a": "variant-851d74d5d9",
+        "b": "variant-e838bb72fe",
+        "jaccard": 0.8656,
+        "same_family": false
+      },
+      {
+        "a": "variant-a90acc5979",
+        "b": "variant-f22bea059b",
+        "jaccard": 0.8034,
+        "same_family": false
+      }
+    ],
+    "intra_family_examples": [
+      {
+        "a": "mined-14904c1996",
+        "b": "variant-cfe7dc0031",
+        "jaccard": 0.9497,
+        "same_family": true
+      },
+      {
+        "a": "mined-2afaf96e1b",
+        "b": "variant-f35c97b1fe",
+        "jaccard": 1.0,
+        "same_family": true
+      },
+      {
+        "a": "mined-2afaf96e1b",
+        "b": "variant-f6aa576d4e",
+        "jaccard": 0.8423,
+        "same_family": true
+      },
+      {
+        "a": "mined-490273d6e1",
+        "b": "variant-672a3df8c9",
+        "jaccard": 0.9401,
+        "same_family": true
+      },
+      {
+        "a": "mined-abee4db986",
+        "b": "variant-0870b72db8",
+        "jaccard": 0.8529,
+        "same_family": true
+      },
+      {
+        "a": "mined-abee4db986",
+        "b": "variant-ce040d23e8",
+        "jaccard": 1.0,
+        "same_family": true
+      },
+      {
+        "a": "mined-c15e0e182d",
+        "b": "variant-0ed05e7564",
+        "jaccard": 0.8189,
+        "same_family": true
+      },
+      {
+        "a": "mined-c15e0e182d",
+        "b": "variant-df72ab3949",
+        "jaccard": 1.0,
+        "same_family": true
+      },
+      {
+        "a": "mined-fa1dcad33d",
+        "b": "variant-f925bed0b5",
+        "jaccard": 0.9457,
+        "same_family": true
+      },
+      {
+        "a": "synthetic-0aaec02221",
+        "b": "variant-acc0861005",
+        "jaccard": 1.0,
+        "same_family": true
+      }
+    ]
+  },
+  "exact_duplicates": 0,
+  "families": {
+    "n_families": 62,
+    "mean_size": 3.9194,
+    "max_size": 4,
+    "size_histogram": {
+      "3": 5,
+      "4": 57
+    },
+    "multi_tier_families": 62,
+    "multi_tier_rate": 1.0
+  },
+  "variants": {
+    "n_variants": 181,
+    "by_variator": {
+      "bug_swap": 34,
+      "constant_change": 3,
+      "distractors": 26,
+      "module_move": 25,
+      "paraphrase": 32,
+      "rename": 43,
+      "requirement_change": 3,
+      "split_function": 15
+    },
+    "by_tier": {
+      "semantic": 40,
+      "structural": 66,
+      "surface": 75
+    },
+    "distance_by_tier": {
+      "semantic": {
+        "n": 40,
+        "mean": 0.3313,
+        "median": 0.3982,
+        "min": 0.0109,
+        "max": 0.4342,
+        "stdev": 0.1344,
+        "p25": 0.3058,
+        "p75": 0.4073,
+        "histogram": {
+          "0.0-0.1": 6,
+          "0.1-0.2": 0,
+          "0.2-0.3": 4,
+          "0.3-0.4": 15,
+          "0.4-0.5": 15,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "structural": {
+        "n": 66,
+        "mean": 0.0379,
+        "median": 0.0159,
+        "min": 0.0011,
+        "max": 0.2086,
+        "stdev": 0.0541,
+        "p25": 0.0099,
+        "p75": 0.0232,
+        "histogram": {
+          "0.0-0.1": 55,
+          "0.1-0.2": 9,
+          "0.2-0.3": 2,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "surface": {
+        "n": 75,
+        "mean": 0.1923,
+        "median": 0.2389,
+        "min": 0.007,
+        "max": 0.4591,
+        "stdev": 0.1482,
+        "p25": 0.0335,
+        "p75": 0.3184,
+        "histogram": {
+          "0.0-0.1": 32,
+          "0.1-0.2": 0,
+          "0.2-0.3": 20,
+          "0.3-0.4": 19,
+          "0.4-0.5": 4,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      }
+    },
+    "distance_by_variator": {
+      "bug_swap": {
+        "n": 34,
+        "mean": 0.3842,
+        "median": 0.3997,
+        "min": 0.2358,
+        "max": 0.4342,
+        "stdev": 0.0506,
+        "p25": 0.3896,
+        "p75": 0.4082,
+        "histogram": {
+          "0.0-0.1": 0,
+          "0.1-0.2": 0,
+          "0.2-0.3": 4,
+          "0.3-0.4": 15,
+          "0.4-0.5": 15,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "constant_change": {
+        "n": 3,
+        "mean": 0.0168,
+        "median": 0.0195,
+        "min": 0.0109,
+        "max": 0.02,
+        "stdev": 0.0042,
+        "p25": 0.0152,
+        "p75": 0.0198,
+        "histogram": {
+          "0.0-0.1": 3,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "distractors": {
+        "n": 26,
+        "mean": 0.0726,
+        "median": 0.0171,
+        "min": 0.0037,
+        "max": 0.2086,
+        "stdev": 0.0732,
+        "p25": 0.0081,
+        "p75": 0.1335,
+        "histogram": {
+          "0.0-0.1": 15,
+          "0.1-0.2": 9,
+          "0.2-0.3": 2,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "module_move": {
+        "n": 25,
+        "mean": 0.0144,
+        "median": 0.0147,
+        "min": 0.0048,
+        "max": 0.0324,
+        "stdev": 0.0068,
+        "p25": 0.0093,
+        "p75": 0.0186,
+        "histogram": {
+          "0.0-0.1": 25,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "paraphrase": {
+        "n": 32,
+        "mean": 0.03,
+        "median": 0.0305,
+        "min": 0.007,
+        "max": 0.0598,
+        "stdev": 0.0153,
+        "p25": 0.0159,
+        "p75": 0.0415,
+        "histogram": {
+          "0.0-0.1": 32,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "rename": {
+        "n": 43,
+        "mean": 0.3131,
+        "median": 0.3092,
+        "min": 0.2047,
+        "max": 0.4591,
+        "stdev": 0.0627,
+        "p25": 0.259,
+        "p75": 0.3648,
+        "histogram": {
+          "0.0-0.1": 0,
+          "0.1-0.2": 0,
+          "0.2-0.3": 20,
+          "0.3-0.4": 19,
+          "0.4-0.5": 4,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "requirement_change": {
+        "n": 3,
+        "mean": 0.0462,
+        "median": 0.0462,
+        "min": 0.0398,
+        "max": 0.0527,
+        "stdev": 0.0053,
+        "p25": 0.043,
+        "p75": 0.0494,
+        "histogram": {
+          "0.0-0.1": 3,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      },
+      "split_function": {
+        "n": 15,
+        "mean": 0.0167,
+        "median": 0.0167,
+        "min": 0.0011,
+        "max": 0.0247,
+        "stdev": 0.0052,
+        "p25": 0.0157,
+        "p75": 0.0185,
+        "histogram": {
+          "0.0-0.1": 15,
+          "0.1-0.2": 0,
+          "0.2-0.3": 0,
+          "0.3-0.4": 0,
+          "0.4-0.5": 0,
+          "0.5-0.6": 0,
+          "0.6-0.7": 0,
+          "0.7-0.8": 0,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        }
+      }
+    },
+    "components_by_tier": {
+      "semantic": {
+        "ast": {
+          "n": 40,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "histogram": {
+            "0.0-0.1": 40,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "code": {
+          "n": 40,
+          "mean": 0.0744,
+          "median": 0.0461,
+          "min": 0.0,
+          "max": 0.2755,
+          "stdev": 0.0833,
+          "p25": 0.0025,
+          "p75": 0.1137,
+          "histogram": {
+            "0.0-0.1": 29,
+            "0.1-0.2": 4,
+            "0.2-0.3": 7,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "patch": {
+          "n": 40,
+          "mean": 0.7218,
+          "median": 0.9304,
+          "min": 0.0,
+          "max": 1.0,
+          "stdev": 0.3632,
+          "p25": 0.5289,
+          "p75": 0.9958,
+          "histogram": {
+            "0.0-0.1": 5,
+            "0.1-0.2": 2,
+            "0.2-0.3": 1,
+            "0.3-0.4": 1,
+            "0.4-0.5": 0,
+            "0.5-0.6": 2,
+            "0.6-0.7": 0,
+            "0.7-0.8": 3,
+            "0.8-0.9": 4,
+            "0.9-1.0": 22
+          }
+        },
+        "prompt": {
+          "n": 40,
+          "mean": 0.8328,
+          "median": 0.975,
+          "min": 0.0,
+          "max": 1.0,
+          "stdev": 0.3268,
+          "p25": 0.9318,
+          "p75": 0.992,
+          "histogram": {
+            "0.0-0.1": 4,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 34
+          }
+        },
+        "tests": {
+          "n": 40,
+          "mean": 0.0119,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1656,
+          "stdev": 0.0337,
+          "p25": 0.0,
+          "p75": 0.0,
+          "histogram": {
+            "0.0-0.1": 39,
+            "0.1-0.2": 1,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "structural": {
+        "ast": {
+          "n": 66,
+          "mean": 0.07,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.5291,
+          "stdev": 0.1377,
+          "p25": 0.0,
+          "p75": 0.0418,
+          "histogram": {
+            "0.0-0.1": 54,
+            "0.1-0.2": 1,
+            "0.2-0.3": 4,
+            "0.3-0.4": 3,
+            "0.4-0.5": 3,
+            "0.5-0.6": 1,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "code": {
+          "n": 66,
+          "mean": 0.0722,
+          "median": 0.0276,
+          "min": 0.0,
+          "max": 0.4463,
+          "stdev": 0.1178,
+          "p25": 0.0029,
+          "p75": 0.0467,
+          "histogram": {
+            "0.0-0.1": 54,
+            "0.1-0.2": 1,
+            "0.2-0.3": 4,
+            "0.3-0.4": 4,
+            "0.4-0.5": 3,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "patch": {
+          "n": 66,
+          "mean": 0.0047,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1165,
+          "stdev": 0.0187,
+          "p25": 0.0,
+          "p75": 0.0,
+          "histogram": {
+            "0.0-0.1": 65,
+            "0.1-0.2": 1,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "prompt": {
+          "n": 66,
+          "mean": 0.0179,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1224,
+          "stdev": 0.0307,
+          "p25": 0.0,
+          "p75": 0.0291,
+          "histogram": {
+            "0.0-0.1": 64,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "tests": {
+          "n": 66,
+          "mean": 0.0086,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.059,
+          "stdev": 0.0133,
+          "p25": 0.0,
+          "p75": 0.0186,
+          "histogram": {
+            "0.0-0.1": 66,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "surface": {
+        "ast": {
+          "n": 75,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "histogram": {
+            "0.0-0.1": 75,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "code": {
+          "n": 75,
+          "mean": 0.3036,
+          "median": 0.4626,
+          "min": 0.0,
+          "max": 0.7059,
+          "stdev": 0.2677,
+          "p25": 0.0,
+          "p75": 0.5143,
+          "histogram": {
+            "0.0-0.1": 32,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 16,
+            "0.5-0.6": 19,
+            "0.6-0.7": 7,
+            "0.7-0.8": 1,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "patch": {
+          "n": 75,
+          "mean": 0.3076,
+          "median": 0.3478,
+          "min": 0.0,
+          "max": 0.9474,
+          "stdev": 0.3016,
+          "p25": 0.0,
+          "p75": 0.5484,
+          "histogram": {
+            "0.0-0.1": 33,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 8,
+            "0.4-0.5": 8,
+            "0.5-0.6": 6,
+            "0.6-0.7": 10,
+            "0.7-0.8": 5,
+            "0.8-0.9": 1,
+            "0.9-1.0": 2
+          }
+        },
+        "prompt": {
+          "n": 75,
+          "mean": 0.1955,
+          "median": 0.1968,
+          "min": 0.0,
+          "max": 0.4444,
+          "stdev": 0.0908,
+          "p25": 0.1361,
+          "p75": 0.2513,
+          "histogram": {
+            "0.0-0.1": 12,
+            "0.1-0.2": 26,
+            "0.2-0.3": 29,
+            "0.3-0.4": 6,
+            "0.4-0.5": 2,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "tests": {
+          "n": 75,
+          "mean": 0.1056,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.499,
+          "stdev": 0.1483,
+          "p25": 0.0,
+          "p75": 0.1948,
+          "histogram": {
+            "0.0-0.1": 50,
+            "0.1-0.2": 6,
+            "0.2-0.3": 8,
+            "0.3-0.4": 7,
+            "0.4-0.5": 4,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      }
+    },
+    "semantic_delta_by_tier": {
+      "semantic": {
+        "n": 40,
+        "mean": 0.5463,
+        "median": 0.55,
+        "min": 0.0,
+        "max": 1.0,
+        "stdev": 0.3957,
+        "p25": 0.1429,
+        "p75": 1.0,
+        "histogram": {
+          "0.0-0.1": 8,
+          "0.1-0.2": 4,
+          "0.2-0.3": 1,
+          "0.3-0.4": 3,
+          "0.4-0.5": 1,
+          "0.5-0.6": 3,
+          "0.6-0.7": 2,
+          "0.7-0.8": 2,
+          "0.8-0.9": 3,
+          "0.9-1.0": 13
+        }
+      }
+    }
+  },
+  "method": {
+    "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+    "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+    "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+    "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+  }
+}

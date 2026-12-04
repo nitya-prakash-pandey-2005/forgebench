@@ -1,0 +1,39 @@
+{
+ "backend": "ollama",
+ "key": "fb88194adc9a995b287a02eb7438d1583bc09c1b47b58c233ff0ffccd9d663fd",
+ "messages": [
+  {
+   "content": "You are an expert JavaScript software engineer. You fix bugs and implement features in an existing code base so that a hidden automated test suite passes.\n\nRules:\n1. Read the task and the files carefully. Infer the intended behaviour from the task text, acceptance criteria, docstrings, names and any existing tests.\n2. Change only what is needed. Keep every public name, function signature, module path, return type and error type unless the task says otherwise.\n3. Never modify, delete or create test files or test configuration.\n4. Output the COMPLETE updated content of every file you change: no diffs, no \"...\" placeholders, no omitted parts.\n5. Use exactly this format for each changed file:\n\n### FILE: path/relative/to/repo.js\n```javascript\n<complete file content>\n```\n\n6. Before the files write at most three short sentences about the fix. Write nothing after the last file.",
+   "role": "system"
+  },
+  {
+   "content": "## Task: Implement cartTotal() in cart.js\n\n## Feature: implement `cartTotal()` in `cart.js`\n\n`cart.js` contains: Shopping-cart arithmetic for a storefront API (integer cents).\nThe function `cartTotal` is only a stub. Implement it:\n\n```js\ncartTotal(lines, taxRate)\n```\n\nAcceptance criteria:\n\n- AC1: Returns { subtotal, tax, total } where subtotal is the sum of qty * unitCents\n- AC2: Tax is subtotal * taxRate rounded to the nearest cent and total = subtotal + tax\n- AC3: Throws RangeError for a non-positive or fractional qty or a negative price\n\nReplace the `throw new Error(...)` stub, keep the signature unchanged and follow the function's documentation in the file. Do not change the other functions (`applyCoupon`). Hidden tests check every acceptance criterion.\n\nEntry point: `cartTotal`\n\n## Repository\nLanguage: JavaScript. The hidden tests are run with `node --test` from the repository root (they are not shown to you).\nFiles:\n- cart.js\n\n## Relevant files\n### FILE: cart.js\n```javascript\n'use strict';\n// Shopping-cart arithmetic for a storefront API. Money is integer cents.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Total of a cart in cents: sum of qty * unitCents for every line, plus tax\n * (subtotal * taxRate rounded to the nearest cent). Returns\n * { subtotal, tax, total }. A line with a non-positive or non-integer qty, or a\n * negative price, throws RangeError.\n */\nfunction cartTotal(lines, taxRate) {\n  throw new Error('cartTotal is not implemented yet');\n}\n\n/**\n * Apply a coupon to a subtotal (cents) and return the discounted subtotal.\n * coupon = { type: 'percent' | 'fixed', value, minSpend = 0 }.\n * Below minSpend the subtotal is returned unchanged. 'percent' takes value% off\n * (rounded to the nearest cent), 'fixed' takes value cents off; the result is\n * never negative. An unknown type throws TypeError.\n */\nfunction applyCoupon(subtotal, coupon) {\n  const minSpend = coupon.minSpend ?? 0;\n  if (subtotal < minSpend) {\n    return subtotal;\n  }\n  let discount;\n  if (coupon.type === 'percent') {\n    discount = Math.round(subtotal * coupon.value / 100);\n  } else if (coupon.type === 'fixed') {\n    discount = coupon.value;\n  } else {\n    throw new TypeError('unknown coupon type: ' + coupon.type);\n  }\n  return Math.max(0, subtotal - discount);\n}\n\nmodule.exports = { cartTotal, applyCoupon };\n```\n\n## Instructions\nImplement the requested feature completely. Follow the task and acceptance criteria exactly (names, signatures, error types, rounding and edge cases). Create a new module only if the task asks for one.\nReply with the complete new content of every file you change, using the `### FILE:` format from the rules.\n",
+   "role": "user"
+  }
+ ],
+ "messages_sha256": "2158b9291fa13b37182a3d9d5595315213f0fb63504fa68b62351ad4a475f451",
+ "meta": {
+  "backend": "ollama",
+  "completion_tokens": 440,
+  "done_reason": "stop",
+  "eval_s": 94.485,
+  "load_duration_s": 0.008,
+  "model": "qwen2.5:7b",
+  "prompt_eval_s": 42.963,
+  "prompt_tokens": 841,
+  "queue_s": 162.166,
+  "total_duration_s": 137.534,
+  "wall_s": 137.588
+ },
+ "model": "qwen2.5:7b",
+ "params": {
+  "max_tokens": 2048,
+  "num_ctx": 8192,
+  "seed": 1234,
+  "temperature": 0.0
+ },
+ "prompt_version": "forgebench-prompt/1",
+ "sample_idx": 0,
+ "task_id": "synthetic-3636f86994",
+ "text": "### FILE: cart.js\n```javascript\n'use strict';\n// Shopping-cart arithmetic for a storefront API. Money is integer cents.\n// Part of the ForgeBench seed library (MIT licence, ForgeBench contributors).\n\n/**\n * Total of a cart in cents: sum of qty * unitCents for every line, plus tax\n * (subtotal * taxRate rounded to the nearest cent). Returns\n * { subtotal, tax, total }. A line with a non-positive or non-integer qty, or a\n * negative price, throws RangeError.\n */\nfunction cartTotal(lines, taxRate) {\n  if (lines.some(line => line.qty <= 0 || !Number.isInteger(line.qty) || line.unitCents < 0)) {\n    throw new RangeError('Invalid line item');\n  }\n\n  const subtotal = lines.reduce((sum, line) => sum + line.qty * line.unitCents, 0);\n  const tax = Math.round(subtotal * taxRate);\n  const total = subtotal + tax;\n\n  return { subtotal, tax, total };\n}\n\n/**\n * Apply a coupon to a subtotal (cents) and return the discounted subtotal.\n * coupon = { type: 'percent' | 'fixed', value, minSpend = 0 }.\n * Below minSpend the subtotal is returned unchanged. 'percent' takes value% off\n * (rounded to the nearest cent), 'fixed' takes value cents off; the result is\n * never negative. An unknown type throws TypeError.\n */\nfunction applyCoupon(subtotal, coupon) {\n  const minSpend = coupon.minSpend ?? 0;\n  if (subtotal < minSpend) {\n    return subtotal;\n  }\n  let discount;\n  if (coupon.type === 'percent') {\n    discount = Math.round(subtotal * coupon.value / 100);\n  } else if (coupon.type === 'fixed') {\n    discount = coupon.value;\n  } else {\n    throw new TypeError('unknown coupon type: ' + coupon.type);\n  }\n  return Math.max(0, subtotal - discount);\n}\n\nmodule.exports = { cartTotal, applyCoupon };\n```"
+}

@@ -1,0 +1,39 @@
+{
+  "module": "ratelimit",
+  "domain": "rate-limiting",
+  "summary": "Rate limiting and retry helpers for a public HTTP API gateway",
+  "functions": {
+    "allow_request": {
+      "requirements": [
+        {"text": "Accepts a request (appending `now` to history) while fewer than `limit` requests fall inside the window", "tests": ["test_allows_until_limit", "test_limit_one"]},
+        {"text": "Entries at least `window` seconds old are pruned from history in place", "tests": ["test_window_slides", "test_entry_exactly_window_old_expires"]},
+        {"text": "A rejected request returns False and is not recorded", "tests": ["test_allows_until_limit", "test_entry_just_inside_window_still_counts"]}
+      ],
+      "examples": ["allow_request([], 100.0, 3, 60)", "allow_request([50.0, 70.0, 90.0], 100.0, 3, 60)", "allow_request([40.0, 70.0, 90.0], 100.0, 3, 60)", "allow_request([41.0, 70.0, 90.0], 100.0, 3, 60)", "allow_request([10.0], 15.0, 1, 5)", "allow_request([10.0], 14.0, 1, 5)"]
+    },
+    "backoff_delay": {
+      "requirements": [
+        {"text": "Returns base * factor ** attempt for 0-based attempts", "tests": ["test_backoff_grows_exponentially", "test_backoff_custom_parameters"]},
+        {"text": "The delay never exceeds cap", "tests": ["test_backoff_is_capped"]},
+        {"text": "A negative attempt raises ValueError", "tests": ["test_backoff_rejects_negative_attempt"]}
+      ],
+      "examples": ["backoff_delay(2)", "backoff_delay(4)", "backoff_delay(0, base=2.0)", "backoff_delay(3, base=1.0, factor=10.0)", "backoff_delay(6)", "backoff_delay(2, cap=1.5)", "backoff_delay(-3)"]
+    },
+    "refill_tokens": {
+      "requirements": [
+        {"text": "Adds rate * elapsed tokens", "tests": ["test_refill_adds_tokens"]},
+        {"text": "The result never exceeds capacity (over-full buckets are clamped)", "tests": ["test_refill_capped", "test_refill_clamps_over_capacity"]},
+        {"text": "A negative elapsed time raises ValueError", "tests": ["test_refill_rejects_negative_elapsed"]}
+      ],
+      "examples": ["refill_tokens(1, 20, 2.5, 4)", "refill_tokens(18, 20, 1, 5)", "refill_tokens(25, 20, 1, 0)", "refill_tokens(3, 20, 4, 0)", "refill_tokens(3, 20, 1, -2)"]
+    },
+    "retry_after": {
+      "requirements": [
+        {"text": "Returns 0.0 when a request would be accepted now", "tests": ["test_retry_after_zero_when_allowed"]},
+        {"text": "Otherwise returns the time until the oldest blocking request leaves the window", "tests": ["test_retry_after_waits_for_oldest_blocking_request"]},
+        {"text": "Expired entries are ignored and history is not modified", "tests": ["test_retry_after_ignores_expired_entries", "test_retry_after_does_not_modify_history"]}
+      ],
+      "examples": ["retry_after([20.0, 30.0], 35.0, 2, 30)", "retry_after([10.0, 20.0, 30.0], 35.0, 2, 30)", "retry_after([2.0, 20.0, 30.0], 35.0, 2, 30)", "retry_after([20.0], 35.0, 2, 30)", "retry_after([], 0.0, 1, 1)"]
+    }
+  }
+}

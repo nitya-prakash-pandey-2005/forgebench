@@ -1,0 +1,24 @@
+{
+  "module": "checks",
+  "domain": "validation",
+  "summary": "Form-field checks for a banking app's settings screen",
+  "functions": {
+    "isHexColor": {
+      "requirements": [
+        {"text": "Accepts '#' followed by exactly 3 or 6 hex digits in any case", "tests": ["short and long hex colours are valid", "hex colour length must be 3 or 6"]},
+        {"text": "Rejects values without the leading '#' or with non-hex characters", "tests": ["hex colour needs a hash", "hex colour rejects non hex digits"]},
+        {"text": "Returns false for non-string values", "tests": ["hex colour rejects non strings"]}
+      ],
+      "examples": ["isHexColor('#ABC')", "isHexColor('#a1b2c3')", "isHexColor('a1b2c3')", "isHexColor('#a1b2c')", "isHexColor('#a1b2c3d')", "isHexColor('#xyz')", "isHexColor(undefined)"]
+    },
+    "pinProblems": {
+      "requirements": [
+        {"text": "A PIN that is not 4-6 digits returns only ['format']", "tests": ["pin format is 4 to 6 digits"]},
+        {"text": "All-identical digits are flagged 'repeated'", "tests": ["repeated digits are flagged"]},
+        {"text": "Strictly ascending or descending runs by one are flagged 'sequence'", "tests": ["ascending and descending sequences are flagged"]},
+        {"text": "An acceptable PIN returns []", "tests": ["good pins have no problems"]}
+      ],
+      "examples": ["pinProblems('4821')", "pinProblems('48')", "pinProblems('4821904')", "pinProblems('5555')", "pinProblems('34567')", "pinProblems('6543')", "pinProblems('1357')", "pinProblems('12x4')"]
+    }
+  }
+}

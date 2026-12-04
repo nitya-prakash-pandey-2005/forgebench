@@ -1,0 +1,487 @@
+{
+  "schema": "forgebench.memorization/v1",
+  "tiers": [
+    "surface"
+  ],
+  "min_pairs": 5,
+  "confidence": 0.95,
+  "n_tasks": 243,
+  "n_originals": 62,
+  "n_variants": 75,
+  "n_pairs": 75,
+  "unpaired_variants": [],
+  "solvers": {
+    "heuristic": {
+      "n_pairs": 75,
+      "pairs_missing_calibration": 0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci_method": "percentile bootstrap over pairs, 2000 resamples, seed 0",
+      "orig_pass_rate": 0.0133,
+      "variant_pass_rate": 0.0133,
+      "gap": 0.0,
+      "mcnemar": {
+        "b_original_only": 0,
+        "c_variant_only": 0,
+        "p_value": null,
+        "note": "not applicable: no discordant pairs"
+      },
+      "verdict": "no significant gap detected (95% CI includes 0); this does not prove the solver never memorises, only that this probe found no evidence"
+    }
+  },
+  "families": {
+    "mined-14904c1996": {
+      "original": "mined-14904c1996",
+      "variants": [
+        "variant-6450a5ba63"
+      ],
+      "flags": []
+    },
+    "mined-2afaf96e1b": {
+      "original": "mined-2afaf96e1b",
+      "variants": [
+        "variant-f6aa576d4e"
+      ],
+      "flags": []
+    },
+    "mined-490273d6e1": {
+      "original": "mined-490273d6e1",
+      "variants": [
+        "variant-93c48e837a"
+      ],
+      "flags": []
+    },
+    "mined-abee4db986": {
+      "original": "mined-abee4db986",
+      "variants": [
+        "variant-0870b72db8"
+      ],
+      "flags": []
+    },
+    "mined-c15e0e182d": {
+      "original": "mined-c15e0e182d",
+      "variants": [
+        "variant-0ed05e7564"
+      ],
+      "flags": []
+    },
+    "mined-fa1dcad33d": {
+      "original": "mined-fa1dcad33d",
+      "variants": [
+        "variant-9c1eb7d93e"
+      ],
+      "flags": []
+    },
+    "synthetic-0aaec02221": {
+      "original": "synthetic-0aaec02221",
+      "variants": [
+        "variant-e66983e82f"
+      ],
+      "flags": []
+    },
+    "synthetic-0c8d9f006c": {
+      "original": "synthetic-0c8d9f006c",
+      "variants": [
+        "variant-57b74312ea"
+      ],
+      "flags": []
+    },
+    "synthetic-102363618b": {
+      "original": "synthetic-102363618b",
+      "variants": [
+        "variant-02981de106"
+      ],
+      "flags": []
+    },
+    "synthetic-11ed2da2e0": {
+      "original": "synthetic-11ed2da2e0",
+      "variants": [
+        "variant-6197691e47"
+      ],
+      "flags": []
+    },
+    "synthetic-129aac5e2a": {
+      "original": "synthetic-129aac5e2a",
+      "variants": [
+        "variant-56ec7eab0c"
+      ],
+      "flags": []
+    },
+    "synthetic-13e84d3099": {
+      "original": "synthetic-13e84d3099",
+      "variants": [
+        "variant-5a19d6a5bc",
+        "variant-c9c7bedf15"
+      ],
+      "flags": []
+    },
+    "synthetic-1671cae5c0": {
+      "original": "synthetic-1671cae5c0",
+      "variants": [
+        "variant-75fa8bbe81"
+      ],
+      "flags": []
+    },
+    "synthetic-193c7f3b02": {
+      "original": "synthetic-193c7f3b02",
+      "variants": [
+        "variant-2ed8ce369a"
+      ],
+      "flags": []
+    },
+    "synthetic-198c5f9c62": {
+      "original": "synthetic-198c5f9c62",
+      "variants": [
+        "variant-3cf55527d6",
+        "variant-d38e10afe1"
+      ],
+      "flags": []
+    },
+    "synthetic-1a4958d55f": {
+      "original": "synthetic-1a4958d55f",
+      "variants": [
+        "variant-17ed84cd97"
+      ],
+      "flags": []
+    },
+    "synthetic-205744451e": {
+      "original": "synthetic-205744451e",
+      "variants": [
+        "variant-0d2de05a27",
+        "variant-6de0e1cf8f"
+      ],
+      "flags": []
+    },
+    "synthetic-27780ba987": {
+      "original": "synthetic-27780ba987",
+      "variants": [
+        "variant-e4ee145909"
+      ],
+      "flags": []
+    },
+    "synthetic-2e2891fe55": {
+      "original": "synthetic-2e2891fe55",
+      "variants": [
+        "variant-ef25cbfbb9"
+      ],
+      "flags": []
+    },
+    "synthetic-30e402f265": {
+      "original": "synthetic-30e402f265",
+      "variants": [
+        "variant-121e61ec5e"
+      ],
+      "flags": []
+    },
+    "synthetic-337d044100": {
+      "original": "synthetic-337d044100",
+      "variants": [
+        "variant-1d8c2c20b6",
+        "variant-ee79883f02"
+      ],
+      "flags": []
+    },
+    "synthetic-33dd641922": {
+      "original": "synthetic-33dd641922",
+      "variants": [
+        "variant-ffb689522a"
+      ],
+      "flags": []
+    },
+    "synthetic-3636f86994": {
+      "original": "synthetic-3636f86994",
+      "variants": [
+        "variant-7ef04ce0d3"
+      ],
+      "flags": []
+    },
+    "synthetic-3650b49af1": {
+      "original": "synthetic-3650b49af1",
+      "variants": [
+        "variant-4c1392c143",
+        "variant-8b9391c26f"
+      ],
+      "flags": []
+    },
+    "synthetic-447354cff5": {
+      "original": "synthetic-447354cff5",
+      "variants": [
+        "variant-6d3b38841a"
+      ],
+      "flags": []
+    },
+    "synthetic-4f828a1e31": {
+      "original": "synthetic-4f828a1e31",
+      "variants": [
+        "variant-4bd52a5ba0",
+        "variant-f1cba2996f"
+      ],
+      "flags": []
+    },
+    "synthetic-534491a917": {
+      "original": "synthetic-534491a917",
+      "variants": [
+        "variant-aaeae81eb8"
+      ],
+      "flags": []
+    },
+    "synthetic-5ad1b912fe": {
+      "original": "synthetic-5ad1b912fe",
+      "variants": [
+        "variant-80790aff9f",
+        "variant-c85a0dc35e"
+      ],
+      "flags": []
+    },
+    "synthetic-5e49697231": {
+      "original": "synthetic-5e49697231",
+      "variants": [
+        "variant-34f2381296",
+        "variant-f5b36ade75"
+      ],
+      "flags": []
+    },
+    "synthetic-645e7e2d60": {
+      "original": "synthetic-645e7e2d60",
+      "variants": [
+        "variant-5157ec30c1",
+        "variant-836c82f328"
+      ],
+      "flags": []
+    },
+    "synthetic-6992694218": {
+      "original": "synthetic-6992694218",
+      "variants": [
+        "variant-0137d87ead"
+      ],
+      "flags": []
+    },
+    "synthetic-6e7dd93494": {
+      "original": "synthetic-6e7dd93494",
+      "variants": [
+        "variant-36954efe8a"
+      ],
+      "flags": []
+    },
+    "synthetic-70f7f4e5e3": {
+      "original": "synthetic-70f7f4e5e3",
+      "variants": [
+        "variant-4040ee00e3",
+        "variant-625732ec44"
+      ],
+      "flags": []
+    },
+    "synthetic-79bb1c0367": {
+      "original": "synthetic-79bb1c0367",
+      "variants": [
+        "variant-5d9ccf1182"
+      ],
+      "flags": []
+    },
+    "synthetic-820129edbd": {
+      "original": "synthetic-820129edbd",
+      "variants": [
+        "variant-87e5f1dc2f"
+      ],
+      "flags": []
+    },
+    "synthetic-888cf8259d": {
+      "original": "synthetic-888cf8259d",
+      "variants": [
+        "variant-542c0e62da"
+      ],
+      "flags": []
+    },
+    "synthetic-939aab6260": {
+      "original": "synthetic-939aab6260",
+      "variants": [
+        "variant-2e605b3932",
+        "variant-464d9a8e0d"
+      ],
+      "flags": []
+    },
+    "synthetic-945b9220a2": {
+      "original": "synthetic-945b9220a2",
+      "variants": [
+        "variant-4d07e91880"
+      ],
+      "flags": []
+    },
+    "synthetic-9838d0597a": {
+      "original": "synthetic-9838d0597a",
+      "variants": [
+        "variant-dae632a5b3"
+      ],
+      "flags": []
+    },
+    "synthetic-9de2012808": {
+      "original": "synthetic-9de2012808",
+      "variants": [
+        "variant-487318ce21"
+      ],
+      "flags": []
+    },
+    "synthetic-a7d327758e": {
+      "original": "synthetic-a7d327758e",
+      "variants": [
+        "variant-b08d2dd443"
+      ],
+      "flags": []
+    },
+    "synthetic-b19d55c194": {
+      "original": "synthetic-b19d55c194",
+      "variants": [
+        "variant-18666df13e"
+      ],
+      "flags": []
+    },
+    "synthetic-b679d1c474": {
+      "original": "synthetic-b679d1c474",
+      "variants": [
+        "variant-c164c9c118"
+      ],
+      "flags": []
+    },
+    "synthetic-b9a69015f5": {
+      "original": "synthetic-b9a69015f5",
+      "variants": [
+        "variant-37d14c8015"
+      ],
+      "flags": []
+    },
+    "synthetic-be1268222d": {
+      "original": "synthetic-be1268222d",
+      "variants": [
+        "variant-61706a0d98"
+      ],
+      "flags": []
+    },
+    "synthetic-c521f217da": {
+      "original": "synthetic-c521f217da",
+      "variants": [
+        "variant-8f09ec7314"
+      ],
+      "flags": []
+    },
+    "synthetic-ca10be0e21": {
+      "original": "synthetic-ca10be0e21",
+      "variants": [
+        "variant-8ec8e3949f"
+      ],
+      "flags": []
+    },
+    "synthetic-cf22e744e0": {
+      "original": "synthetic-cf22e744e0",
+      "variants": [
+        "variant-14f990d64e"
+      ],
+      "flags": []
+    },
+    "synthetic-d021ce5108": {
+      "original": "synthetic-d021ce5108",
+      "variants": [
+        "variant-7c2c8bbc36"
+      ],
+      "flags": []
+    },
+    "synthetic-d0ee9abcd6": {
+      "original": "synthetic-d0ee9abcd6",
+      "variants": [
+        "variant-b01ea270b0"
+      ],
+      "flags": []
+    },
+    "synthetic-d16dc8d463": {
+      "original": "synthetic-d16dc8d463",
+      "variants": [
+        "variant-fdaf9655f3"
+      ],
+      "flags": []
+    },
+    "synthetic-d6945c168a": {
+      "original": "synthetic-d6945c168a",
+      "variants": [
+        "variant-3744a3f6e0"
+      ],
+      "flags": []
+    },
+    "synthetic-d8c25525cd": {
+      "original": "synthetic-d8c25525cd",
+      "variants": [
+        "variant-75a2630ea7"
+      ],
+      "flags": []
+    },
+    "synthetic-db2c806a94": {
+      "original": "synthetic-db2c806a94",
+      "variants": [
+        "variant-b0eee92fec"
+      ],
+      "flags": []
+    },
+    "synthetic-db55261f35": {
+      "original": "synthetic-db55261f35",
+      "variants": [
+        "variant-7a3db7a0ed",
+        "variant-7eb4038e60"
+      ],
+      "flags": []
+    },
+    "synthetic-ea058998a1": {
+      "original": "synthetic-ea058998a1",
+      "variants": [
+        "variant-dac7dec6b1"
+      ],
+      "flags": []
+    },
+    "synthetic-ea93a0a325": {
+      "original": "synthetic-ea93a0a325",
+      "variants": [
+        "variant-22017f21b3"
+      ],
+      "flags": []
+    },
+    "synthetic-ebca4b556d": {
+      "original": "synthetic-ebca4b556d",
+      "variants": [
+        "variant-71dc7d64f0"
+      ],
+      "flags": []
+    },
+    "synthetic-ecf0d6406e": {
+      "original": "synthetic-ecf0d6406e",
+      "variants": [
+        "variant-bee31c0aee"
+      ],
+      "flags": []
+    },
+    "synthetic-f435c08ae2": {
+      "original": "synthetic-f435c08ae2",
+      "variants": [
+        "variant-b19c3f21e2"
+      ],
+      "flags": []
+    },
+    "synthetic-fbb07bc694": {
+      "original": "synthetic-fbb07bc694",
+      "variants": [
+        "variant-fea16d4e85"
+      ],
+      "flags": []
+    },
+    "synthetic-fd01a7c566": {
+      "original": "synthetic-fd01a7c566",
+      "variants": [
+        "variant-23ab52d5dd",
+        "variant-4627b7d810"
+      ],
+      "flags": []
+    }
+  },
+  "flagged_families": [],
+  "per_task": {},
+  "summary": "heuristic: gap +0.00 (95% CI +0.00..+0.00, n=75)",
+  "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+}

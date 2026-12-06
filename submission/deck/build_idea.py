@@ -52,7 +52,7 @@ PLAN = {
     10: ("Add as per the requirements of the hackathon: evidence, results, how to run", "p10"),
 }
 CONTD: dict = {}  # owner: exactly 11 slides, no continuation slides
-TEAM_NAME = "ProofForge"
+TEAM_NAME = "Anvilproof"
 TEAM_LEADER = "Nitya Prakash Pandey"
 PROBLEM = "Track 01 \u2014 Coding Task Factory: ForgeBench, a proof-carrying coding task factory"
 NOTES = {

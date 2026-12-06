@@ -1,6 +1,12 @@
 out/
 .venv/
 dashboard/web/node_modules/
+dashboard/web/src/
+dashboard/screenshots/
+docs/img/
+research/
 submission/deck/
 submission/*.pptx
-*.mp4
+submission/*.pdf
+submission/*.mp4
+tests/

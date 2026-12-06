@@ -27,3 +27,7 @@ include = ["forgebench*", "dashboard*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.vercel]
+# Vercel deploy: one FastAPI function serves the API and the prebuilt UI (dashboard/web/dist)
+entrypoint = "api.index:app"

@@ -53,7 +53,7 @@ npm run dev          # hot-reload UI on http://127.0.0.1:5174, proxied to the AP
 npm run typecheck && npm test
 ```
 
-**Deploy the read-only dashboard to Vercel:** import this repository in Vercel (or run `npx vercel` from the repo root). [`vercel.json`](vercel.json) builds the UI and serves the API from [`api/index.py`](api/index.py) over `submission/sample_run`. Live Forge, Proof Replay and Task Studio run code, so they are enabled on localhost only.
+**Deploy the read-only dashboard to Vercel:** import this repository in Vercel (or run `npx vercel` from the repo root). Framework preset **Other**, no settings: `[tool.vercel] entrypoint` in [`pyproject.toml`](pyproject.toml) points Vercel at [`api/index.py`](api/index.py), one FastAPI function that serves the API over `submission/sample_run` and the prebuilt UI in `dashboard/web/dist`. Live Forge, Proof Replay and Task Studio run code, so they are enabled on localhost only.
 
 `--strict` makes the run fail instead of using any built-in fallback component; all 18 components were real in every sample run (`run_manifest.json` -> `fallbacks_used: []`).
 

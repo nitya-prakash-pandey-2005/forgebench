@@ -1,0 +1,15 @@
+[
+ "tests/test_feature.py::test_invalid_sizes[-1MB]",
+ "tests/test_feature.py::test_invalid_sizes[10XB]",
+ "tests/test_feature.py::test_invalid_sizes[MB]",
+ "tests/test_feature.py::test_invalid_sizes[]",
+ "tests/test_feature.py::test_max_and_passthrough",
+ "tests/test_feature.py::test_valid_sizes[0.5KiB-512]",
+ "tests/test_feature.py::test_valid_sizes[1.5KB-1500]",
+ "tests/test_feature.py::test_valid_sizes[10 mb-10000000]",
+ "tests/test_feature.py::test_valid_sizes[10MB-10000000]",
+ "tests/test_feature.py::test_valid_sizes[2GiB-2147483648]",
+ "tests/test_feature.py::test_valid_sizes[42-42]",
+ "tests/test_feature.py::test_valid_sizes[512KiB-524288]",
+ "tests/test_feature.py::test_valid_sizes[7B-7]"
+]

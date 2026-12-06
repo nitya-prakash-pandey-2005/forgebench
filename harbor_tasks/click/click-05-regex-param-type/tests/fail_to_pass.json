@@ -1,0 +1,6 @@
+[
+ "tests/test_feature.py::test_compiles_and_matches",
+ "tests/test_feature.py::test_flags",
+ "tests/test_feature.py::test_groups_and_passthrough",
+ "tests/test_feature.py::test_invalid_pattern_is_usage_error"
+]

@@ -1,0 +1,40 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..eb9683f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import KeyValue as KeyValue
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d844c8f 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,23 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++class KeyValue(ParamType):
++    """``KEY=VALUE`` converted to a ``(key, value)`` tuple; the value can be converted with ``value_type``."""
++
++    name = "key=value"
++
++    def __init__(self, value_type=None):
++        self.value_type = convert_type(value_type) if value_type is not None else None
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, tuple):
++            return value
++        text = str(value)
++        key, sep, raw = text.partition("=")
++        key = key.strip()
++        if not sep or not key:
++            self.fail(f"{value!r}: expected KEY=VALUE.", param, ctx)
++        if self.value_type is not None:
++            raw = self.value_type.convert(raw, param, ctx)
++        return (key, raw)

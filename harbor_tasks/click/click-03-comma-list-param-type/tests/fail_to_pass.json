@@ -1,0 +1,6 @@
+[
+ "tests/test_feature.py::test_empty_string_and_empty_items",
+ "tests/test_feature.py::test_split_and_strip",
+ "tests/test_feature.py::test_typed_items",
+ "tests/test_feature.py::test_unique_and_sequence_input"
+]

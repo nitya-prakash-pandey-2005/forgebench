@@ -1,0 +1,45 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ea060ce 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import CommaList as CommaList
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..29f5596 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,28 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++class CommaList(ParamType):
++    """Comma-separated values converted to a tuple, optionally typed and unique."""
++
++    name = "list"
++
++    def __init__(self, item_type=None, unique=False):
++        self.item_type = convert_type(item_type) if item_type is not None else None
++        self.unique = unique
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, (list, tuple)):
++            items = [str(v) if self.item_type is None else v for v in value]
++        else:
++            text = str(value)
++            if text.strip() == "":
++                return ()
++            items = [part.strip() for part in text.split(",")]
++            if any(part == "" for part in items):
++                self.fail(f"{value!r} contains an empty item.", param, ctx)
++        if self.item_type is not None:
++            items = [self.item_type.convert(item, param, ctx) for item in items]
++        if self.unique and len(set(items)) != len(items):
++            self.fail(f"{value!r} contains a duplicate item.", param, ctx)
++        return tuple(items)

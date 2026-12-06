@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "anvilproof/click-05-regex-param-type"
+version = "1.0.0"
+description = "Add a click.Regex parameter type that compiles and validates regular expressions"
+authors = []
+keywords = ["click", "python", "feature", "forgebench"]
+
+[metadata]
+author_name = "Anvilproof (ForgeBench)"
+author_email = "unknown"
+difficulty = "medium"
+category = "software_engineering"
+tags = ["feature", "param-type", "click"]
+expert_time_estimate_min = 20.0
+junior_time_estimate_min = 60.0
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+license_file = "LICENSE.txt"
+task_kind = "feature"
+fail_to_pass = 4
+pass_to_pass = 2356
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

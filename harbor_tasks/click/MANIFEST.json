@@ -1,0 +1,36 @@
+{
+ "repository": "https://github.com/pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "tasks": [
+  {
+   "task": "click-01-duration-param-type",
+   "fail_to_pass": 13,
+   "pass_to_pass": 2356,
+   "nop_feature_failures": 13
+  },
+  {
+   "task": "click-02-key-value-param-type",
+   "fail_to_pass": 4,
+   "pass_to_pass": 2356,
+   "nop_feature_failures": 4
+  },
+  {
+   "task": "click-03-comma-list-param-type",
+   "fail_to_pass": 4,
+   "pass_to_pass": 2356,
+   "nop_feature_failures": 4
+  },
+  {
+   "task": "click-04-byte-size-param-type",
+   "fail_to_pass": 13,
+   "pass_to_pass": 2356,
+   "nop_feature_failures": 13
+  },
+  {
+   "task": "click-05-regex-param-type",
+   "fail_to_pass": 4,
+   "pass_to_pass": 2356,
+   "nop_feature_failures": 4
+  }
+ ]
+}

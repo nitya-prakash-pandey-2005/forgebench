@@ -1,0 +1,6 @@
+[
+ "tests/test_feature.py::test_missing_equals_or_key_fails",
+ "tests/test_feature.py::test_pairs_and_first_equals_split",
+ "tests/test_feature.py::test_passthrough_and_name",
+ "tests/test_feature.py::test_value_type_conversion"
+]

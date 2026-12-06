@@ -1,0 +1,43 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..6ace687 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import Regex as Regex
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..db7f4c9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,26 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++class Regex(ParamType):
++    """A regular expression, compiled; optionally with flags and a required number of capture groups."""
++
++    name = "regex"
++
++    def __init__(self, flags=0, groups=None):
++        self.flags = flags
++        self.groups = groups
++
++    def convert(self, value, param, ctx):
++        import re
++
++        if isinstance(value, re.Pattern):
++            pattern = value
++        else:
++            try:
++                pattern = re.compile(str(value), self.flags)
++            except re.error as e:
++                self.fail(f"{value!r} is not a valid regular expression: {e}", param, ctx)
++        if self.groups is not None and pattern.groups != self.groups:
++            self.fail(f"{value!r} must have exactly {self.groups} capture group(s), found {pattern.groups}.", param, ctx)
++        return pattern

@@ -1,0 +1,47 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2a61f1e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import Duration as Duration
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..f7e36d6 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,30 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++class Duration(ParamType):
++    """Human-readable time span such as ``1h30m`` converted to whole seconds."""
++
++    name = "duration"
++    _UNITS = {"d": 86400, "h": 3600, "m": 60, "s": 1}
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int) and not isinstance(value, bool):
++            return value
++        import re
++
++        text = str(value).strip()
++        if text.isdigit():
++            return int(text)
++        parts = re.findall(r"(\d+)([dhmsDHMS])", text)
++        if not text or not parts or "".join(n + u for n, u in parts) != text:
++            self.fail(f"{value!r} is not a valid duration.", param, ctx)
++        seen = set()
++        total = 0
++        for number, unit in parts:
++            unit = unit.lower()
++            if unit in seen:
++                self.fail(f"{value!r} is not a valid duration.", param, ctx)
++            seen.add(unit)
++            total += int(number) * self._UNITS[unit]
++        return total

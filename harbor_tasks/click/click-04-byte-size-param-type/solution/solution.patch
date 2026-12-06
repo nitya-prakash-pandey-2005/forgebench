@@ -1,0 +1,46 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..6973a6d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,29 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++class ByteSize(ParamType):
++    """Sizes such as ``10MB`` or ``512KiB`` converted to an ``int`` number of bytes."""
++
++    name = "size"
++    _UNITS = {"": 1, "b": 1, "kb": 1000, "mb": 1000**2, "gb": 1000**3, "kib": 1024, "mib": 1024**2, "gib": 1024**3}
++
++    def __init__(self, max=None):
++        self.max = max
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int) and not isinstance(value, bool):
++            size = value
++        else:
++            import re
++
++            m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*([A-Za-z]*)\s*", str(value))
++            unit = m.group(2).lower() if m else None
++            if not m or unit not in self._UNITS:
++                self.fail(f"{value!r} is not a valid size.", param, ctx)
++            size = int(float(m.group(1)) * self._UNITS[unit])
++        if size < 0:
++            self.fail(f"{value!r} is not a valid size.", param, ctx)
++        if self.max is not None and size > self.max:
++            self.fail(f"{value!r} exceeds the maximum of {self.max} bytes.", param, ctx)
++        return size

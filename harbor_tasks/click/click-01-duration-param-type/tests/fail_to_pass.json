@@ -1,0 +1,15 @@
+[
+ "tests/test_feature.py::test_int_passthrough_and_name",
+ "tests/test_feature.py::test_invalid_durations[-5s]",
+ "tests/test_feature.py::test_invalid_durations[1.5h]",
+ "tests/test_feature.py::test_invalid_durations[1h1h]",
+ "tests/test_feature.py::test_invalid_durations[5x]",
+ "tests/test_feature.py::test_invalid_durations[]",
+ "tests/test_feature.py::test_invalid_durations[abc]",
+ "tests/test_feature.py::test_valid_durations[10M-600]",
+ "tests/test_feature.py::test_valid_durations[1h30m-5400]",
+ "tests/test_feature.py::test_valid_durations[2d-172800]",
+ "tests/test_feature.py::test_valid_durations[30m1h-5400]",
+ "tests/test_feature.py::test_valid_durations[45s-45]",
+ "tests/test_feature.py::test_valid_durations[90-90]"
+]

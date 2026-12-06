@@ -7,7 +7,7 @@ name = "forgebench"
 version = "0.2.0"
 description = "Coding Task Factory: generate, validate, vary and calibrate real-world coding tasks for evaluating AI coding ability."
 requires-python = ">=3.10"
-dependencies = ["pytest>=8"]  # the sandbox runs every hidden test suite with pytest
+dependencies = ["pytest>=8", "fastapi>=0.110"]  # pytest: the sandbox runs every hidden test suite; fastapi: dashboard API (also used by the Vercel deploy)
 
 [project.optional-dependencies]
 llm = ["litellm>=1.40"]

@@ -12,11 +12,14 @@ Innodata AI Hackathon 2026 · Track 01 "Coding Task Factory" · MIT licence · r
 | **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1s691YdVoAiwbNvm9XJ1IwKrOXW_WlJWT/view?usp=sharing) (4 min, narrated) · local copy: [`submission/ForgeBench_Demo.mp4`](submission/ForgeBench_Demo.mp4) |
 | **Pitch deck** | [Idea submission deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Idea_Submission.pdf) · [FORGE OS pitch deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Pitch.pdf) · [`submission/ForgeBench_Idea_Submission.pdf`](submission/ForgeBench_Idea_Submission.pdf) (official template, 11 slides) · [`submission/ForgeBench_Pitch.pdf`](submission/ForgeBench_Pitch.pdf) (FORGE OS deck) |
 
+
+**Contents:** [Why](#-why-ai-coding-task-data-needs-proof) · [Quickstart](#-30-second-quickstart) · [Flagship](#-flagship-walkthrough-add-discount-codes-to-a-shopping-app) · [Real codebases](#-real-open-source-codebases) · [Numbers](#-headline-numbers-measured-4-dec-2026) · [Pipeline](#️-pipeline) · [Dashboard](#️-forge-os-the-dashboard) · [Wireframes](#-wireframes) · [Architecture](#️-architecture) · [Outputs](#-output-formats) · [Limitations](#️-honest-limitations)
+
 ![FORGE OS overview: 243 tasks, every one proven](dashboard/screenshots/01-overview.png)
 
 ---
 
-## Why AI-coding task data needs proof
+# 🚨 Why AI-coding task data needs proof
 
 Coding benchmarks and training sets decide which models get bought and shipped, and their tests are failing:
 
@@ -26,7 +29,7 @@ Coding benchmarks and training sets decide which models get bought and shipped, 
 
 So a task factory is only useful if every task carries evidence that its tests are correct, strong and traceable to its requirements. More: [`research/PROBLEM_EVIDENCE.md`](research/PROBLEM_EVIDENCE.md) (13 cited facts). Comparison with SWE-bench, SWE-smith, R2E-Gym, SWE-rebench, EvalPlus and others: [`research/PRIOR_ART.md`](research/PRIOR_ART.md).
 
-## 30-second quickstart
+# 🚀 30-second quickstart
 
 Python 3.10+ (the sample runs used Python 3.14.6 on Windows 11). No network or API key needed.
 
@@ -72,7 +75,7 @@ ollama pull qwen2.5:7b
 python -m forgebench run --profile llm --strict     # ~43 min on CPU; responses cached in out/llm_cache/
 ```
 
-## Flagship walkthrough: "add discount codes to a shopping app"
+# 🛒 Flagship walkthrough: "add discount codes to a shopping app"
 
 The organisers' own example, done on **ShopCart**, a bundled multi-module order backend (catalog, customers and tiers, cart, Decimal money, pricing pipeline, tax, shipping, inventory, orders) with 78 tests of its own. Task `synthetic-205744451e`:
 
@@ -86,7 +89,7 @@ The organisers' own example, done on **ShopCart**, a bundled multi-module order 
 
 See it yourself: `python -m forgebench inspect submission/sample_run/full --task synthetic-205744451e`, or the dashboard task page (screenshot above).
 
-## Real open-source codebases
+# 🌍 Real open-source codebases
 
 Point ForgeBench at any local Python project with `--repo PATH` (injected, verified bugs) and `--git-repo PATH` (real bug-fix commits mined from history). The `codebase` sample run did this on two projects it had never seen, **toolz** (BSD-3) and **more-itertools** (MIT), at pinned commits:
 
@@ -97,7 +100,7 @@ Point ForgeBench at any local Python project with `--repo PATH` (injected, verif
 
 Command, commits and numbers: [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md#codebase---real-open-source-codebases-6-dec-2026). Attribution: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-## Headline numbers (measured 4 Dec 2026)
+# 📊 Headline numbers (measured 4 Dec 2026)
 
 Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md) and the run folders next to it.
 
@@ -119,7 +122,7 @@ Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_r
 
 Engineering: 278 tests passed, 1 skipped (by design while Docker is running), `python -m pytest -q`.
 
-## Pipeline
+# ⚙️ Pipeline
 
 ```mermaid
 flowchart LR
@@ -138,7 +141,7 @@ flowchart LR
 
 Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Every metric is defined in [`docs/METRICS.md`](docs/METRICS.md).
 
-### The proof gate
+## The proof gate
 
 A task is exported only if every check passes; each result is written to `validation.jsonl` with a reason when it fails.
 
@@ -153,7 +156,7 @@ A task is exported only if every check passes; each result is written to `valida
 | Mutation score | hidden tests must kill mutants of the reference (measured and recorded; weak tasks go to review) | weak tests that pass near-miss answers |
 | Certificate | SHA-256 of workspace, reference and tests + verdicts + runner | silent edits after validation (`forgebench verify`) |
 
-## Different / Reliable / Repeatable
+# ✅ Different / Reliable / Repeatable
 
 The problem statement asks for evidence that challenges are "different, reliable, and repeatable". Each run writes `EVIDENCE.md` with exactly these three sections, computed from the run files.
 
@@ -165,7 +168,7 @@ The problem statement asks for evidence that challenges are "different, reliable
 
 Real-model calibration (`llm/`): `qwen2.5:7b` solves 8 / 8 bug-fix tasks but only 4 / 8 implement-from-spec tasks; Rasch ability +1.10 vs heuristic -2.59; on 8 original / renamed-variant pairs its result is identical every time (gap +0.00, 95 % CI +0.00..+0.00), so this probe found no sign of surface-form memorisation on these tasks.
 
-## FORGE OS: the dashboard
+# 🖥️ FORGE OS: the dashboard
 
 A sci-fi mission-control UI (React 19, Vite, Tailwind 4, anime.js) over the FastAPI backend in [`dashboard/`](dashboard/). Every number on screen links to the run files it came from.
 
@@ -192,19 +195,33 @@ A sci-fi mission-control UI (React 19, Vite, Tailwind 4, anime.js) over the Fast
 | ![Calibration](dashboard/screenshots/05-calibration.png) **Calibration** with `qwen2.5:7b` | ![Evidence](dashboard/screenshots/06-evidence.png) **Evidence**: Different / Reliable / Repeatable |
 | ![Review](dashboard/screenshots/07-review.png) **Expert review queue** | ![Galaxy](dashboard/screenshots/08-galaxy.png) **Task galaxy** |
 
-### Wireframes and architecture
+# 📐 Wireframes
 
-![Six key screens, schematic](docs/img/wireframes-1.png)
+Ten key screens, schematic. Numbered markers match the captions; values are illustrative.
 
-![More screens, schematic](docs/img/wireframes-2.png)
+| | |
+|---|---|
+| <img src="docs/img/wireframes/01-overview.png" alt="Overview wireframe" width="100%"><br>**Overview** | <img src="docs/img/wireframes/02-live-forge.png" alt="Live Forge wireframe" width="100%"><br>**Live Forge** |
+| <img src="docs/img/wireframes/03-task-detail.png" alt="Task detail + Proof Replay wireframe" width="100%"><br>**Task detail + Proof Replay** | <img src="docs/img/wireframes/04-task-studio.png" alt="Task Studio wireframe" width="100%"><br>**Task Studio** |
+| <img src="docs/img/wireframes/05-families.png" alt="Variant families wireframe" width="100%"><br>**Variant families** | <img src="docs/img/wireframes/06-calibration.png" alt="Calibration wireframe" width="100%"><br>**Calibration** |
+| <img src="docs/img/wireframes/07-evidence.png" alt="Evidence wireframe" width="100%"><br>**Evidence** | <img src="docs/img/wireframes/08-dataset-builder.png" alt="Dataset Builder wireframe" width="100%"><br>**Dataset Builder** |
+| <img src="docs/img/wireframes/09-copilot.png" alt="Ask FORGE copilot wireframe" width="100%"><br>**Ask FORGE copilot** | <img src="docs/img/wireframes/10-review.png" alt="Review queue wireframe" width="100%"><br>**Review queue** |
+
+# 🏗️ Architecture
+
+## Process flow and use case
 
 ![Process flow and use case](docs/img/process-flow.png)
 
+## Proof gate sequence
+
 ![Proof gate sequence](docs/img/sequence-gate.png)
+
+## System architecture
 
 ![Architecture](docs/img/architecture.png)
 
-## Output formats
+# 📦 Output formats
 
 | File | What it is |
 |---|---|
@@ -215,7 +232,7 @@ A sci-fi mission-control UI (React 19, Vite, Tailwind 4, anime.js) over the Fast
 | `EVIDENCE.md`, `summary.json`, `report_card.json` | human-readable evidence report and machine-readable aggregates |
 | `run_manifest.json` | config, timings, component status, `fallbacks_used`, provenance hashes |
 
-## Plug in your own
+# 🔌 Plug in your own
 
 Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plug-in is one class.
 
@@ -226,7 +243,7 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 | `Solver` | `solve(task) -> List[FileBlob]` | 6 back-ends included: null, reference, heuristic, Ollama, OpenAI-compatible, LiteLLM |
 | `Variator` | `vary(task, seed) -> Optional[Task]` | 11 included across surface / structural / semantic tiers |
 
-## Repository layout
+# 🗂️ Repository layout
 
 | Path | Contents |
 |---|---|
@@ -238,7 +255,7 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 | `docs/` | architecture, metrics, judging map |
 | `research/` | problem evidence, prior art, sponsor context, sources |
 
-## Honest limitations
+# ⚠️ Honest limitations
 
 - **The amplifier added 0 tests in the full run.** 4 base suites were below the 0.8 mutation target, but they test class methods and the amplifier currently probes plain functions with literal arguments. It works on the golden weak-test fixture (7/18 -> 18/18 mutants killed with 2 added tests). In the sample runs the mutation score is measured and reported, not used to reject; low scorers go to the review queue.
 - **LLM calibration is function-level only.** The `llm/` run uses 8 function-level tasks (+ 8 renamed variants); repository-level tasks were calibrated only against offline baselines, so most of the `full/` run is "unsolved" by the heuristic solver.
@@ -249,6 +266,6 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 - Mutation score is a proxy for test strength, not a proof; equivalent mutants cap it.
 - One local 7B model plus baselines gives a coarse difficulty ladder; add solvers for finer IRT estimates.
 
-## Licence
+# 📄 Licence
 
 MIT, copyright "ForgeBench contributors" ([`LICENSE`](LICENSE)). Third-party components and data signatures: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

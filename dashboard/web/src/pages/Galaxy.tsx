@@ -2,7 +2,8 @@ import { lazy, Suspense, useMemo, useState } from "react";
 import { Orbit } from "lucide-react";
 import type { GalaxyResp } from "../lib/api";
 import { useRunQuery } from "../lib/queries";
-import { colorAt, num, TIER_COLOR } from "../lib/format";
+import { num, TIER_COLOR } from "../lib/format";
+import { colorAt } from "../components/charts";
 import { Badge, Card, Empty, ErrorBox, PageHeader, Skeleton } from "../components/ui";
 
 const GalaxyCanvas = lazy(() => import("../components/GalaxyCanvas"));
@@ -32,11 +33,12 @@ export default function Galaxy() {
     <div className="space-y-5">
       <PageHeader
         eyebrow="Task galaxy"
+        subtitle="Every task is a star: close stars are similar tasks, so clusters show where the dataset is dense."
         title={<>The dataset as a <span className="text-gradient">similarity galaxy</span></>}
         right={
-          <div role="radiogroup" aria-label="Colour by" className="flex gap-1 rounded-lg border border-line bg-white/[0.02] p-1">
+          <div role="radiogroup" aria-label="Colour by" className="flex gap-1 rounded-[3px] border border-line bg-arc/[0.02] p-1">
             {(["kind", "tier", "difficulty"] as ColorBy[]).map((c) => (
-              <button key={c} role="radio" aria-checked={colorBy === c} type="button" onClick={() => setColorBy(c)} className={colorBy === c ? "rounded-md bg-white/[0.08] px-3 py-1 text-[12px] text-fg" : "rounded-md px-3 py-1 text-[12px] text-muted hover:text-fg"}>
+              <button key={c} role="radio" aria-checked={colorBy === c} type="button" onClick={() => setColorBy(c)} className={colorBy === c ? "rounded-[3px] bg-arc/[0.08] px-3 py-1 text-[12px] text-fg" : "rounded-[3px] px-3 py-1 text-[12px] text-muted hover:text-fg"}>
                 {c}
               </button>
             ))}
@@ -49,7 +51,7 @@ export default function Galaxy() {
         <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
           <Badge tone="info">{num(stats.tasks as number)} tasks</Badge>
           <Badge tone="violet">mean Jaccard {num(stats.mean_pairwise_jaccard as number, 3)}</Badge>
-          <Badge tone="warn">{num(stats.near_duplicates as number)} near-duplicates</Badge>
+          <Badge tone="warn">{num(stats.near_duplicates as number)} tasks with a close twin (mostly their own variants)</Badge>
         </div>
         <div className="absolute bottom-4 left-4 z-10 flex max-w-[70%] flex-wrap gap-2">
           {cats.slice(0, 10).map(([k, c]) => <Badge key={k} dot={c}>{k}</Badge>)}

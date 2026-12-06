@@ -13,7 +13,7 @@ function TaskNode({ data }: NodeProps<Node<TaskNodeData>>) {
   const { n, color } = data;
   const bad = !n.valid && n.status !== "exported";
   return (
-    <div className={cn("w-[230px] rounded-xl border bg-surface-2/95 px-3 py-2.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.8)] backdrop-blur transition-transform hover:-translate-y-0.5", n.is_root ? "ring-1 ring-proof/40" : "")} style={{ borderColor: `${color}66`, boxShadow: `0 0 0 1px ${color}22, 0 14px 40px -16px ${color}55` }}>
+    <div className={cn("w-[230px] rounded-[3px] border bg-surface-2/95 px-3 py-2.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.8)] backdrop-blur transition-transform hover:-translate-y-0.5", n.is_root ? "ring-1 ring-proof/40" : "")} style={{ borderColor: `${color}66`, boxShadow: `0 0 0 1px ${color}22, 0 14px 40px -16px ${color}55` }}>
       <Handle type="target" position={Position.Top} className="!size-2 !border-0" style={{ background: color }} />
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-wider" style={{ color }}>
@@ -76,7 +76,7 @@ function layout(tree: FamilyTree): { nodes: Node<TaskNodeData>[]; edges: Edge[] 
     return {
       id: e.id, source: e.source, target: e.target, animated: true,
       label: isNum(e.distance) ? `d = ${e.distance.toFixed(2)}` : undefined,
-      labelStyle: { fill: "#eceef6", fontSize: 11, fontFamily: "JetBrains Mono Variable, monospace" },
+      labelStyle: { fill: "#e8f6ff", fontSize: 11, fontFamily: "JetBrains Mono Variable, monospace" },
       labelBgPadding: [6, 3], labelBgBorderRadius: 6,
       style: { stroke: c, strokeWidth: 1.6, strokeOpacity: 0.8 },
       markerEnd: { type: MarkerType.ArrowClosed, color: c, width: 16, height: 16 },
@@ -100,7 +100,7 @@ export default function Families() {
   if (fams.error) return <ErrorBox error={fams.error} />;
   return (
     <div>
-      <PageHeader eyebrow="Variation families" title={<>One seed task, <span className="text-muted">a family of re-validated variants</span></>}
+      <PageHeader eyebrow="Variation families" subtitle="Each seed task grows a family of rewritten variants, and every variant must pass the same proof gate again." title={<>One task, <span className="text-muted">many proven variants</span></>}
         right={<div className="flex flex-wrap gap-2">{Object.entries(TIER_COLOR).filter(([k]) => k !== "variant").map(([k, c]) => <Badge key={k} dot={c}>{k}</Badge>)}</div>}>
         Each edge is a variator (surface rewrite, structural refactor, semantic requirement change) labelled with its measured distance from the parent. Every node passed the same proof gate. Click a node to open it.
       </PageHeader>
@@ -109,7 +109,7 @@ export default function Families() {
           <div className="border-b border-line p-3">
             <div className="relative">
               <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${num(list.length)} families…`} aria-label="Search families" className="h-8 w-full rounded-lg border border-line bg-white/[0.03] pl-8 pr-3 text-[12.5px] text-fg outline-none placeholder:text-dim focus:border-ember/50" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${num(list.length)} families…`} aria-label="Search families" className="h-8 w-full rounded-[3px] border border-line bg-arc/[0.03] pl-8 pr-3 text-[12.5px] text-fg outline-none placeholder:text-dim focus:border-ember/50" />
             </div>
             <div className="mt-2 flex gap-3 text-[11.5px] text-dim">
               <span>{num(fams.data?.with_variants)} with variants</span><span>{num(fams.data?.variants)} variants</span><span>mean size {num(fams.data?.mean_size, 1)}</span>
@@ -119,11 +119,11 @@ export default function Families() {
             {fams.isLoading && <Skeleton className="h-60" />}
             {shown.map((f) => (
               <li key={f.family_id}>
-                <button type="button" aria-current={f.family_id === sel} onClick={() => setParam("f", f.family_id)} className={cn("w-full rounded-lg px-3 py-2 text-left transition-colors", f.family_id === sel ? "bg-white/[0.07]" : "hover:bg-white/[0.03]")}>
+                <button type="button" aria-current={f.family_id === sel} onClick={() => setParam("f", f.family_id)} className={cn("w-full rounded-[3px] px-3 py-2 text-left transition-colors", f.family_id === sel ? "bg-arc/[0.07]" : "hover:bg-arc/[0.03]")}>
                   <div className="truncate text-[12.5px] text-fg">{f.title ?? f.family_id}</div>
                   <div className="mt-1 flex items-center gap-2">
                     <span className="font-mono text-[10.5px] text-dim">{num(f.size)} tasks</span>
-                    <span className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.05]">
+                    <span className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-arc/[0.05]">
                       {Object.entries(f.tiers ?? {}).map(([t, n]) => <span key={t} style={{ width: `${(n / Math.max(1, f.size ?? 1)) * 100}%`, background: t === "root" ? TIER_COLOR.root : tierColor(t) }} />)}
                     </span>
                     {isNum(f.mean_distance) && <span className="font-mono text-[10.5px] text-dim">avg d {f.mean_distance.toFixed(2)}</span>}
@@ -134,9 +134,9 @@ export default function Families() {
             {!fams.isLoading && shown.length === 0 && <Empty title="No families" />}
           </ul>
         </Card>
-        <Card className="relative h-[calc(100vh-220px)] min-h-[480px] overflow-hidden">
+        <Card data-tour="family-tree" className="relative h-[calc(100vh-220px)] min-h-[480px] overflow-hidden">
           {cur && (
-            <div className="absolute left-4 top-4 z-10 max-w-[60%] rounded-xl border border-line bg-surface/85 px-3.5 py-2.5 backdrop-blur">
+            <div className="absolute left-4 top-4 z-10 max-w-[60%] rounded-[3px] border border-line bg-surface/85 px-3.5 py-2.5 backdrop-blur">
               <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-dim"><GitBranch size={12} /> family</div>
               <div className="mt-0.5 truncate text-[13.5px] font-medium text-fg">{cur.title ?? cur.family_id}</div>
               <div className="mt-0.5 font-mono text-[11px] text-dim">{cur.family_id} · {num(cur.size)} tasks · depth {num(tree.data?.depth)}</div>
@@ -160,7 +160,7 @@ export default function Families() {
               proOptions={{ hideAttribution: true }}
               colorMode="dark"
             >
-              <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="rgb(255 255 255 / 0.08)" />
+              <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="rgb(59 232 255 / 0.08)" />
               <Controls showInteractive={false} position="bottom-right" />
               {flow.nodes.length > 6 && <MiniMap pannable zoomable nodeColor={(n) => (n.data as TaskNodeData).color} maskColor="rgb(6 7 11 / 0.7)" position="bottom-left" />}
             </ReactFlow>

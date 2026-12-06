@@ -44,7 +44,7 @@ export default function GalaxyCanvas({ data, colorBy, palette }: { data: GalaxyR
         const p = layout.pos.get(n.id);
         const key = String((colorBy === "tier" ? n.tier ?? (n.origin === "variant" ? "variant" : "root") : n[colorBy]) ?? "none");
         return {
-          id: n.id, x: p?.x ?? 0, y: p?.y ?? 0, z: p?.z ?? 0, color: palette[key] ?? "#9095ab", title: n.title ?? n.id,
+          id: n.id, x: p?.x ?? 0, y: p?.y ?? 0, z: p?.z ?? 0, color: palette[key] ?? "#8aa3b5", title: n.title ?? n.id,
           size: 0.55 + Math.min(1, (n.n_tests ?? 2) / 12) * 0.6, valid: n.status !== "rejected",
         };
       }),
@@ -70,7 +70,7 @@ export default function GalaxyCanvas({ data, colorBy, palette }: { data: GalaxyR
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[segs, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#7dd3fc" transparent opacity={0.18} />
+        <lineBasicMaterial color="#7fdcff" transparent opacity={0.18} />
       </lineSegments>
       {points.map((p) => (
         <mesh
@@ -88,12 +88,12 @@ export default function GalaxyCanvas({ data, colorBy, palette }: { data: GalaxyR
           onClick={() => navigate(`/task/${encodeURIComponent(p.id)}`)}
         >
           <sphereGeometry args={[hover?.id === p.id ? p.size * 1.8 : p.size, 16, 16]} />
-          <meshStandardMaterial color={p.valid ? p.color : "#fb7185"} emissive={p.valid ? p.color : "#fb7185"} emissiveIntensity={1.6} toneMapped={false} />
+          <meshStandardMaterial color={p.valid ? p.color : "#ff4d57"} emissive={p.valid ? p.color : "#ff4d57"} emissiveIntensity={1.6} toneMapped={false} />
         </mesh>
       ))}
       {hover && (
         <Html position={[hover.x, hover.y, hover.z]} style={{ pointerEvents: "none" }}>
-          <div className="translate-x-3 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line-strong bg-surface-2/95 px-2.5 py-1.5 text-[12px] text-fg shadow-xl">
+          <div className="translate-x-3 -translate-y-1/2 whitespace-nowrap rounded-[3px] border border-line-strong bg-surface-2/95 px-2.5 py-1.5 text-[12px] text-fg shadow-xl">
             <div className="font-medium">{hover.title}</div>
             <div className="font-mono text-[10.5px] text-dim">{hover.id}</div>
           </div>

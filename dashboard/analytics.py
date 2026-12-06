@@ -1166,7 +1166,7 @@ def evidence(run: Run) -> Dict[str, Any]:
         mapped = {str(k).upper() for k, v in as_dict(_metadata(t).get("ac_to_tests")).items() if as_list(v)}
         if acs and acs <= mapped:
             ac_full += 1
-    certs = sum(1 for rep in run.reports.values() if _vdetails(rep).get("certificate"))
+    certs = sum(1 for rep in run.reports.values() if rep.get("valid") and _vdetails(rep).get("certificate"))
     f2p = sum(1 for tid, rep in run.reports.items()
               if _vdetails(rep).get("fail_to_pass") or _metadata(run.tasks.get(tid) or {}).get("fail_to_pass"))
     integ = integrity(run)

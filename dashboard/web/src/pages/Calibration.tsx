@@ -3,13 +3,13 @@ import { Brain, FlaskConical, Radar, ScanSearch, Sigma, Trophy } from "lucide-re
 import type { ContaminationResp, Dict, ModelsResp } from "../lib/api";
 import { useRunQuery } from "../lib/queries";
 import { navigate } from "../lib/router";
-import { cn, colorAt, isNum, num, pct, titleCase } from "../lib/format";
+import { cn, isNum, num, pct, titleCase } from "../lib/format";
 import { Badge, Card, CardHeader, Empty, ErrorBox, PageHeader, Skeleton, Tip } from "../components/ui";
-import { Histogram, WrightMap } from "../components/charts";
+import { colorAt, Histogram, WrightMap } from "../components/charts";
 
 function heat(v: number | null | undefined) {
   if (!isNum(v)) return "transparent";
-  return `rgb(255 122 69 / ${(0.06 + v * 0.42).toFixed(3)})`;
+  return `rgb(59 232 255 / ${(0.05 + v * 0.38).toFixed(3)})`;
 }
 
 /** Render whatever F6's report card provides: highlights (strings) first, then scalar fields. */
@@ -34,7 +34,7 @@ function ReportCardF6({ data }: { data: unknown }) {
           ))}
         </dl>
       )}
-      {!highlights && !scalars.length && <pre className="max-h-60 overflow-auto rounded-lg bg-black/30 p-3 font-mono text-[11px] text-muted">{JSON.stringify(d, null, 2).slice(0, 4000)}</pre>}
+      {!highlights && !scalars.length && <pre className="max-h-60 overflow-auto rounded-[3px] bg-black/30 p-3 font-mono text-[11px] text-muted">{JSON.stringify(d, null, 2).slice(0, 4000)}</pre>}
     </div>
   );
 }
@@ -54,24 +54,24 @@ export default function Calibration() {
 
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow="Calibration" title={<>How hard is each task, <span className="text-muted">really?</span></>}>
+      <PageHeader eyebrow="Calibration" subtitle="Real solvers attempt every task, so we can measure how hard it is and spot a model that only memorised it." title={<>How hard is each task, <span className="text-muted">really?</span></>}>
         Every valid task is attempted by a solver ladder (null and reference are controls; real solvers include a local LLM). Pass rates set difficulty, a Rasch (IRT) fit puts tasks and solvers on one scale, and variants test for memorisation.
       </PageHeader>
 
       {!d ? <Skeleton className="h-72" /> : (
-        <Card>
+        <Card data-tour="solver-ladder">
           <CardHeader icon={<Trophy size={16} />} title="Solver ladder" subtitle="pass rate per solver across all calibrated tasks" right={<Badge>{num(card.length)} solvers</Badge>} />
           <div className="grid gap-3 px-5 pb-5 md:grid-cols-2 xl:grid-cols-4">
             {card.length === 0 && <Empty title="No calibration attempts recorded" />}
             {[...card].sort((a, b) => (b.pass_rate ?? -1) - (a.pass_rate ?? -1)).map((s, i) => (
-              <motion.div key={s.solver} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="rounded-xl border border-line bg-white/[0.02] p-4">
+              <motion.div key={s.solver} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="rounded-[3px] border border-line bg-arc/[0.02] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate font-mono text-[13px] text-fg">{s.solver}</span>
                   {s.oracle ? <Badge tone="proof">oracle</Badge> : s.control ? <Badge>control</Badge> : <Badge tone="ember">solver</Badge>}
                 </div>
-                <div className="mt-3 text-[30px] font-semibold leading-none tnum" style={{ color: s.control ? "#9095ab" : colorAt(i) }}>{pct(s.pass_rate)}</div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                  <motion.div className="h-full rounded-full" style={{ background: s.control ? "#5d6279" : `linear-gradient(90deg, ${colorAt(i)}, #ffb36b)` }} initial={{ width: 0 }} animate={{ width: `${(s.pass_rate ?? 0) * 100}%` }} transition={{ duration: 0.9 }} />
+                <div className="mt-3 font-display text-[32px] font-extrabold leading-none tnum" style={{ color: s.control ? "#8aa3b5" : colorAt(i) }}>{pct(s.pass_rate)}</div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-arc/[0.06]">
+                  <motion.div className="h-full rounded-full" style={{ background: s.control ? "#2b5266" : `linear-gradient(90deg, ${colorAt(i)}, #ffd27a)` }} initial={{ width: 0 }} animate={{ width: `${(s.pass_rate ?? 0) * 100}%` }} transition={{ duration: 0.9 }} />
                 </div>
                 <div className="mt-2 text-[11.5px] text-dim">{num(s.passed)} / {num(s.attempts)} solved · {isNum(s.mean_duration_s) ? `${s.mean_duration_s.toFixed(1)} s avg` : "–"}</div>
               </motion.div>
@@ -92,7 +92,7 @@ export default function Calibration() {
                           {cats.map((k) => {
                             const cell = s.by?.[dim]?.[k];
                             return (
-                              <td key={k} className="rounded-md px-2 py-1.5 font-mono tnum text-fg" style={{ background: heat(cell?.rate) }}>
+                              <td key={k} className="rounded-[3px] px-2 py-1.5 font-mono tnum text-fg" style={{ background: heat(cell?.rate) }}>
                                 <Tip content={cell ? `${cell.passed}/${cell.attempts} solved` : "no attempts"}><span>{cell ? pct(cell.rate) : "–"}</span></Tip>
                               </td>
                             );
@@ -141,7 +141,7 @@ export default function Calibration() {
             {(rob?.computed ?? []).map((r) => {
               const gap = r.gap ?? null;
               return (
-                <div key={r.solver} className="rounded-xl border border-line p-3">
+                <div key={r.solver} className="rounded-[3px] border border-line p-3">
                   <div className="flex items-center justify-between gap-2 text-[12.5px]">
                     <span className="font-mono text-fg">{r.solver}{r.control ? <span className="ml-2 text-[11px] text-dim">(control)</span> : null}</span>
                     <span className={cn("font-mono text-[12px]", isNum(gap) && gap > 0.15 ? "text-warn" : "text-muted")}>gap {isNum(gap) ? `${gap > 0 ? "+" : ""}${(gap * 100).toFixed(1)} pts` : "–"}</span>
@@ -173,11 +173,11 @@ export default function Calibration() {
                   <span>mean <b className="font-mono text-fg">{num(ct.mean, 3)}</b></span>
                   <span>near threshold <b className="font-mono text-fg">{num(ct.near_threshold)}</b></span>
                 </div>
-                <Histogram bins={ct.histogram ?? []} height={120} color="#7dd3fc" xFormat={(v) => v.toFixed(2)} />
+                <Histogram bins={ct.histogram ?? []} height={120} color="#7fdcff" xFormat={(v) => v.toFixed(2)} />
                 <ul className="mt-3 space-y-1">
                   {topItems.map((it) => (
                     <li key={it.id}>
-                      <button type="button" onClick={() => navigate(`/task/${encodeURIComponent(it.id)}`)} className="flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-left text-[12px] hover:bg-white/[0.03]">
+                      <button type="button" onClick={() => navigate(`/task/${encodeURIComponent(it.id)}`)} className="flex w-full items-center gap-3 rounded-[3px] px-1.5 py-1 text-left text-[12px] hover:bg-arc/[0.03]">
                         <span className={cn("font-mono tnum", it.contaminated ? "text-bad" : "text-muted")}>{num(it.score, 3)}</span>
                         <span className="min-w-0 flex-1 truncate text-fg/90">{it.title ?? it.id}</span>
                         {it.nearest && <span className="truncate font-mono text-[10.5px] text-dim">{String((it.nearest as Dict).source ?? (it.nearest as Dict).id ?? "")}</span>}

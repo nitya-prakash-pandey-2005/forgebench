@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { sankey as d3sankey, sankeyLinkHorizontal, sankeyJustify } from "d3-sankey";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { arc as d3arc, pie as d3pie } from "d3-shape";
-import { cn, colorAt, isNum, num, pct, sum } from "../lib/format";
+import { cn, isNum, num, pct, sum } from "../lib/format";
 import { Empty, Tip } from "./ui";
 
 export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
@@ -20,10 +20,14 @@ export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, n
   return [ref, w];
 }
 
+/** FORGE OS chart palette: arc cyan, gold, pass green, violet, thruster orange, ... (dark-only, >= 3:1 on --bg). */
+export const HUD_PALETTE = ["#3be8ff", "#f5b83d", "#46f2a0", "#a78bfa", "#ff8a3d", "#7fdcff", "#ff4d57", "#bff6ff", "#ffd27a", "#5eead4"];
+export const colorAt = (i: number) => HUD_PALETTE[((i % HUD_PALETTE.length) + HUD_PALETTE.length) % HUD_PALETTE.length];
+
 // ------------------------------------------------------------------ Sankey
 export interface SNode { id: string; label?: string; kind?: string }
 export interface SLink { source: string; target: string; value: number }
-const KIND_COLOR: Record<string, string> = { source: "#ff9a5a", gate: "#5eead4", stage: "#a78bfa", sink: "#4ade80", rejected: "#fb7185", amplified: "#fbbf24" };
+const KIND_COLOR: Record<string, string> = { source: "#f5b83d", gate: "#3be8ff", stage: "#7fdcff", sink: "#46f2a0", rejected: "#ff4d57", amplified: "#ffd27a" };
 
 export function Sankey({ nodes, links, height = 300, onNode }: { nodes: SNode[]; links: SLink[]; height?: number; onNode?: (id: string) => void }) {
   const [ref, width] = useWidth<HTMLDivElement>();
@@ -56,8 +60,8 @@ export function Sankey({ nodes, links, height = 300, onNode }: { nodes: SNode[];
               const t = l.target as unknown as SNode & { x0: number };
               return (
                 <linearGradient key={i} id={`sk-${i}`} gradientUnits="userSpaceOnUse" x1={s.x1} x2={t.x0}>
-                  <stop offset="0" stopColor={KIND_COLOR[s.kind ?? "stage"] ?? "#a78bfa"} stopOpacity={0.55} />
-                  <stop offset="1" stopColor={KIND_COLOR[t.kind ?? "stage"] ?? "#a78bfa"} stopOpacity={0.55} />
+                  <stop offset="0" stopColor={KIND_COLOR[s.kind ?? "stage"] ?? "#7fdcff"} stopOpacity={0.5} />
+                  <stop offset="1" stopColor={KIND_COLOR[t.kind ?? "stage"] ?? "#7fdcff"} stopOpacity={0.5} />
                 </linearGradient>
               );
             })}
@@ -69,7 +73,7 @@ export function Sankey({ nodes, links, height = 300, onNode }: { nodes: SNode[];
                 d={sankeyLinkHorizontal()(l) ?? undefined}
                 stroke={`url(#sk-${i})`}
                 strokeWidth={Math.max(1.5, l.width ?? 1)}
-                strokeOpacity={0.7}
+                strokeOpacity={0.75}
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{ duration: 1.1, delay: 0.1 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
@@ -82,14 +86,14 @@ export function Sankey({ nodes, links, height = 300, onNode }: { nodes: SNode[];
           {layout.nodes.map((n) => {
             const x0 = n.x0 ?? 0, x1 = n.x1 ?? 0, y0 = n.y0 ?? 0, y1 = n.y1 ?? 0;
             const left = x0 < width / 2;
-            const c = KIND_COLOR[n.kind ?? "stage"] ?? "#a78bfa";
+            const c = KIND_COLOR[n.kind ?? "stage"] ?? "#7fdcff";
             return (
               <g key={n.id} className={onNode ? "cursor-pointer" : undefined} onClick={() => onNode?.(n.id)}>
-                <rect x={x0} y={y0} width={x1 - x0} height={Math.max(2, y1 - y0)} rx={3} fill={c} />
-                <rect x={x0 - 3} y={y0 - 3} width={x1 - x0 + 6} height={Math.max(2, y1 - y0) + 6} rx={5} fill={c} opacity={0.15} />
-                <text x={left ? x1 + 8 : x0 - 8} y={(y0 + y1) / 2} dy="0.35em" textAnchor={left ? "start" : "end"} className="fill-fg text-[11.5px] font-medium">
+                <rect x={x0} y={y0} width={x1 - x0} height={Math.max(2, y1 - y0)} fill={c} style={{ filter: `drop-shadow(0 0 6px ${c})` }} />
+                <rect x={x0 - 4} y={y0 - 4} width={x1 - x0 + 8} height={Math.max(2, y1 - y0) + 8} fill="none" stroke={c} strokeOpacity={0.35} strokeDasharray="3 3" />
+                <text x={left ? x1 + 10 : x0 - 10} y={(y0 + y1) / 2} dy="0.35em" textAnchor={left ? "start" : "end"} className="fill-fg font-hud text-[13px] font-semibold uppercase tracking-[0.06em]">
                   {truncate(n.label ?? n.id, 34)}
-                  <tspan className="fill-muted font-mono text-[11px]" dx={6}>{n.value ?? ""}</tspan>
+                  <tspan className="font-mono text-[12px] font-bold" fill={c} dx={7}>{n.value ?? ""}</tspan>
                 </text>
               </g>
             );
@@ -116,8 +120,8 @@ export function BarList({ data, color, max, onClick, format = (v) => num(v), emp
           <>
             <motion.span
               aria-hidden
-              className="absolute inset-y-0 left-0 rounded-md"
-              style={{ background: `linear-gradient(90deg, ${c}33, ${c}12)`, boxShadow: `inset 2px 0 0 ${c}` }}
+              className="absolute inset-y-0 left-0"
+              style={{ background: `linear-gradient(90deg, ${c}40, ${c}10)`, boxShadow: `inset 2px 0 0 ${c}, inset -1px 0 0 ${c}55` }}
               initial={{ width: 0 }}
               animate={{ width: `${Math.max(2, (v / m) * 100)}%` }}
               transition={{ duration: 0.8, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
@@ -129,11 +133,11 @@ export function BarList({ data, color, max, onClick, format = (v) => num(v), emp
         return (
           <li key={k}>
             {onClick ? (
-              <button type="button" onClick={() => onClick(k)} className="relative flex h-7 w-full items-center justify-between gap-3 overflow-hidden rounded-md text-left hover:bg-white/[0.03]">
+              <button type="button" onClick={() => onClick(k)} className="relative flex h-7 w-full items-center justify-between gap-3 overflow-hidden text-left hover:bg-[rgb(59_232_255/0.06)]">
                 {Inner}
               </button>
             ) : (
-              <div className="relative flex h-7 items-center justify-between gap-3 overflow-hidden rounded-md">{Inner}</div>
+              <div className="relative flex h-7 items-center justify-between gap-3 overflow-hidden">{Inner}</div>
             )}
           </li>
         );
@@ -143,7 +147,7 @@ export function BarList({ data, color, max, onClick, format = (v) => num(v), emp
 }
 
 // ------------------------------------------------------------------ Histogram
-export function Histogram({ bins, height = 140, color = "#ff7a45", xFormat = (v: number) => pct(v), highlightFrom }: {
+export function Histogram({ bins, height = 140, color = "#f5b83d", xFormat = (v: number) => pct(v), highlightFrom }: {
   bins: { lo: number; hi: number; count: number }[]; height?: number; color?: string; xFormat?: (v: number) => string; highlightFrom?: number;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
@@ -165,12 +169,11 @@ export function Histogram({ bins, height = 140, color = "#ff7a45", xFormat = (v:
               return (
                 <g key={i}>
                   <title>{`${xFormat(b.lo)}–${xFormat(b.hi)}: ${b.count}`}</title>
-                  <rect x={x(i)} y={pad.t} width={x.bandwidth()} height={height - pad.b - pad.t} fill="white" opacity={0.02} rx={3} />
+                  <rect x={x(i)} y={pad.t} width={x.bandwidth()} height={height - pad.b - pad.t} fill="#3be8ff" opacity={0.035} />
                   <motion.rect
                     x={x(i)}
                     width={x.bandwidth()}
-                    rx={3}
-                    fill={hot || highlightFrom === undefined ? color : "#5d6279"}
+                    fill={hot || highlightFrom === undefined ? color : "#2b5266"}
                     initial={{ y: height - pad.b, height: 0 }}
                     animate={{ y: y(b.count), height: Math.max(b.count ? 2 : 0, h) }}
                     transition={{ duration: 0.7, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
@@ -198,13 +201,14 @@ export function Donut({ data, size = 132, label, sub, colorFor }: { data: [strin
   const total = sum(rows.map((r) => r[1]));
   const arcs = useMemo(() => d3pie<[string, number]>().value((d) => d[1]).sort(null).padAngle(0.03)(rows), [JSON.stringify(rows)]); // eslint-disable-line react-hooks/exhaustive-deps
   const r = size / 2;
-  const a = d3arc<unknown>().innerRadius(r * 0.7).outerRadius(r).cornerRadius(3);
+  const a = d3arc<unknown>().innerRadius(r * 0.72).outerRadius(r - 2).cornerRadius(0);
   return (
     <div className="flex items-center gap-5">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} role="img" aria-label="Distribution">
           <g transform={`translate(${r},${r})`}>
-            {total === 0 && <circle r={r * 0.85} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth={r * 0.3} />}
+            {total === 0 && <circle r={r * 0.85} fill="none" stroke="rgb(59 232 255 / 0.08)" strokeWidth={r * 0.3} />}
+            <circle r={r * 0.62} fill="none" stroke="#3be8ff" strokeOpacity={0.3} strokeDasharray="1 3" />
             {arcs.map((d, i) => (
               <motion.path key={d.data[0]} d={a(d as never) ?? undefined} fill={colorFor ? colorFor(d.data[0], i) : colorAt(i)} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.06 }}>
                 <title>{`${d.data[0]}: ${d.data[1]}`}</title>
@@ -214,7 +218,7 @@ export function Donut({ data, size = 132, label, sub, colorFor }: { data: [strin
         </svg>
         <div className="absolute inset-0 grid place-items-center text-center">
           <div>
-            <div className="text-[18px] font-semibold tnum text-fg">{label ?? num(total)}</div>
+            <div className="font-display text-[20px] font-bold tnum text-fg">{label ?? num(total)}</div>
             {sub && <div className="text-[10.5px] uppercase tracking-wider text-dim">{sub}</div>}
           </div>
         </div>
@@ -224,7 +228,7 @@ export function Donut({ data, size = 132, label, sub, colorFor }: { data: [strin
         {rows.slice(0, 7).map(([k, v], i) => (
           <li key={k} className="flex items-center justify-between gap-3 text-[12px]">
             <span className="flex min-w-0 items-center gap-2 text-muted">
-              <span className="size-2 shrink-0 rounded-sm" style={{ background: colorFor ? colorFor(k, i) : colorAt(i) }} />
+              <span className="size-2 shrink-0 rotate-45" style={{ background: colorFor ? colorFor(k, i) : colorAt(i) }} />
               <span className="truncate">{k}</span>
             </span>
             <span className="font-mono tnum text-fg">{v}</span>
@@ -259,10 +263,10 @@ export function WrightMap({ items, persons, height = 260, onItem }: {
     <div ref={ref} className="w-full" style={{ height }}>
       {width > 0 && (
         <svg width={width} height={height} role="img" aria-label="Wright map: solver ability vs task difficulty on a shared logit scale">
-          <line x1={x(lo)} x2={x(hi)} y1={mid} y2={mid} stroke="rgb(255 255 255 / 0.15)" />
+          <line x1={x(lo)} x2={x(hi)} y1={mid} y2={mid} stroke="rgb(59 232 255 / 0.35)" />
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={x(t)} x2={x(t)} y1={mid - 4} y2={mid + 4} stroke="rgb(255 255 255 / 0.25)" />
+              <line x1={x(t)} x2={x(t)} y1={mid - 4} y2={mid + 4} stroke="rgb(59 232 255 / 0.45)" />
               <text x={x(t)} y={height - 6} textAnchor="middle" className="fill-dim font-mono text-[10px]">{t}</text>
             </g>
           ))}
@@ -275,7 +279,7 @@ export function WrightMap({ items, persons, height = 260, onItem }: {
             </g>
           ))}
           {placed.map((p) => (
-            <circle key={p.id} cx={p.cx} cy={p.cy} r={3.6} fill="#ff9a5a" fillOpacity={0.85} className={onItem ? "cursor-pointer hover:fill-white" : undefined} onClick={() => onItem?.(p.id)}>
+            <circle key={p.id} cx={p.cx} cy={p.cy} r={3.6} fill="#f5b83d" fillOpacity={0.9} className={onItem ? "cursor-pointer hover:fill-white" : undefined} onClick={() => onItem?.(p.id)}>
               <title>{`${p.title ?? p.id}\nb = ${p.b.toFixed(2)}`}</title>
             </circle>
           ))}
@@ -289,9 +293,9 @@ export function WrightMap({ items, persons, height = 260, onItem }: {
 export function Stat({ label, value, sub, accent, hint, className }: { label: ReactNode; value: ReactNode; sub?: ReactNode; accent?: string; hint?: ReactNode; className?: string }) {
   const body = (
     <div className={cn("card group overflow-hidden px-4 py-3.5", className)}>
-      <div aria-hidden className="pointer-events-none absolute -top-12 -right-10 size-32 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-50" style={{ background: accent ?? "#ff7a45" }} />
-      <div className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted">{label}</div>
-      <div className="mt-1.5 text-[26px] font-semibold leading-none tracking-tight text-fg">{value}</div>
+      <div aria-hidden className="pointer-events-none absolute -top-12 -right-10 size-32 rounded-full opacity-25 blur-2xl transition-opacity group-hover:opacity-45" style={{ background: accent ?? "#3be8ff" }} />
+      <div className="hud-label flex items-center gap-2 text-muted"><span aria-hidden className="size-1.5 rotate-45" style={{ background: accent ?? "#3be8ff", boxShadow: `0 0 8px ${accent ?? "#3be8ff"}` }} />{label}</div>
+      <div className="mt-2 font-display text-[28px] font-bold leading-none tracking-tight text-fg">{value}</div>
       {sub && <div className="mt-2 text-[12px] text-muted">{sub}</div>}
     </div>
   );

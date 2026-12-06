@@ -1,10 +1,18 @@
-# ForgeBench
+<p align="center"><img src="docs/img/banner.svg" alt="ForgeBench: proof-carrying coding task factory" width="100%"></p>
+
+<h1 align="center"><img src="docs/img/logo.svg" alt="" width="40" align="top"> ForgeBench</h1>
 
 **A proof-carrying coding task factory: point it at a codebase and get realistic coding tasks (requirements, reference solution, hidden tests), each exported only with proof that its tests are right, strong and reproducible.**
 
 Innodata AI Hackathon 2026 · Track 01 "Coding Task Factory" · MIT licence · runs offline on a laptop, no API key needed
 
-![Task detail: the flagship "add discount codes" task with its proof gate](dashboard/screenshots/03-task-detail.png)
+| | |
+|---|---|
+| **Live demo** | LIVE_DEMO_URL (read-only dashboard over the sample runs; live forging needs a local install) |
+| **Demo video** | DEMO_VIDEO_URL (3.5 min, narrated) · local copy: [`submission/ForgeBench_Demo.mp4`](submission/ForgeBench_Demo.mp4) |
+| **Pitch deck** | PITCH_DECK_URL · [`submission/ForgeBench_Idea_Submission.pdf`](submission/ForgeBench_Idea_Submission.pdf) (official template, 11 slides) · [`submission/ForgeBench_Pitch.pdf`](submission/ForgeBench_Pitch.pdf) (FORGE OS deck) |
+
+![FORGE OS overview: 243 tasks, every one proven](dashboard/screenshots/01-overview.png)
 
 ---
 
@@ -33,7 +41,19 @@ python -m forgebench verify-repro --profile demo    # runs twice: same seed -> b
 python -m forgebench dashboard --runs submission/sample_run
 ```
 
-Then open <http://127.0.0.1:8765> to browse the three prebuilt runs (`full`, `llm`, `demo`).
+Then open <http://127.0.0.1:8765> to browse the prebuilt runs (`full`, `llm`, `demo`, `codebase`). Add `/?tour=1` for the narrated guided tour, or press `j` to ask the copilot (`Ctrl K` opens the command palette).
+
+**Rebuild or develop the dashboard UI** (Node 20+; the built bundle in `dashboard/web/dist` is what the command above serves):
+
+```bash
+cd dashboard/web
+npm ci
+npm run build        # production bundle -> dashboard/web/dist
+npm run dev          # hot-reload UI on http://127.0.0.1:5174, proxied to the API on 8765
+npm run typecheck && npm test
+```
+
+**Deploy the read-only dashboard to Vercel:** import this repository in Vercel (or run `npx vercel` from the repo root). [`vercel.json`](vercel.json) builds the UI and serves the API from [`api/index.py`](api/index.py) over `submission/sample_run`. Live Forge, Proof Replay and Task Studio run code, so they are enabled on localhost only.
 
 `--strict` makes the run fail instead of using any built-in fallback component; all 18 components were real in every sample run (`run_manifest.json` -> `fallbacks_used: []`).
 
@@ -58,6 +78,17 @@ The organisers' own example, done on **ShopCart**, a bundled multi-module order 
 
 See it yourself: `python -m forgebench inspect submission/sample_run/full --task synthetic-205744451e`, or the dashboard task page (screenshot above).
 
+## Real open-source codebases
+
+Point ForgeBench at any local Python project with `--repo PATH` (injected, verified bugs) and `--git-repo PATH` (real bug-fix commits mined from history). The `codebase` sample run did this on two projects it had never seen, **toolz** (BSD-3) and **more-itertools** (MIT), at pinned commits:
+
+- **10/10 tasks proven**, 0 rejected: 5 mined from real fix commits (e.g. toolz #603 `partition_all`, #635 `interpose`, more-itertools #1308 `bucket`) and 5 injected bugs.
+- Each project's own test suite becomes the regression check: 5,388 PASS_TO_PASS tests, mean mutation score 0.93.
+- Every task records the source URL, commit, licence file, and any quarantined tests (flaky, slow, or failing on the clean repo) with the reason.
+- Repeatable on real code too: two runs with the same seed gave a byte-identical `tasks.jsonl` (`f5f11b52...`).
+
+Command, commits and numbers: [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md#codebase---real-open-source-codebases-6-dec-2026). Attribution: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 ## Headline numbers (measured 4 Dec 2026)
 
 Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md) and the run folders next to it.
@@ -78,7 +109,7 @@ Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_r
 | Determinism | seed 7, SHA-256 `159474b0...a5d230` | LLM answers replay from cache | same seed -> identical bytes; seed 8 -> different |
 | Wall time | ~19 min | ~43 min (LLM on CPU) | **50.9 s** |
 
-Engineering: 224 tests passed, 1 skipped (Docker daemon not running), `python -m pytest -q`.
+Engineering: 277 tests passed, 2 skipped (Docker image not pulled locally), `python -m pytest -q`.
 
 ## Pipeline
 
@@ -126,14 +157,44 @@ The problem statement asks for evidence that challenges are "different, reliable
 
 Real-model calibration (`llm/`): `qwen2.5:7b` solves 8 / 8 bug-fix tasks but only 4 / 8 implement-from-spec tasks; Rasch ability +1.10 vs heuristic -2.59; on 8 original / renamed-variant pairs its result is identical every time (gap +0.00, 95 % CI +0.00..+0.00), so this probe found no sign of surface-form memorisation on these tasks.
 
-## Screenshots
+## FORGE OS: the dashboard
+
+A sci-fi mission-control UI (React 19, Vite, Tailwind 4, anime.js) over the FastAPI backend in [`dashboard/`](dashboard/). Every number on screen links to the run files it came from.
+
+| Screen | What you can do |
+|---|---|
+| **Overview** `/` | the track's three requirements, each answered with live numbers; determinism SHA; one-click certificate re-check |
+| **Live Forge** `/forge` | press FORGE: a real pipeline run streams in stage by stage (server-sent events); tasks appear as they pass or fail the proof gate |
+| **Task detail + Proof Replay** `/task/:id` | prompt, Given/When/Then criteria mapped to hidden tests, the reference diff, gate checks, and **Replay proof live**: hashes and hidden tests re-run from scratch while you watch |
+| **Task Studio** `/studio` | mint one task on demand from a recipe, or **bring your own codebase** (any local Python repo) and watch it pass the gate |
+| **Families** `/families` | every task's surface / structural / semantic variants and their distance from the parent |
+| **Calibration** `/calibration` | solver ladder, pass@k, IRT difficulty, memorisation probe (`llm` run: local `qwen2.5:7b`) |
+| **Evidence** `/evidence` | Different / Reliable / Repeatable, with controls and contamination screen |
+| **Dataset Builder** `/builder` | filter by kind, language, tier, difficulty, mutation score; export `tasks.jsonl`, SWE-bench or Hugging Face zip with a SHA-256 manifest |
+| **Review queue** `/review` | risk-ranked expert queue (`j` / `k`, `a` accept, `f` needs fix, `r` reject); decisions saved to the run |
+| **Galaxy** `/galaxy` | every task as a star, clustered by family |
+| **Ask FORGE (JARVIS copilot)** `j` or the Ask FORGE button | plain-English questions answered from the run's own files, every task cited; offline, no model needed; 10-step narrated tour at `/?tour=1` |
 
 | | |
 |---|---|
-| ![Overview](dashboard/screenshots/01-overview.png) Overview: funnel and headline numbers | ![Explorer](dashboard/screenshots/02-explorer.png) Task explorer |
-| ![Task detail](dashboard/screenshots/03-task-detail.png) Flagship task: ACs mapped to tests, proof gate | ![Families](dashboard/screenshots/04-families.png) Variant families by tier |
-| ![Calibration](dashboard/screenshots/05-calibration.png) Calibration with `qwen2.5:7b` (llm run) | ![Evidence](dashboard/screenshots/06-evidence.png) Evidence: Different / Reliable / Repeatable |
-| ![Review](dashboard/screenshots/07-review.png) Expert review queue | ![Galaxy](dashboard/screenshots/08-galaxy.png) Task galaxy |
+| ![Overview](dashboard/screenshots/01-overview.png) **Overview**: requirement-by-requirement answers | ![Live Forge](dashboard/screenshots/09-forge.png) **Live Forge**: a real run streaming in |
+| ![Task detail](dashboard/screenshots/03-task-detail.png) **Flagship task**: ACs mapped to tests, proof gate | ![Proof replay](dashboard/screenshots/10-proof-replay.png) **Proof Replay**: the certificate re-checked live |
+| ![Copilot](dashboard/screenshots/13-copilot.png) **Ask FORGE**: grounded answers with cited tasks | ![Studio](dashboard/screenshots/11-studio.png) **Task Studio**: bring your own codebase |
+| ![Builder](dashboard/screenshots/12-builder.png) **Dataset Builder**: slice and export | ![Families](dashboard/screenshots/04-families.png) **Variant families** by tier |
+| ![Calibration](dashboard/screenshots/05-calibration.png) **Calibration** with `qwen2.5:7b` | ![Evidence](dashboard/screenshots/06-evidence.png) **Evidence**: Different / Reliable / Repeatable |
+| ![Review](dashboard/screenshots/07-review.png) **Expert review queue** | ![Galaxy](dashboard/screenshots/08-galaxy.png) **Task galaxy** |
+
+### Wireframes and architecture
+
+![Six key screens, schematic](docs/img/wireframes-1.png)
+
+![More screens, schematic](docs/img/wireframes-2.png)
+
+![Process flow and use case](docs/img/process-flow.png)
+
+![Proof gate sequence](docs/img/sequence-gate.png)
+
+![Architecture](docs/img/architecture.png)
 
 ## Output formats
 
@@ -164,7 +225,7 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 | `forgebench/` | the factory: `generators/`, `sandbox/`, `validate/`, `variation/`, `calibrate/`, `report/`, `pipeline.py`, `cli.py` |
 | `configs/` | run profiles `demo.json`, `full.json`, `llm.json` |
 | `dashboard/` | FastAPI backend + prebuilt web front-end; `screenshots/` |
-| `tests/` | 224 passing tests |
+| `tests/` | 277 passing tests |
 | `submission/` | pitch deck (`ForgeBench_Pitch.pptx`), scripts, form answers, finale Q&A, `sample_run/` with the three measured runs |
 | `docs/` | architecture, metrics, judging map |
 | `research/` | problem evidence, prior art, sponsor context, sources |

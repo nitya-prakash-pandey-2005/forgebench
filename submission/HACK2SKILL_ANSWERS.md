@@ -15,8 +15,10 @@ Point it at a codebase and get realistic coding tasks with requirements, a refer
 ## Links
 
 - GitHub repository: `https://github.com/nitya-prakash-pandey-2005/forgebench`
-- Demo video: `<your video URL>`
-- Pitch deck: `submission/ForgeBench_Pitch.pptx` in the repository
+- Live demo (read-only dashboard): `<Vercel URL>`
+- Demo video: `<your video URL>` (file: `submission/ForgeBench_Demo.mp4`)
+- Idea submission deck (official template, 11 slides): `submission/ForgeBench_Idea_Submission.pdf`
+- Pitch deck: `submission/ForgeBench_Pitch.pdf` in the repository
 
 ---
 

@@ -37,6 +37,9 @@ from ..io import stable_task_id
 from ..models import FileBlob, Language, Origin, Task, TaskKind, TestSpec
 from .repo_utils import (
     DEFAULT_MAX_FILE_BYTES,
+    LICENSE_FILE_NAMES,
+    git_provenance,
+    add_pythonpath_ini,
     IGNORE_DIRS,
     MANIFEST_NAME,
     GitCommit,
@@ -200,7 +203,15 @@ class GitMinerGenerator:
         """Up to ``n`` mined tasks. Order: oldest fix first, shuffled by ``seed`` (``seed=0`` keeps history order)."""
         if n <= 0:
             return []
-        tasks = list(self.mine_all())
+        if self.repo_paths is not None and self._cache is None:
+            # outside repositories: mine newest fixes first and stop once each repo gave its share (their
+            # histories can hold dozens of candidates, each costing two full-suite runs)
+            share = -(-n // max(1, len(self.repo_paths))) + 1
+            tasks = []
+            for path in self.repo_paths:
+                tasks += self.mine(path, limit=share)
+        else:
+            tasks = list(self.mine_all())
         if seed:
             random.Random(seed).shuffle(tasks)
         out = []
@@ -252,17 +263,24 @@ class GitMinerGenerator:
             found.append((commit, changes))
         return found
 
-    def mine(self, path: Union[str, Path], *, name: Optional[str] = None, bundled: bool = False) -> List[Task]:
+    def mine(self, path: Union[str, Path], *, name: Optional[str] = None, bundled: bool = False,
+             limit: Optional[int] = None) -> List[Task]:
+        """Tasks from one repository, oldest fix first; with ``limit``, the newest ``limit`` working fixes."""
         repo = GitRepo(path)
         if not GitRepo.available() or not repo.is_repo():
             raise RepoError(f"not a git repository: {path}")
         repo_name = name or Path(path).resolve().name
         tasks = []
-        for commit, changes in self.candidates(repo):
+        cands = self.candidates(repo)
+        if limit is not None:
+            cands = list(reversed(cands))
+        for commit, changes in cands:
+            if limit is not None and len(tasks) >= limit:
+                break
             task = self._task(repo, repo_name, commit, changes, bundled)
             if task is not None:
                 tasks.append(task)
-        return tasks
+        return tasks if limit is None else list(reversed(tasks))
 
     # ---------------------------------------------------------------- per commit
     def _task(self, repo: GitRepo, repo_name: str, commit: GitCommit, changes: List[Tuple[str, str]],
@@ -279,6 +297,8 @@ class GitMinerGenerator:
                 hidden[p] = after[p]
         reference = {p: after[p] for p in src}
         pythonpath = detect_pythonpath(after)
+        if not bundled:
+            before, after = add_pythonpath_ini(before, pythonpath), add_pythonpath_ini(after, pythonpath)
         original, fixed = run_variants(before, [Variant("original", write=dict(hidden)),
                                                 Variant("reference", write={**hidden, **reference})],
                                        sys_path=pythonpath, variant_timeout_s=self.variant_timeout_s)
@@ -286,7 +306,13 @@ class GitMinerGenerator:
         f2p = sorted(t for t, o in original.outcomes.items()
                      if in_changed(t) and o in ("failed", "error") and fixed.outcomes.get(t) == "passed")
         p2p = sorted(t for t, o in original.outcomes.items() if o == "passed" and fixed.outcomes.get(t) == "passed")
-        broken = sorted(t for t, o in fixed.outcomes.items() if o != "passed" and o not in ("skipped",))
+        failing = sorted(t for t, o in fixed.outcomes.items() if o != "passed" and o not in ("skipped",))
+        # a test outside the commit's test files that fails before AND after the fix is a pre-existing
+        # (usually environment) failure, not something the fix broke: quarantine it with its reason
+        quarantined = {} if bundled else {
+            t: "fails before and after the fix: " + ((fixed.messages.get(t) or "").strip().splitlines() or [""])[0][:120]
+            for t in failing if not in_changed(t) and original.outcomes.get(t) in ("failed", "error")}
+        broken = [t for t in failing if t not in quarantined]
         if not f2p:
             self.rejected.append({"commit": commit.sha[:12], "subject": commit.subject,
                                   "reason": "no test fails before and passes after the fix"})
@@ -313,7 +339,7 @@ class GitMinerGenerator:
             workspace=[FileBlob(p, t) for p, t in sorted(before.items())],
             reference_solution=[FileBlob(p, t) for p, t in sorted(reference.items())],
             tests=TestSpec(framework="pytest", files=[FileBlob(p, t) for p, t in sorted(hidden.items())],
-                           command=pytest_command(after, pythonpath), timeout_s=120),
+                           command=pytest_command(after, pythonpath) + _deselect(quarantined), timeout_s=120),
             tags=["mined", domain, f"repo:{repo_name}", "kind:bug_fix", "repo-level"],
             source={
                 "generator": GENERATOR_NAME,
@@ -324,6 +350,7 @@ class GitMinerGenerator:
                 "path": src[0],
                 "license": license_id or "unknown",
                 "bundled": bundled,
+                **({} if bundled else _outside_source(repo, after, quarantined)),
             },
             metadata={
                 "fail_to_pass": f2p,
@@ -336,6 +363,7 @@ class GitMinerGenerator:
                            "changed_source": src},
                 "difficulty_knobs": {"fail_to_pass": len(f2p), "files_touched": len(src),
                                      "lines_added": len(added)},
+                **({"quarantined_tests": dict(sorted(quarantined.items()))} if quarantined else {}),
             },
         )
         task.task_id = stable_task_id(task)
@@ -343,6 +371,27 @@ class GitMinerGenerator:
 
 
 _PREFIX = re.compile(r"^\s*((fix(e[sd])?|bug(fix)?|hot-?fix)\b\s*[:(\-]?\s*|\[(fix|bug)\]\s*)", re.I)
+
+
+def _deselect(quarantined: Dict[str, str]) -> List[str]:
+    out: List[str] = []
+    for tid in sorted(quarantined):
+        out += ["--deselect", tid]
+    return out
+
+
+def _outside_source(repo: GitRepo, after: Dict[str, str], quarantined: Dict[str, str]) -> Dict[str, Any]:
+    """Provenance extras for a task mined from an outside repository (URL, licence file, quarantine count)."""
+    out: Dict[str, Any] = {}
+    _sha, remote = git_provenance(repo.path)
+    if remote:
+        out["url"] = remote
+    lic = next((n for n in LICENSE_FILE_NAMES if n in after), None)
+    if lic:
+        out["license_file"] = lic
+    if quarantined:
+        out["quarantined_tests"] = len(quarantined)
+    return out
 
 
 def clean_subject(subject: str) -> str:

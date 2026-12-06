@@ -295,6 +295,20 @@ class Pipeline:
         self.errors.append(msg)
         log.error(msg)
 
+    def _task_event(self, task: Task, stage: str, **data: Any) -> None:
+        """Per-task ``task`` event for live views (only built when a listener is attached)."""
+        if self.on_event is None:
+            return
+        event = dict(type="task", stage=stage, task_id=task.task_id, title=task.title,
+                     kind=getattr(task.kind, "value", task.kind),
+                     language=getattr(task.language, "value", task.language),
+                     origin=getattr(task.origin, "value", task.origin), parent_id=task.parent_id,
+                     generator=task.source.get("generator"), **data)
+        try:
+            self.on_event(event)
+        except Exception as exc:  # noqa: BLE001 - a UI bug must never kill a run
+            log.debug("event listener failed: %s", exc)
+
     def _reject(self, task: Task, stage: str, reasons: Sequence[str]) -> None:
         self.rejected.append({
             "task_id": task.task_id, "stage": stage, "kind": getattr(task.kind, "value", task.kind),
@@ -304,12 +318,15 @@ class Pipeline:
         })
 
     def _parallel(self, fn: Callable[[T], R], items: Sequence[T], stage: str,
-                  ok: Optional[Callable[[R], bool]] = None) -> List[Optional[R]]:
+                  ok: Optional[Callable[[R], bool]] = None,
+                  on_item: Optional[Callable[[T, Optional[R]], None]] = None) -> List[Optional[R]]:
         """Run ``fn`` over ``items`` with a thread pool, preserving input order.
 
         ``fn`` is expected to handle its own errors; anything that still escapes is
         logged and yields ``None`` for that item. Emits ``progress`` events (about
-        10 per second) so a terminal UI can animate.
+        10 per second) so a terminal UI can animate. ``on_item(item, result)`` is
+        called from this (the calling) thread as each item finishes, only when an
+        event listener is attached.
         """
         total = len(items)
         results: List[Optional[R]] = [None] * total
@@ -339,6 +356,11 @@ class Pipeline:
                             good += 1 if ok(results[i]) else 0  # type: ignore[arg-type]
                         except Exception:  # noqa: BLE001
                             pass
+                    if on_item is not None and self.on_event is not None:
+                        try:
+                            on_item(items[i], results[i])
+                        except Exception as exc:  # noqa: BLE001 - a progress hook never breaks a run
+                            log.debug("[%s] on_item hook failed: %s", stage, exc)
                     if done % step == 0 or done == total:
                         log.info("[%s] %d/%d ok=%d (%.1fs)", stage, done, total, good, time.perf_counter() - start)
                 self.emit("progress", stage=stage, done=done, total=total, ok=good,
@@ -490,6 +512,8 @@ class Pipeline:
         if len(tasks) < target:
             log.warning("[generate] only %d/%d tasks available from %s", len(tasks), target, [n for n, _ in gens])
         self.stages["generate"] = stats
+        for task in tasks:
+            self._task_event(task, "generate")
         return tasks
 
     @property
@@ -556,7 +580,21 @@ class Pipeline:
         """Validate tasks in parallel. Returns ``(valid_tasks, all_reports)``; invalid ones go to ``rejected``."""
         t0 = time.perf_counter()
         one = self._validate_one_variant if stage == "validate_variants" else self._validate_one
-        results = self._parallel(one, list(tasks), stage, ok=lambda r: bool(r.valid))
+
+        def proved(task: Task, report: Optional[ValidationReport]) -> None:
+            if report is None:
+                self._task_event(task, stage, valid=False, reasons=["validation did not complete"])
+                return
+            f2p, p2p = _measured_lists(report)
+            cert = (report.details or {}).get("certificate")
+            self._task_event(task, stage, valid=bool(report.valid), reasons=list(report.reasons or [])[:6],
+                             mutation_score=mutation_of(report), mutants_killed=report.mutants_killed,
+                             mutants_total=report.mutants_total, flaky=bool(report.flaky),
+                             fail_to_pass=len(f2p) if f2p is not None else None,
+                             pass_to_pass=len(p2p) if p2p is not None else None,
+                             certificate_sha256=cert.get("certificate_sha256") if isinstance(cert, dict) else None)
+
+        results = self._parallel(one, list(tasks), stage, ok=lambda r: bool(r.valid), on_item=proved)
         valid: List[Task] = []
         reports: List[ValidationReport] = []
         reasons: Counter = Counter()
@@ -667,8 +705,14 @@ class Pipeline:
                 rec["_task"], rec["_report"] = new_task, new_report
             return rec
 
-        results = self._parallel(one, candidates, "amplify", ok=lambda r: r.get("status") == "hardened") \
-            if candidates else []
+        def amplified(task: Task, rec: Optional[Dict[str, Any]]) -> None:
+            rec = rec or {}
+            self._task_event(task, "amplify", status=rec.get("status") or "failed", before=rec.get("before"),
+                             after=rec.get("after"), added_tests=rec.get("added_tests"),
+                             new_task_id=rec.get("new_task_id"), reason=rec.get("reason"))
+
+        results = self._parallel(one, candidates, "amplify", ok=lambda r: r.get("status") == "hardened",
+                                 on_item=amplified) if candidates else []
         replace: Dict[str, Tuple[Task, ValidationReport]] = {}
         gains: List[float] = []
         for task, rec in zip(candidates, results):
@@ -773,6 +817,8 @@ class Pipeline:
                               or child.metadata.get("variator") or "unknown")] += 1
                 tiers[tier_of(child) or "untiered"] += 1
                 out.append(child)
+                self._task_event(child, "vary", variator=str(var.get("variator") or child.source.get("variator")
+                                                             or "unknown"), tier=tier_of(child))
         stats.update(variants=len(out), by_variator=dict(sorted(variators.items())), by_tier=dict(sorted(tiers.items())),
                      duration_s=round(time.perf_counter() - t0, 3))
         self.stages["vary"] = stats
@@ -846,7 +892,19 @@ class Pipeline:
         self.llm_task_ids = self._llm_selection(tasks)
         llm_ids = set(self.llm_task_ids)
         items = [(t, t.task_id in llm_ids) for t in tasks]
-        results = self._parallel(self._calibrate_one, items, "calibrate", ok=lambda r: r[0] is not None)
+        def calibrated(item: Tuple[Task, bool], pair: Optional[Tuple[Optional[CalibrationResult], Optional[str]]]) -> None:
+            result, err = pair if pair is not None else (None, "calibration did not complete")
+            if result is None:
+                self._task_event(item[0], "calibrate", ok=False, error=err)
+                return
+            problems = self._control_violations(result)
+            self._task_event(item[0], "calibrate", ok=not problems, problems=problems,
+                             difficulty=getattr(result.difficulty, "value", result.difficulty),
+                             pass_rate=result.pass_rate, contaminated=bool(result.contaminated),
+                             solvers={str(a.solver): bool(a.passed) for a in result.attempts})
+
+        results = self._parallel(self._calibrate_one, items, "calibrate", ok=lambda r: r[0] is not None,
+                                 on_item=calibrated)
         kept: List[Task] = []
         calibrations: List[CalibrationResult] = []
         failures = contaminated = violations = 0
@@ -1149,7 +1207,8 @@ class Pipeline:
                 root_logger.removeHandler(handler)
                 handler.close()
                 self.emit("run_end", status=status, out_dir=str(out), counts=dict(counts),
-                          duration_s=round(time.perf_counter() - t0, 3))
+                          duration_s=round(time.perf_counter() - t0, 3),
+                          tasks_sha256=((self.manifest or {}).get("determinism") or {}).get("tasks_sha256"))
         return out
 
     def _write_evidence(self, out: Path) -> None:

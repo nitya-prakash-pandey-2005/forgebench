@@ -34,6 +34,8 @@ ws.addEventListener("message", (ev) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await send("Page.enable");
 await send("Runtime.enable");
+// skip the FORGE OS boot sequence (once-per-session overlay) so captures show the dashboard itself
+await send("Page.addScriptToEvaluateOnNewDocument", { source: "try { sessionStorage.setItem('fb.boot.v1', '1') } catch {}" });
 for (const spec of specs) {
   const m = spec.match(/^([^=]+)=([^@#!]+)(?:@(\d+))?(?:#(\d+))?(?:!(.*))?$/);
   if (!m) { console.error("bad spec", spec); continue; }

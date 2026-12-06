@@ -146,8 +146,10 @@ def _read_json(path: Path) -> Dict[str, Any]:
         return {}
 
 
-def _run_pipeline(cfg: PipelineConfig, st: Style, verbose: bool = False, quiet: bool = False):
+def _run_pipeline(cfg: PipelineConfig, st: Style, verbose: bool = False, quiet: bool = False,
+                  progress_jsonl: Optional[str] = None):
     from .pipeline import Pipeline
+    from .progress import JsonlProgress, tee
 
     if verbose:
         h = logging.StreamHandler(sys.stderr)
@@ -155,8 +157,13 @@ def _run_pipeline(cfg: PipelineConfig, st: Style, verbose: bool = False, quiet: 
         logging.getLogger("forgebench").addHandler(h)
         logging.getLogger("forgebench").setLevel(logging.INFO)
     renderer = None if quiet else LiveRenderer(st, verbose=verbose)
-    pipe = Pipeline(cfg, on_event=renderer)
-    out = pipe.run()
+    progress = JsonlProgress(progress_jsonl) if progress_jsonl else None
+    pipe = Pipeline(cfg, on_event=tee(renderer, progress))
+    try:
+        out = pipe.run()
+    finally:
+        if progress is not None:
+            progress.close()
     return pipe, out
 
 
@@ -169,7 +176,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         _banner(st, cfg)
     t0 = time.perf_counter()
     try:
-        pipe, out = _run_pipeline(cfg, st, verbose=args.verbose, quiet=args.quiet or args.json)
+        pipe, out = _run_pipeline(cfg, st, verbose=args.verbose, quiet=args.quiet or args.json,
+                                  progress_jsonl=getattr(args, "progress_jsonl", None))
     except KeyboardInterrupt:
         st.write()
         st.write(st("  interrupted - partial results and run_manifest.json are in " + str(cfg.out_dir), "byellow"))
@@ -796,6 +804,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--quiet", action="store_true", help="no live output")
     p.add_argument("--verbose", action="store_true", help="stream the pipeline log instead of the live view")
     p.add_argument("--json", action="store_true", help="print a JSON result instead of the certificate box")
+    p.add_argument("--progress-jsonl", dest="progress_jsonl", metavar="PATH",
+                   help="also append every pipeline event (stages, per-task proof results) to this JSON Lines file")
     p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("verify-repro", parents=[common], help="run twice with the same seed and compare tasks.jsonl SHA-256")

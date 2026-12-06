@@ -4,7 +4,8 @@ import { MotionConfig } from "motion/react";
 import { Tooltip } from "radix-ui";
 import { Toaster } from "sonner";
 import { Shell } from "./components/Shell";
-import { Empty, ErrorBox, Skeleton } from "./components/ui";
+import { Empty, ErrorBox } from "./components/ui";
+import { ArcReactor, DecodeText } from "./components/hud";
 import { match, navigate, useLocation } from "./lib/router";
 import { useRunQuery } from "./lib/queries";
 import type { Overview as OV } from "./lib/api";
@@ -18,6 +19,11 @@ const Calibration = lazy(() => import("./pages/Calibration"));
 const Evidence = lazy(() => import("./pages/Evidence"));
 const Review = lazy(() => import("./pages/Review"));
 const Galaxy = lazy(() => import("./pages/Galaxy"));
+const Forge = lazy(() => import("./pages/Forge"));
+const Studio = lazy(() => import("./pages/Studio"));
+const ProofReplayRoute = lazy(() => import("./components/live/ProofReplayRoute"));
+const Builder = lazy(() => import("./pages/Builder"));
+const JarvisOverlay = lazy(() => import("./components/jarvis"));
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 
@@ -36,10 +42,11 @@ class Boundary extends Component<{ children: ReactNode; resetKey: string }, { er
 
 function PageFallback() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-10 w-80" />
-      <div className="grid grid-cols-4 gap-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}</div>
-      <Skeleton className="h-80" />
+    <div role="status" aria-live="polite" className="grid min-h-[60vh] place-items-center">
+      <div className="flex flex-col items-center gap-5">
+        <ArcReactor size={140} label="loading" />
+        <DecodeText text="CALIBRATING FORGE SYSTEMS" className="font-hud text-sm tracking-[0.3em] text-arc" />
+      </div>
     </div>
   );
 }
@@ -73,6 +80,10 @@ function Routes() {
   else if (path === "/evidence") page = <Evidence />;
   else if (path === "/review") page = <Review />;
   else if (path === "/galaxy") page = <Galaxy />;
+  else if (path === "/forge") page = <Forge />;
+  else if (path === "/studio") page = <Studio />;
+  else if ((m = match("/proof/:id", path))) page = <ProofReplayRoute id={m.id} />;
+  else if (path === "/builder") page = <Builder />;
   else page = <Empty title="Page not found" hint={path} />;
   return (
     <Boundary resetKey={path + run}>
@@ -90,6 +101,7 @@ export function App() {
             <Shell>
               <Routes />
             </Shell>
+            <Suspense fallback={null}><JarvisOverlay /></Suspense>
           </RunProvider>
           <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#10131d", border: "1px solid rgb(255 255 255 / 0.1)", color: "#eceef6" } }} />
         </Tooltip.Provider>

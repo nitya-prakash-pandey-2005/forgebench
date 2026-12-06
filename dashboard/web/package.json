@@ -13,11 +13,13 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "check": "npm run typecheck && npm run test && npm run build",
-    "screenshots": "node scripts/screenshots.mjs http://127.0.0.1:8765 ../screenshots 01-overview=/@1750#4000 02-explorer=/tasks@1000#3000 03-task-detail=/flagship@2000#5500 04-families=/families@1000#4000 05-calibration=/calibration@1900#4000 06-evidence=/evidence@1900#4000 07-review=/review@1100#4000 08-galaxy=/galaxy@1000#9000"
+    "screenshots": "node scripts/screenshots.mjs http://127.0.0.1:8765 ../screenshots 01-overview=/?run=full@1750#4000 02-explorer=/tasks?run=full@1000#3000 03-task-detail=/flagship?run=full@2000#5500 04-families=/families?run=full@1000#4000 05-calibration=/calibration?run=llm@1900#4000 06-evidence=/evidence?run=full@1900#4000 07-review=/review?run=full@1100#4000 08-galaxy=/galaxy?run=full@1000#14000 11-studio=/studio?run=full@1200#4000 12-builder=/builder?run=full@1200#4500"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/sora": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",
@@ -25,6 +27,7 @@
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "3.14.28",
     "@xyflow/react": "12.12.1",
+    "animejs": "4.5.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",

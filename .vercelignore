@@ -1,0 +1,6 @@
+out/
+.venv/
+dashboard/web/node_modules/
+submission/deck/
+submission/*.pptx
+*.mp4

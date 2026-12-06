@@ -130,8 +130,11 @@ def _sort_key(field: str):
     return key
 
 
-def create_app(runs_root: str = "out/runs") -> FastAPI:
-    """Build the dashboard app for the run folders under ``runs_root`` (or one run folder)."""
+def create_app(runs_root: str = "out/runs", live_root: Optional[str] = None) -> FastAPI:
+    """Build the dashboard app for the run folders under ``runs_root`` (or one run folder).
+
+    ``live_root``: folder where the live forge writes ``live-*`` runs (``None`` = live forge off).
+    """
     store = RunStore(runs_root)
     app = FastAPI(title="ForgeBench dashboard", version=__version__,
                   description="Proof-carrying coding task factory: run explorer API")
@@ -332,6 +335,19 @@ def create_app(runs_root: str = "out/runs") -> FastAPI:
                 lines.append({"ts": None, "level": None, "logger": None, "msg": ln})
         return {"lines": lines, "size": size, "available": True}
 
+    # ------------------------------------------------------------ live factory (dashboard/live.py)
+    from .live import build_live_router
+
+    live_router, app.state.live = build_live_router(store, live_root)
+    app.include_router(live_router)
+
+    # ------------------------------------------------------------ copilot + dataset builder (dashboard/copilot.py, builder.py)
+    from .builder import router as builder_router
+    from .copilot import router as copilot_router
+
+    app.include_router(copilot_router)
+    app.include_router(builder_router)
+
     # ------------------------------------------------------------ certificate re-check
     @app.get("/api/verify/status")
     def verify_status() -> Dict[str, Any]:
@@ -443,11 +459,15 @@ def create_app(runs_root: str = "out/runs") -> FastAPI:
     return app
 
 
-def serve(runs_root: str = "out/runs", host: str = "127.0.0.1", port: int = 8765) -> None:
-    """Run the dashboard with uvicorn (blocking). Ctrl-C to stop."""
+def serve(runs_root: str = "out/runs", host: str = "127.0.0.1", port: int = 8765,
+          live_root: Optional[str] = None) -> None:
+    """Run the dashboard with uvicorn (blocking). Ctrl-C to stop. Live forge runs go to ``live_root``
+    (default ``out/runs``)."""
     import uvicorn
 
-    app = create_app(runs_root)
+    from .live import DEFAULT_LIVE_ROOT
+
+    app = create_app(runs_root, live_root=live_root or str(DEFAULT_LIVE_ROOT))
     n = len(app.state.store.list_ids())
     built = (WEB_DIST / "index.html").is_file()
     print(f"ForgeBench dashboard -> http://{host}:{port}  ({n} run(s) under {runs_root})", flush=True)

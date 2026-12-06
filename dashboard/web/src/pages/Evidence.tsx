@@ -17,15 +17,15 @@ import { BarList, Histogram } from "../components/charts";
 const p0 = (v: number) => `${Math.round(v * 100)}%`;
 const f2 = (v: number) => v.toFixed(2);
 
-function Pillar({ icon, title, claim, accent, children, delay }: { icon: ReactNode; title: string; claim: string; accent: string; children: ReactNode; delay: number }) {
+function Pillar({ icon, title, claim, accent, children, delay, tour }: { icon: ReactNode; title: string; claim: string; accent: string; children: ReactNode; delay: number; tour?: string }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="card overflow-hidden">
+    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }} data-tour={tour} className="card overflow-hidden">
       <div aria-hidden className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
       <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 size-48 -translate-x-1/2 rounded-full opacity-25 blur-3xl" style={{ background: accent }} />
       <div className="relative px-5 pt-5">
         <div className="flex items-center gap-2.5">
-          <div className="grid size-9 place-items-center rounded-xl border" style={{ borderColor: `${accent}55`, color: accent, background: `${accent}14` }}>{icon}</div>
-          <div className="text-[20px] font-semibold tracking-tight">{title}</div>
+          <div className="grid size-9 place-items-center rounded-[3px] border" style={{ borderColor: `${accent}55`, color: accent, background: `${accent}14` }}>{icon}</div>
+          <div className="font-display text-[22px] font-extrabold uppercase tracking-[-0.01em]">{title}</div>
         </div>
         <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{claim}</p>
       </div>
@@ -37,8 +37,8 @@ function Pillar({ icon, title, claim, accent, children, delay }: { icon: ReactNo
 function Big({ label, value, sub }: { label: ReactNode; value: ReactNode; sub?: ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] font-medium uppercase tracking-[0.1em] text-dim">{label}</div>
-      <div className="mt-1 text-[26px] font-semibold leading-none tracking-tight tnum">{value}</div>
+      <div className="hud-label text-[11.5px] text-muted">{label}</div>
+      <div className="mt-1.5 font-display text-[28px] font-bold leading-none tracking-tight tnum">{value}</div>
       {sub && <div className="mt-1 text-[11.5px] text-muted">{sub}</div>}
     </div>
   );
@@ -71,7 +71,7 @@ function Verify() {
       />
       <div className="px-5 pb-5">
         {status.data && !status.data.available && !r && (
-          <div className="rounded-lg border border-warn/25 bg-warn/[0.05] px-3 py-2 text-[12px] text-warn">Verifier unavailable in this install: {status.data.reason}. Artifact hashes below are still checked live.</div>
+          <div className="rounded-[3px] border border-warn/25 bg-warn/[0.05] px-3 py-2 text-[12px] text-warn">Verifier unavailable in this install: {status.data.reason}. Artifact hashes below are still checked live.</div>
         )}
         {r && (
           <div className="space-y-2">
@@ -83,7 +83,7 @@ function Verify() {
             {!r.available && <div className="text-[12px] text-dim">{r.reason}</div>}
             <ul className="space-y-1.5">
               {(r.results ?? []).map((x) => (
-                <li key={x.task_id} className="flex items-start gap-2.5 rounded-lg border border-line px-3 py-2">
+                <li key={x.task_id} className="flex items-start gap-2.5 rounded-[3px] border border-line px-3 py-2">
                   {x.ok ? <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-ok" /> : <XCircle size={16} className="mt-0.5 shrink-0 text-bad" />}
                   <div className="min-w-0 flex-1">
                     <button type="button" onClick={() => navigate(`/task/${encodeURIComponent(x.task_id)}`)} className="truncate text-left text-[12.5px] text-fg hover:underline">{x.title ?? x.task_id}</button>
@@ -107,21 +107,32 @@ export default function Evidence() {
   if (q.error) return <ErrorBox error={q.error} />;
   const e = q.data;
   const diff = e?.different?.computed ?? {};
+  // the pipeline's own diversity report (cross-family near-duplicates, MinHash) is the official number when present
+  const dv = (e?.different?.diversity ?? null) as { lexical_diversity?: number; near_duplicates?: { near_dup_rate?: number; pairs_cross_family?: number; threshold?: number; target_rate?: number } } | null;
+  const nd = dv?.near_duplicates;
   const rel = e?.reliable ?? {};
   const rep = e?.repeatable ?? {};
   const val = rel.validation ?? {};
   const amp = rel.amplification ?? {};
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow="Evidence" title={<>Different. Reliable. <span className="text-gradient">Repeatable.</span></>}>
-        The three claims the challenge asks us to prove, each backed by numbers computed from this run's files. Nothing on this page is typed in by hand.
+      <PageHeader eyebrow="Evidence" subtitle="The three things the track asks us to prove, each computed from this run's files." title={<>Different. Reliable. <span className="text-gradient">Repeatable.</span></>}>
+        Nothing on this page is typed in by hand: every number is recomputed from the run folder when the page loads.
       </PageHeader>
       {!e ? <div className="grid gap-5 lg:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[460px]" />)}</div> : (
         <div className="grid gap-5 lg:grid-cols-3">
           <Pillar icon={<Shuffle size={18} />} title="Different" accent="#a78bfa" delay={0} claim="Tasks are not near-copies of each other: low pairwise overlap, many categories, variants measurably far from their parent.">
             <div className="grid grid-cols-2 gap-4">
-              <Big label="lexical diversity" value={isNum(diff.lexical_diversity) ? <Ticker value={diff.lexical_diversity} format={f2} /> : "–"} sub="1 − mean pairwise Jaccard" />
-              <Big label="near-duplicate rate" value={isNum(diff.near_duplicate_rate) ? <Ticker value={diff.near_duplicate_rate} format={p0} /> : "–"} sub={`${num(diff.near_duplicates)} of ${num(diff.tasks)} tasks`} />
+              {isNum(dv?.lexical_diversity) ? (
+                <Big label="lexical diversity" value={<Ticker value={dv.lexical_diversity} format={(v) => v.toFixed(3)} />} sub="1 − mean pairwise MinHash Jaccard" />
+              ) : (
+                <Big label="lexical diversity" value={isNum(diff.lexical_diversity) ? <Ticker value={diff.lexical_diversity} format={f2} /> : "–"} sub="1 − mean pairwise Jaccard" />
+              )}
+              {isNum(nd?.near_dup_rate) ? (
+                <Big label="near-duplicate rate" value={<Ticker value={nd.near_dup_rate} format={(v) => `${(v * 100).toFixed(1)}%`} />} sub={`tasks with a cross-family twin ≥ ${nd.threshold ?? 0.8} Jaccard (target < ${Math.round((nd.target_rate ?? 0.05) * 100)} %)`} />
+              ) : (
+                <Big label="near-duplicate rate" value={isNum(diff.near_duplicate_rate) ? <Ticker value={diff.near_duplicate_rate} format={p0} /> : "–"} sub={`${num(diff.near_duplicates)} of ${num(diff.tasks)} tasks`} />
+              )}
               <Big label="categories" value={num(diff.categories)} sub={`coverage entropy ${num(diff.category_coverage, 2)}`} />
               <Big label="variant distance" value={isNum(diff.mean_variant_distance) ? diff.mean_variant_distance.toFixed(2) : "–"} sub={`mean over ${num(diff.variant_pairs)} parent→variant pairs`} />
             </div>
@@ -132,7 +143,7 @@ export default function Evidence() {
             {diff.method && <p className="text-[11px] leading-relaxed text-dim">{String(diff.method)}</p>}
           </Pillar>
 
-          <Pillar icon={<ShieldCheck size={18} />} title="Reliable" accent="#4ade80" delay={0.08} claim="Every exported task passed the proof gate: reference passes 3x, start state fails, tests kill mutants of the reference.">
+          <Pillar icon={<ShieldCheck size={18} />} tour="reliable" title="Reliable" accent="#46f2a0" delay={0.08} claim="Every exported task passed the proof gate: reference passes 3x, start state fails, tests kill mutants of the reference.">
             <div className="grid grid-cols-2 gap-4">
               <Big label="valid" value={isNum(rel.yield?.valid) ? <Ticker value={rel.yield!.valid!} format={p0} /> : "–"} sub={`${num(val.valid)} / ${num(val.checked)} checked`} />
               <Big label="strong tests" value={isNum(rel.strong_share) ? <Ticker value={rel.strong_share} format={p0} /> : "–"} sub="mutation score ≥ 80%" />
@@ -141,22 +152,22 @@ export default function Evidence() {
             </div>
             <div>
               <div className="mb-1.5 text-[11px] uppercase tracking-wider text-dim">mutation score distribution</div>
-              <Histogram bins={rel.mutation_histogram ?? []} height={110} color="#4ade80" highlightFrom={0.8} />
+              <Histogram bins={rel.mutation_histogram ?? []} height={110} color="#46f2a0" highlightFrom={0.8} />
             </div>
             {entries(rel.reasons).length > 0 && (
               <div>
                 <div className="mb-1.5 text-[11px] uppercase tracking-wider text-dim">why candidates were rejected</div>
-                <BarList data={entries(rel.reasons)} color="#fb7185" limit={5} />
+                <BarList data={entries(rel.reasons)} color="#ff4d57" limit={5} />
               </div>
             )}
           </Pillar>
 
-          <Pillar icon={<Repeat size={18} />} title="Repeatable" accent="#5eead4" delay={0.16} claim="Same seed, same bytes. Every artifact is hashed in the manifest and re-hashed live right now.">
+          <Pillar icon={<Repeat size={18} />} tour="repeatable" title="Repeatable" accent="#3be8ff" delay={0.16} claim="Same seed, same bytes. Every artifact is hashed in the manifest and re-hashed live right now.">
             <div className="grid grid-cols-2 gap-4">
               <Big label="artifact hashes" value={<span className={rep.all_ok ? "text-ok" : rep.checked ? "text-bad" : ""}>{num(rep.ok)}/{num(rep.checked)}</span>} sub="recorded vs re-computed" />
               <Big label="seed" value={<span className="font-mono">{String(rep.seed ?? "–")}</span>} sub={rep.repro_verified === true ? "re-run reproduced byte-for-byte" : "re-run with verify-repro"} />
             </div>
-            <div className="rounded-xl border border-line bg-black/20 p-3">
+            <div className="rounded-[3px] border border-line bg-black/20 p-3">
               <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-dim"><span className="flex items-center gap-1.5"><Fingerprint size={12} /> tasks.jsonl sha-256</span>{rep.tasks_match === true ? <Badge tone="ok">match</Badge> : rep.tasks_match === false ? <Badge tone="bad">mismatch</Badge> : null}</div>
               <div className="mt-1.5 flex items-start gap-1"><code className="break-all font-mono text-[11.5px] leading-relaxed text-fg/90">{rep.tasks_sha256 ?? "–"}</code><CopyButton value={rep.tasks_sha256} /></div>
             </div>

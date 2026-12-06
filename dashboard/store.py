@@ -444,9 +444,50 @@ class RunStore:
         self.root = Path(runs_root)
         self._cache: Dict[str, Run] = {}
         self._lock = threading.Lock()
+        # Extra folders scanned for runs whose name starts with a prefix (the live forge writes
+        # out/runs/live-*). They are listed after the runs of ``root``, so "latest" keeps
+        # meaning the newest run of ``root``. ``hidden`` ids (a run still being written) are skipped.
+        self.extra_roots: List[Tuple[Path, str]] = []
+        self.hidden: set = set()
+
+    def add_root(self, root: "os.PathLike[str] | str", prefix: str = "") -> None:
+        """Also discover run folders named ``<prefix>*`` directly under ``root`` (no-op for ``self.root``)."""
+        p = Path(root)
+        try:
+            if p.resolve() == self.root.resolve():
+                return
+        except OSError:
+            pass
+        if (p, prefix) not in self.extra_roots:
+            self.extra_roots.append((p, prefix))
+
+    def _extra_candidates(self) -> Dict[str, Path]:
+        out: Dict[str, Path] = {}
+        for root, prefix in self.extra_roots:
+            try:
+                children = sorted(root.iterdir()) if root.is_dir() else []
+            except OSError:
+                children = []
+            for p in children:
+                if p.name.startswith(prefix) and _RUN_ID_RE.match(p.name) and looks_like_run(p):
+                    out.setdefault(p.name, p)
+        return out
+
+    def _ordered(self, cands: Dict[str, Path]) -> List[str]:
+        extra = {k for k, p in cands.items() if any(p.parent == r for r, _ in self.extra_roots)}
+        return sorted(cands, key=lambda k: (k in extra, -self._mtime(cands[k]), k))
 
     # ------------------------------------------------------------- discovery
     def _candidates(self) -> Dict[str, Path]:
+        out = self._root_candidates()
+        if self.extra_roots:
+            for k, p in self._extra_candidates().items():
+                out.setdefault(k, p)
+        for k in self.hidden:
+            out.pop(k, None)
+        return out
+
+    def _root_candidates(self) -> Dict[str, Path]:
         out: Dict[str, Path] = {}
         root = self.root
         if not root.is_dir():
@@ -480,15 +521,14 @@ class RunStore:
         return best
 
     def list_ids(self) -> List[str]:
-        cands = self._candidates()
-        return sorted(cands, key=lambda k: (-self._mtime(cands[k]), k))
+        return self._ordered(self._candidates())
 
     def resolve(self, run_id: str) -> Tuple[str, Path]:
         cands = self._candidates()
         if run_id in ("latest", "_latest", ""):
             if not cands:
                 raise KeyError("no runs")
-            rid = sorted(cands, key=lambda k: (-self._mtime(cands[k]), k))[0]
+            rid = self._ordered(cands)[0]
             return rid, cands[rid]
         if not _RUN_ID_RE.match(run_id) or run_id not in cands:
             raise KeyError(run_id)

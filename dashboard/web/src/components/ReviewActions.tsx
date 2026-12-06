@@ -47,14 +47,14 @@ export function ReviewActions({ taskId, current, compact, withNote = true }: { t
               disabled={m.isPending}
               aria-pressed={on}
               onClick={() => m.mutate({ task_id: taskId, decision: d, note })}
-              className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-[12.5px] font-medium transition-colors disabled:opacity-50", ui.cls, on && ui.on)}
+              className={cn("inline-flex h-8 items-center gap-1.5 rounded-[3px] border px-3 text-[12.5px] font-medium transition-colors disabled:opacity-50", ui.cls, on && ui.on)}
             >
               <ui.icon size={14} /> {compact ? null : ui.label}
             </button>
           );
         })}
         {current && (
-          <button type="button" disabled={m.isPending} onClick={() => m.mutate({ task_id: taskId, decision: "clear", note })} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] text-dim hover:text-muted" aria-label="Clear decision">
+          <button type="button" disabled={m.isPending} onClick={() => m.mutate({ task_id: taskId, decision: "clear", note })} className="inline-flex h-8 items-center gap-1.5 rounded-[3px] px-2.5 text-[12px] text-dim hover:text-muted" aria-label="Clear decision">
             <Eraser size={13} /> {compact ? null : "Clear"}
           </button>
         )}
@@ -67,7 +67,7 @@ export function ReviewActions({ taskId, current, compact, withNote = true }: { t
           rows={2}
           placeholder="Reviewer note (optional, saved with the decision)…"
           aria-label="Reviewer note"
-          className="w-full resize-y rounded-lg border border-line bg-white/[0.02] px-3 py-2 text-[12.5px] text-fg outline-none placeholder:text-dim focus:border-ember/50"
+          className="w-full resize-y rounded-[3px] border border-line bg-arc/[0.02] px-3 py-2 text-[12.5px] text-fg outline-none placeholder:text-dim focus:border-ember/50"
         />
       )}
     </div>

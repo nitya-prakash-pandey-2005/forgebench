@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ForgeBench: proof-carrying coding tasks (pitch deck)</title>
+<meta name="viewport" content="width=1920">
+<!--
+  ForgeBench pitch deck, FORGE OS look. 14 slides, 1920x1080 each.
+  Build (PDF + PNG per slide + PPTX):  C:\Python314\python.exe submission/deck/build.py
+  Open this file in a browser to present: arrow keys / space move between slides, F = fit to window.
+  Every number comes from submission/sample_run/NUMBERS.md; prior-art figures come from research/PROBLEM_EVIDENCE.md.
+  Screenshots are referenced by filename from dashboard/screenshots/, so a rebuild picks up new captures.
+-->
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<!-- ============================================================ 01 TITLE -->
+<section class="slide s-title" data-label="Mission briefing" data-src="Every number in this deck: submission/sample_run/NUMBERS.md">
+  <div class="title-left">
+    <div class="wordmark"><span class="mark"></span>FORGEBENCH<span class="wm-sub">// FORGE OS</span></div>
+    <h1 class="mega">Every task<br>carries its<br>own proof<span class="dot">.</span></h1>
+    <p class="lede">A factory that writes real-world coding tasks for evaluating AI, and exports a task
+      <b>only when it can prove</b> the task is correct, hard to game and reproducible.</p>
+    <div class="chips">
+      <span class="chip">Runs offline on a laptop</span>
+      <span class="chip">SWE-bench compatible</span><span class="chip">MIT licence</span>
+    </div>
+  </div>
+  <div class="title-right">
+    <div class="reactor" data-size="780" data-frac="1" data-ring="PROOF GATE · MUTATION · AC COVERAGE · LEAKAGE · CERTIFICATE · ">
+      <div class="r-core">
+        <div class="r-num">243</div>
+        <div class="r-lbl">tasks exported<br>every one certified</div>
+      </div>
+    </div>
+    <div class="sticker gold" style="right:40px;top:150px;transform:rotate(5deg)">243 / 243 re-verified</div>
+    <div class="sticker cyan" style="left:40px;bottom:150px;transform:rotate(-4deg)">No API key</div>
+  </div>
+  <div class="ticker"><div class="ticker-track">
+    <span>243 tasks exported</span><i></i><span>676 / 676 acceptance criteria tested</span><i></i>
+    <span>4,491 / 4,856 mutants killed</span><i></i><span>null solver 0 / 243 &middot; reference 243 / 243</span><i></i>
+    <span>7 leaking candidates rejected</span><i></i><span>same seed &rarr; byte-identical tasks.jsonl</span><i></i>
+    <span>live demo run 50.9 s</span><i></i><span>qwen2.5:7b solves 12 / 16</span><i></i>
+  </div></div>
+</section>
+
+<!-- ============================================================ 02 PROBLEM -->
+<section class="slide" data-label="The problem" data-src="Sources as written in research/PROBLEM_EVIDENCE.md: [S33] Terminal-Bench 2.0 · [S40] SWE-Bench+ · [S43] The SWE-Bench Illusion · [S44] OpenAI, Feb 2026 · [S45] OpenAI, Jul 2026">
+  <header class="hd">
+    <div class="eyebrow">Why this matters</div>
+    <h1>Coding benchmarks are<br>failing their own tests<span class="dot">.</span></h1>
+    <p class="sub">Companies pick coding models by benchmark score. The tasks behind those scores are breaking in four ways.</p>
+  </header>
+  <div class="grid4">
+    <div class="panel stat-card">
+      <div class="tag red">Wrong tests</div>
+      <div class="big">59.4<small>%</small></div>
+      <p>of audited SWE-bench Verified problems had flawed tests or descriptions. OpenAI stopped reporting it.</p>
+      <div class="cite">[S44] OpenAI, 23 Feb 2026</div>
+    </div>
+    <div class="panel stat-card">
+      <div class="tag red">Weak tests</div>
+      <div class="big">31.08<small>%</small></div>
+      <p>of &ldquo;passing&rdquo; SWE-bench patches passed only because the tests were weak.</p>
+      <div class="cite">[S40] SWE-Bench+, 2024</div>
+    </div>
+    <div class="panel stat-card">
+      <div class="tag red">Leakage</div>
+      <div class="big">32.67<small>%</small></div>
+      <p>of successful SWE-bench patches had the solution sitting in the issue text.</p>
+      <div class="cite">[S40] SWE-Bench+, 2024</div>
+    </div>
+    <div class="panel stat-card">
+      <div class="tag red">Contamination</div>
+      <div class="big">76<small>%</small> <span class="vs">vs</span> 53<small>%</small></div>
+      <p>Models name the buggy file from issue text alone: up to 76% on SWE-bench Verified, up to 53% on unseen repos.</p>
+      <div class="cite">[S43] The SWE-Bench Illusion, 2025</div>
+    </div>
+  </div>
+  <div class="band">
+    <div><span class="band-k">Its successor too</span> ~30% of SWE-Bench Pro tasks estimated broken <span class="cite-i">[S45]</span></div>
+    <div><span class="band-k">Fixing by hand</span> ~3 hours of expert review per hand-built Terminal-Bench 2.0 task <span class="cite-i">[S33]</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 IDEA -->
+<section class="slide" data-label="The idea" data-src="Certificate fields: docs/ARCHITECTURE.md · re-check timing: submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">The idea</div>
+    <h1>Don&rsquo;t ship tasks.<br>Ship proofs<span class="dot">.</span></h1>
+    <p class="sub">A <b>proof-carrying task</b> travels with machine-checkable evidence that its tests are right. Anyone can re-check it.</p>
+  </header>
+  <div class="idea">
+    <div class="panel idea-old">
+      <div class="tag muted">A typical benchmark task</div>
+      <ul class="stack">
+        <li>Problem statement</li>
+        <li>Repository snapshot</li>
+        <li>Some tests</li>
+      </ul>
+      <div class="verdict red">Are the tests right? Strong enough? Leaking the answer?<br><b>Nobody checked.</b></div>
+    </div>
+    <div class="idea-arrow"><svg viewBox="0 0 120 60" width="120" height="60"><path d="M4 30 H100" stroke="#3be8ff" stroke-width="3" stroke-dasharray="6 6"/><path d="M96 14 L116 30 L96 46" fill="none" stroke="#3be8ff" stroke-width="3"/></svg></div>
+    <div class="panel idea-new glow">
+      <div class="tag cyan">A ForgeBench task</div>
+      <div class="idea-cols">
+        <ul class="stack">
+          <li>Feature request with Given / When / Then <b>acceptance criteria</b></li>
+          <li>Workspace with <b>no git history</b></li>
+          <li>Hidden reference solution</li>
+          <li>Hidden tests with exact <b>FAIL_TO_PASS / PASS_TO_PASS</b> lists</li>
+        </ul>
+        <div class="cert">
+          <div class="cert-h">Certificate <span>sha-256 sealed</span></div>
+          <div class="cert-row"><i></i>Reference passes 3 clean runs</div>
+          <div class="cert-row"><i></i>Starting code fails, not flaky</div>
+          <div class="cert-row"><i></i>Every criterion maps to a test</div>
+          <div class="cert-row"><i></i>Tests kill mutants of the reference</div>
+          <div class="cert-row"><i></i>No leakage, stubs cannot pass</div>
+          <div class="cert-row"><i></i>Null solver fails, reference passes</div>
+          <div class="cert-foot"><code>forgebench verify</code> re-checked 243 / 243 in 62 s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sticker gold" style="right:150px;top:150px;transform:rotate(-5deg)">Proof-carrying</div>
+</section>
+
+<!-- ============================================================ 04 THE BRIEF -->
+<section class="slide" data-label="The brief" data-src="Track 01 statement (official rules) · all figures: submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">Track 01: Coding Task Factory</div>
+    <h1>The brief.<br>And beyond<span class="dot">.</span></h1>
+    <p class="sub">&ldquo;Build a reusable system that creates realistic software development tasks, complete with requirements, working reference solutions, and automated tests.&rdquo;</p>
+  </header>
+  <div class="brief">
+    <div class="br-row br-h"><span>Official deliverable</span><span>How ForgeBench meets it</span><span>Beyond the brief</span></div>
+    <div class="br-row">
+      <div class="br-req"><span class="br-n">1</span><span>A pipeline that generates coding tasks <b>from an existing codebase</b></span></div>
+      <div class="br-ev">Features added to bundled apps, bugs injected into any local Python repo (<code>--repo</code>), fixes mined from git history (<code>--git-repo</code>): <b>64</b> base tasks from 5 generators</div>
+      <div class="br-bx">Given / When / Then requirements, <b>676 / 676</b> criteria traced to hidden tests</div>
+    </div>
+    <div class="br-row">
+      <div class="br-req"><span class="br-n">2</span><span>Reference implementations and tests to <b>validate each task</b></span></div>
+      <div class="br-ev">Multi-file reference patch; exact FAIL_TO_PASS + PASS_TO_PASS lists (<b>1,086 + 9,020</b> test ids); reference passes 3 clean runs</div>
+      <div class="br-bx">Mutation score <b>0.925</b>, leakage + stub probes, a re-checkable certificate per task</div>
+    </div>
+    <div class="br-row">
+      <div class="br-req"><span class="br-n">3</span><span>Evidence that the challenges are <b>different, reliable and repeatable</b></span></div>
+      <div class="br-ev"><b>Different:</b> 3 variation tiers, 2.1% near-duplicates &middot; <b>Reliable:</b> null 0 / 243, reference 243 / 243 &middot; <b>Repeatable:</b> same seed &rarr; byte-identical <code>tasks.jsonl</code></div>
+      <div class="br-bx">Calibrated on a real local model with IRT and a memorisation probe; MinHash screen vs HumanEval + MBPP</div>
+    </div>
+  </div>
+  <div class="floor panel">
+    <div class="floor-k">The example is our floor</div>
+    <p>&ldquo;Add discount codes to a shopping app&rdquo; is <b>one flagship task of 243</b>. The product is the factory that mints, proves and varies tasks like it from any codebase.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 05 PIPELINE -->
+<section class="slide" data-label="How it works" data-src="Stage times from the full sample run (seed 7, laptop CPU): submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">How it works</div>
+    <h1>Seven stages.<br>One factory<span class="dot">.</span></h1>
+    <p class="sub">Point it at a codebase, get certified tasks out. Bars show measured stage time on the full sample run (~19 min in total).</p>
+  </header>
+  <div class="pipe">
+    <div class="step"><div class="n">01</div><div class="sn">Generate</div><p>5 generators: feature templates, injected bugs, mined git fixes, seed bugs, specs</p><div class="kv"><b>64</b> base tasks</div><div class="tbar"><span style="width:22.0%"></span><em>125 s</em></div></div>
+    <div class="step gate"><div class="n">02</div><div class="sn">Prove</div><p>The proof gate runs every check on every candidate</p><div class="kv"><b>62</b> pass the gate</div><div class="tbar"><span style="width:28.2%"></span><em>160 s</em></div></div>
+    <div class="step"><div class="n">03</div><div class="sn">Amplify</div><p>Mutation-guided tests for suites below the 0.8 target</p><div class="kv"><b>4</b> weak suites found</div><div class="tbar"><span style="width:1.9%"></span><em>11 s</em></div></div>
+    <div class="step"><div class="n">04</div><div class="sn">Vary</div><p>11 variators in 3 tiers mint a family per task</p><div class="kv"><b>186</b> variants</div><div class="tbar"><span style="width:10.9%"></span><em>62 s</em></div></div>
+    <div class="step gate"><div class="n">05</div><div class="sn">Re-prove</div><p>Every variant goes through the full gate again</p><div class="kv"><b>181</b> pass again</div><div class="tbar"><span style="width:100%"></span><em>567 s</em></div></div>
+    <div class="step"><div class="n">06</div><div class="sn">Calibrate</div><p>Solver ladder: null, heuristic, reference, local LLM</p><div class="kv">difficulty per task</div><div class="tbar"><span style="width:39.5%"></span><em>224 s</em></div></div>
+    <div class="step"><div class="n">07</div><div class="sn">Analyse</div><p>IRT, diversity, memorisation probe, near-duplicate screen</p><div class="kv">evidence report</div><div class="tbar"><span style="width:1.6%"></span><em>9 s</em></div></div>
+  </div>
+  <div class="export-strip panel">
+    <div class="ex-k">Export</div>
+    <div class="ex-big"><b>243</b> certified tasks</div>
+    <div class="ex-fmt"><code>tasks.jsonl</code><code>SWE-bench JSONL</code><code>Hugging Face folder</code><code>EVIDENCE.md</code><code>dashboard</code></div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 PROOF GATE -->
+<section class="slide" data-label="The proof gate" data-src="Full sample run, 243 exported tasks: submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">The proof gate</div>
+    <h1>Nothing ships<br>without proof<span class="dot">.</span></h1>
+    <p class="sub">A task is exported only if every check passes. Results on the full sample run.</p>
+  </header>
+  <div class="gate-wrap">
+    <div class="panel gate-table">
+      <div class="gt-row gt-h"><span>Check</span><span>Result</span></div>
+      <div class="gt-row"><span><i class="ok"></i>Reference passes 3 runs, starting code fails, not flaky</span><b>243 / 243</b></div>
+      <div class="gt-row"><span><i class="ok"></i>Exact FAIL_TO_PASS / PASS_TO_PASS test lists</span><b>1,086 + 9,020</b></div>
+      <div class="gt-row"><span><i class="ok"></i>Every acceptance criterion maps to a hidden test</span><b>676 / 676</b></div>
+      <div class="gt-row"><span><i class="ok"></i>Tests kill mutants of the reference (mean score)</span><b>0.925</b></div>
+      <div class="gt-row"><span><i class="bad"></i>Leakage and stub probes: candidates rejected</span><b class="r">7 rejected</b></div>
+      <div class="gt-row"><span><i class="ok"></i>Controls: null solver fails, reference passes</span><b>0 / 243 &middot; 243 / 243</b></div>
+      <div class="gt-row"><span><i class="ok"></i>Certificate re-checked by <code>forgebench verify</code></span><b>243 / 243 in 62 s</b></div>
+    </div>
+    <div class="panel funnel">
+      <div class="tag cyan">Flow through the gate</div>
+      <div class="fn"><div class="fl">Generated</div><div class="fb"><span style="width:26.3%"></span></div><div class="fv">64</div></div>
+      <div class="fn"><div class="fl">Passed the gate</div><div class="fb"><span class="ok" style="width:25.5%"></span></div><div class="fv">62</div></div>
+      <div class="fn"><div class="fl">Variants minted</div><div class="fb"><span style="width:76.5%"></span></div><div class="fv">186</div></div>
+      <div class="fn"><div class="fl">Variants re-proven</div><div class="fb"><span class="ok" style="width:74.5%"></span></div><div class="fv">181</div></div>
+      <div class="fn hero"><div class="fl">Exported</div><div class="fb"><span class="gold" style="width:100%"></span></div><div class="fv">243</div></div>
+      <div class="fn"><div class="fl">Rejected: leakage</div><div class="fb"><span class="red" style="width:2.9%"></span></div><div class="fv r">7</div></div>
+      <p class="fnote">2 feature prompts quoted a reference line; 5 variants of mined tasks exposed a hidden test file. None reached the export.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 FLAGSHIP -->
+<section class="slide" data-label="Flagship task" data-src="Task text from submission/sample_run/demo/tasks.jsonl · facts from submission/sample_run/NUMBERS.md (flagship section)">
+  <header class="hd">
+    <div class="eyebrow">Flagship task</div>
+    <h1>&ldquo;Add discount codes.&rdquo;<br>Then prove it<span class="dot">.</span></h1>
+    <p class="sub">The organisers&rsquo; own example is our <b>floor</b>: one flagship family of 62, generated on ShopCart, a bundled shop backend with 78 tests.</p>
+  </header>
+  <div class="flag">
+    <div class="panel prompt">
+      <div class="tag cyan">Feature request (what the AI sees)</div>
+      <pre># Add discount codes
+#   (SPRING20: 20% off)
+
+As the shop's marketing manager
+I want to issue discount codes
+so that customers can redeem
+promotions at checkout.
+
+SPRING20: 20% off
+minimum spend $50.00
+valid until 31 Mar 2026 23:59 UTC
+single use
+stacks with member tier discounts
+case-insensitive</pre>
+    </div>
+    <div class="panel acs">
+      <div class="tag cyan">9 acceptance criteria &rarr; hidden tests</div>
+      <ol>
+        <li><b>AC1</b>20% off appears as its own line in the price quote</li>
+        <li><b>AC2</b>Invalid or duplicate code definitions rejected</li>
+        <li><b>AC3</b>Unknown code rejected, cart unchanged</li>
+        <li><b>AC4</b>Case-insensitive: &ldquo;&nbsp;spring20&nbsp;&rdquo; works</li>
+        <li><b>AC5</b>Minimum spend; exactly $50.00 qualifies</li>
+        <li><b>AC6</b>Expiry read from an injectable clock</li>
+        <li><b>AC7</b>Single use, counted per placed order</li>
+        <li><b>AC8</b>Stacks with the gold-tier discount</li>
+        <li><b>AC9</b>One code per order: replace or remove</li>
+      </ol>
+    </div>
+    <div class="panel files">
+      <div class="tag cyan">Multi-file reference</div>
+      <div class="tree">
+        <div class="t-dir">shopcart/</div>
+        <div class="t-f new">discounts.py <em>new</em></div>
+        <div class="t-f">errors.py <em>changed</em></div>
+        <div class="t-f">cart.py <em>changed</em></div>
+        <div class="t-f">orders.py <em>changed</em></div>
+        <div class="t-f">__init__.py <em>changed</em></div>
+      </div>
+      <div class="p2p"><div class="p2p-n">78</div><div>existing ShopCart tests must stay green as <b>PASS_TO_PASS</b>: a fix that breaks checkout fails the task.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 VARIATION -->
+<section class="slide" data-label="Meaningful variation" data-src="Full sample run: distances (task_distance, docs/METRICS.md), variator counts and diversity from submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">Meaningful variation</div>
+    <h1>One task.<br>A family of proven twins<span class="dot">.</span></h1>
+    <p class="sub">Each variant is a new task that must pass the full gate again. We measure how far it moved from its parent (0 = identical).</p>
+  </header>
+  <div class="var">
+    <div class="tiers">
+      <div class="panel tier">
+        <div class="tier-h"><span class="tier-n">Surface</span><span class="tier-d">0.192</span></div>
+        <div class="dbar"><span style="width:48%"></span></div>
+        <p>Rename identifiers, paraphrase the request, restyle docstrings, reorder code</p>
+      </div>
+      <div class="panel tier">
+        <div class="tier-h"><span class="tier-n">Structural</span><span class="tier-d">0.038</span></div>
+        <div class="dbar"><span style="width:9.5%"></span></div>
+        <p>Move modules, split functions, add distractor code: same behaviour, new layout</p>
+      </div>
+      <div class="panel tier sem">
+        <div class="tier-h"><span class="tier-n">Semantic</span><span class="tier-d">0.331</span></div>
+        <div class="dbar"><span style="width:82.75%"></span></div>
+        <p>Change the required behaviour: swap the bug, change a constant or a requirement</p>
+      </div>
+      <div class="axis-note">mean distance from parent &middot; scale 0 to 0.4</div>
+    </div>
+    <div class="panel vcount">
+      <div class="tag cyan">Variators used in the export</div>
+      <div class="vc"><span>rename</span><div><i style="width:100%"></i></div><b>43</b></div>
+      <div class="vc sem"><span>bug_swap</span><div><i style="width:79.1%"></i></div><b>34</b></div>
+      <div class="vc"><span>paraphrase</span><div><i style="width:74.4%"></i></div><b>32</b></div>
+      <div class="vc st"><span>distractors</span><div><i style="width:60.5%"></i></div><b>26</b></div>
+      <div class="vc st"><span>module_move</span><div><i style="width:58.1%"></i></div><b>25</b></div>
+      <div class="vc st"><span>split_function</span><div><i style="width:34.9%"></i></div><b>15</b></div>
+      <div class="vc sem"><span>constant_change</span><div><i style="width:7%"></i></div><b>3</b></div>
+      <div class="vc sem"><span>requirement_change</span><div><i style="width:7%"></i></div><b>3</b></div>
+      <div class="legend"><span class="lg s1">surface</span><span class="lg s2">structural</span><span class="lg s3">semantic</span></div>
+    </div>
+    <div class="vstats">
+      <div class="panel mini"><div class="mn">181<small> / 186</small></div><div class="ml">variants re-proven by the full gate</div></div>
+      <div class="panel mini"><div class="mn">100<small>%</small></div><div class="ml">of 62 families span 2 or more tiers</div></div>
+      <div class="panel mini"><div class="mn">2.1<small>%</small></div><div class="ml">cross-family near-duplicates (target under 5%)</div></div>
+      <div class="panel mini"><div class="mn">0</div><div class="ml">exact duplicates</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 CALIBRATION -->
+<section class="slide" data-label="Calibration" data-src="LLM run: 16 tasks, qwen2.5:7b via Ollama, temperature 0, CPU only: submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">Calibration with a real model</div>
+    <h1>Difficulty is measured,<br>not guessed<span class="dot">.</span></h1>
+    <p class="sub">A local <b>qwen2.5:7b</b> (Ollama, CPU only, temperature 0) attempted every task in the LLM run. Answers are cached, so the run replays offline.</p>
+  </header>
+  <div class="cal">
+    <div class="cal-reactor">
+      <div class="reactor" data-size="460" data-frac="0.75" data-ring="PASS@1 · QWEN2.5:7B · LOCAL · OFFLINE · ">
+        <div class="r-core"><div class="r-num sm">12<small>/16</small></div><div class="r-lbl sm">solved &middot; pass@1 0.75</div></div>
+      </div>
+    </div>
+    <div class="panel cal-bars">
+      <div class="tag cyan">The tasks separate skills</div>
+      <div class="cb"><span>Bug fixes</span><div><i class="ok" style="width:100%"></i></div><b>8 / 8</b></div>
+      <div class="cb"><span>Implement from spec</span><div><i class="warn" style="width:50%"></i></div><b>4 / 8</b></div>
+      <div class="tag cyan mt">Controls hold</div>
+      <div class="cb"><span>Reference</span><div><i class="ok" style="width:100%"></i></div><b>16 / 16</b></div>
+      <div class="cb"><span>Heuristic baseline</span><div><i style="width:0%"></i></div><b>0 / 16</b></div>
+      <div class="cb"><span>Null solver</span><div><i style="width:0%"></i></div><b>0 / 16</b></div>
+    </div>
+    <div class="cal-right">
+      <div class="panel irt">
+        <div class="tag cyan">Rasch IRT ability scale</div>
+        <div class="irt-axis">
+          <div class="irt-line"></div>
+          <div class="irt-zero" style="left:60%"><span>0</span></div>
+          <div class="irt-pt red" style="left:8.2%"><b>&minus;2.59</b><span>heuristic</span></div>
+          <div class="irt-pt cyan" style="left:82%"><b>+1.10</b><span>qwen2.5:7b</span></div>
+          <div class="irt-tick" style="left:0%">&minus;3</div><div class="irt-tick" style="left:100%">+2</div>
+        </div>
+      </div>
+      <div class="panel memo">
+        <div class="tag gold">Memorisation probe</div>
+        <div class="memo-row"><div class="memo-n">+0.00</div><p>gap between 8 originals and their renamed twins (95% CI +0.00..+0.00). Same result on every pair: no sign the model relies on surface form for these tasks.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 BENTO -->
+<section class="slide" data-label="Quality numbers" data-src="All figures: full sample run, submission/sample_run/NUMBERS.md · re-create with python -m forgebench run --profile full --strict">
+  <header class="hd tight">
+    <div class="eyebrow">Quality, measured</div>
+    <h1>Measured, not promised<span class="dot">.</span></h1>
+  </header>
+  <div class="bento">
+    <div class="panel b b-hero glow">
+      <div class="tag gold">Tasks exported</div>
+      <div class="b-big">243</div>
+      <p>62 base tasks + 181 variants &middot; 62 families &middot; 14 domains &middot; every one carries a certificate</p>
+      <div class="b-split"><span><b>148</b> bug fix</span><span><b>95</b> feature</span><span><b>207</b> Python</span><span><b>36</b> JavaScript</span></div>
+    </div>
+    <div class="panel b b-mut">
+      <div class="tag cyan">Test strength</div>
+      <div class="b-num">0.925</div>
+      <p>mean mutation score: 4,491 of 4,856 mutants killed; 93.8% of tasks at 0.8 or above</p>
+    </div>
+    <div class="panel b b-ac">
+      <div class="tag cyan">Requirements traced</div>
+      <div class="b-num">676<small> / 676</small></div>
+      <p>acceptance criteria mapped to at least one hidden test</p>
+    </div>
+    <div class="panel b b-tests">
+      <div class="tag cyan">Exact test lists</div>
+      <div class="b-num">1,086<small> + </small>9,020</div>
+      <p>FAIL_TO_PASS + PASS_TO_PASS test ids, on 243 / 243 tasks</p>
+    </div>
+    <div class="panel b b-ctrl">
+      <div class="tag cyan">Controls</div>
+      <div class="b-num">0<small> / 243</small></div>
+      <p>null solver passes; reference passes 243 / 243; heuristic pass@1 0.029</p>
+    </div>
+    <div class="panel b b-dup">
+      <div class="tag cyan">Contamination screen</div>
+      <div class="b-num">0<small> flagged</small></div>
+      <p>vs HumanEval + MBPP MinHash signatures; max similarity 0.188 (flag at 0.8)</p>
+    </div>
+    <div class="panel b b-div">
+      <div class="tag cyan">Diversity</div>
+      <div class="b-num">0.968</div>
+      <p>lexical diversity; coverage entropy 0.78 over 20 categories</p>
+    </div>
+    <div class="panel b b-eng">
+      <div class="tag cyan">Engineering</div>
+      <div class="b-num">224</div>
+      <p>tests pass in the repo suite; 18 / 18 components real under <code>--strict</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 MISSION CONTROL (PROVISIONAL feature list) -->
+<section class="slide" data-label="Mission control" data-src="Screenshot: dashboard/screenshots/01-overview.png · dashboard runs locally: python -m forgebench dashboard --runs submission/sample_run">
+  <div class="mc">
+    <div class="mc-left">
+      <header class="hd">
+        <div class="eyebrow">Live mission control</div>
+        <h1>Watch the<br>factory think<span class="dot">.</span></h1>
+        <p class="sub">FORGE OS: a local dashboard where a reviewer sees every task, every check and every number, live.</p>
+      </header>
+      <div class="feats">
+        <div class="feat"><span class="fi">01</span><div><b>Live Forge</b><p>start a run and watch tasks stream through each stage</p></div></div>
+        <div class="feat"><span class="fi">02</span><div><b>Proof Replay</b><p>step through every gate check of one task</p></div></div>
+        <div class="feat"><span class="fi">03</span><div><b>Task Studio</b><p>read the request, criteria, tests and certificate side by side</p></div></div>
+        <div class="feat"><span class="fi">04</span><div><b>JARVIS copilot</b><p>ask questions about the run in plain English</p></div></div>
+        <div class="feat"><span class="fi">05</span><div><b>Dataset Builder</b><p>filter tasks and export a dataset slice</p></div></div>
+      </div>
+      <div class="also">Also: explorer &middot; families &middot; calibration &middot; evidence &middot; review queue &middot; task galaxy</div>
+    </div>
+    <div class="mc-right">
+      <div class="shot tall"><img src="../../dashboard/screenshots/01-overview.png" alt="FORGE OS overview page"><div class="shot-lbl">FORGE OS &middot; overview</div></div>
+      <div class="shot small s1"><img src="../../dashboard/screenshots/03-task-detail.png" alt="Task detail page"><div class="shot-lbl">task detail</div></div>
+      <div class="shot small s2"><img src="../../dashboard/screenshots/07-review.png" alt="Review queue page"><div class="shot-lbl">review queue</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 DETERMINISM -->
+<section class="slide" data-label="Reproducible" data-src="submission/sample_run/NUMBERS.md: determinism, demo run and certificate re-check">
+  <header class="hd">
+    <div class="eyebrow">Reproducible and offline</div>
+    <h1>Same seed.<br>Same bytes<span class="dot">.</span></h1>
+    <p class="sub">Anyone can re-run the factory and get the identical dataset, on a laptop, with no API key and no network.</p>
+  </header>
+  <div class="det">
+    <div class="panel hash glow">
+      <div class="tag cyan">Full run &middot; seed 7 &middot; tasks.jsonl SHA-256</div>
+      <div class="hash-v">159474b0578ab08c41c8c7b3bbed4e62<br>bdb589ebb190dd32279c9cedb2a5d230</div>
+      <div class="hash-row">
+        <div><b>Demo run, twice</b>same seed &rarr; byte-identical <code>94b19fd0&hellip;</code></div>
+        <div><b>Seed 8</b>&rarr; a different dataset</div>
+      </div>
+    </div>
+    <div class="det-cards">
+      <div class="panel mini"><div class="mn">50.9<small> s</small></div><div class="ml">live demo run: 16 proven tasks</div></div>
+      <div class="panel mini"><div class="mn">62<small> s</small></div><div class="ml">to re-verify all 243 certificates</div></div>
+      <div class="panel mini"><div class="mn">18<small> / 18</small></div><div class="ml">components real: <code>--strict</code> fails instead of falling back</div></div>
+      <div class="panel mini"><div class="mn">CPU</div><div class="ml">only; LLM answers cached, so reruns replay offline</div></div>
+    </div>
+  </div>
+  <div class="sticker cyan" style="right:150px;top:160px;transform:rotate(4deg)">Deterministic</div>
+  <div class="sticker gold" style="right:470px;top:250px;transform:rotate(-5deg)">Offline</div>
+</section>
+
+<!-- ============================================================ 12 LIMITS -->
+<section class="slide" data-label="Honest limits" data-src="submission/sample_run/NUMBERS.md · research/PRIOR_ART.md (MinHash limits, [S60])">
+  <header class="hd">
+    <div class="eyebrow">Honest limits</div>
+    <h1>What it does<br>not do yet<span class="dot">.</span></h1>
+    <p class="sub">We would rather show you the gaps than have you find them. Each one is the next item on the roadmap.</p>
+  </header>
+  <div class="limits">
+    <div class="panel lim">
+      <div class="tag warn">Amplifier coverage</div>
+      <p>Added <b>0 tests</b> in the full run: the 4 weak suites test class methods, and it probes plain functions. On the golden fixture it lifts 7 / 18 &rarr; 18 / 18 mutants killed.</p>
+      <div class="next">Next: class-aware amplifier</div>
+    </div>
+    <div class="panel lim">
+      <div class="tag warn">LLM calibration scope</div>
+      <p>Real-model calibration covers <b>16 function-level tasks</b>. Repo-level tasks are calibrated against offline baselines so far.</p>
+      <div class="next">Next: repo-level runs, more solvers for finer IRT</div>
+    </div>
+    <div class="panel lim">
+      <div class="tag warn">Sandbox</div>
+      <p>The Docker runner was <b>not tested on a live daemon</b>. The subprocess sandbox is meant for trusted code.</p>
+      <div class="next">Next: Docker by default for model-written code</div>
+    </div>
+    <div class="panel lim">
+      <div class="tag warn">Contamination screen</div>
+      <p>MinHash catches <b>near-verbatim reuse only</b>; paraphrased contamination needs an LLM decontaminator or time windows.</p>
+      <div class="next">Next: optional LLM decontaminator</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 13 BUSINESS -->
+<section class="slide" data-label="Business value" data-src="[S33] Terminal-Bench 2.0 · [S44] OpenAI, Feb 2026 · [S71] Innodata agentic evaluation page (research/SOURCES.md) · run time: submission/sample_run/NUMBERS.md">
+  <header class="hd">
+    <div class="eyebrow">Business value</div>
+    <h1>A task factory for<br>a data company<span class="dot">.</span></h1>
+    <p class="sub">Innodata already sells expert review and automated testing of agent-generated code, and custom RL environments <span class="cite-i">[S71]</span>. ForgeBench turns that into a production line.</p>
+  </header>
+  <div class="biz">
+    <div class="panel bz cost glow">
+      <div class="tag gold">Cost per verified task</div>
+      <div class="cmp">
+        <div class="cmp-a"><div class="cmp-n">~3 h</div><div class="cmp-l">expert review per hand-built Terminal-Bench 2.0 task <span class="cite-i">[S33]</span></div></div>
+        <div class="cmp-b"><div class="cmp-n gold">~19 min</div><div class="cmp-l">for all 243 certified tasks of the full run, one laptop CPU, no API spend</div></div>
+      </div>
+    </div>
+    <div class="panel bz">
+      <div class="tag cyan">Exports buyers already use</div>
+      <ul class="tick">
+        <li><code>tasks.jsonl</code> with certificates</li>
+        <li>SWE-bench JSONL for existing harnesses</li>
+        <li>Hugging Face dataset folder</li>
+        <li><code>EVIDENCE.md</code> report + datacard</li>
+      </ul>
+    </div>
+    <div class="panel bz">
+      <div class="tag cyan">Experts where it matters</div>
+      <ul class="tick">
+        <li>The gate does the mechanical checks</li>
+        <li>Review queue ranks tasks by risk</li>
+        <li>Approve, reject or flag; saved to <code>review.jsonl</code></li>
+      </ul>
+    </div>
+    <div class="panel bz">
+      <div class="tag cyan">Private and fresh</div>
+      <ul class="tick">
+        <li>Mint tasks from a client&rsquo;s own code: <code>--repo</code>, <code>--git-repo</code></li>
+        <li>Answers the call for &ldquo;original, privately authored benchmarks&rdquo; <span class="cite-i">[S44]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 14 CTA -->
+<section class="slide s-cta" data-label="Try it" data-src="Repository: github.com/nitya-prakash-pandey-2005/forgebench · MIT licence">
+  <div class="cta-left">
+    <div class="eyebrow">Try it</div>
+    <h1 class="mega">Point it at<br>your codebase<span class="dot">.</span></h1>
+    <div class="panel term">
+      <div class="term-bar"><i></i><i></i><i></i><span>three commands &middot; offline &middot; no API key</span></div>
+<pre><span class="pr">$</span> pip install -e ".[dashboard]"
+<span class="pr">$</span> python -m forgebench run --profile demo --strict
+<span class="cm">  16 proven tasks in ~51 s</span>
+<span class="pr">$</span> python -m forgebench dashboard --runs submission/sample_run</pre>
+    </div>
+    <div class="repo">github.com/<b>nitya-prakash-pandey-2005/forgebench</b></div>
+    <p class="ask"><b>Our ask:</b> run it on one of your codebases and tell us which task families your evaluators need next.</p>
+  </div>
+  <div class="cta-right">
+    <div class="reactor" data-size="700" data-frac="1" data-ring="FORGEBENCH · PROOF-CARRYING CODING TASKS · ">
+      <div class="r-core"><div class="r-thanks">Thank<br>you<span class="dot">.</span></div></div>
+    </div>
+    <div class="sticker gold" style="right:60px;top:170px;transform:rotate(6deg)">243 / 243 verified</div>
+  </div>
+</section>
+
+<script src="deck.js"></script>
+</body>
+</html>

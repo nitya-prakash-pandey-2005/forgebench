@@ -34,7 +34,7 @@ const REVIEW_LABEL: Record<string, string> = { approve: "accepted", reject: "rej
 
 const col = createColumnHelper<TaskRow>();
 const columns = [
-  col.accessor((r) => (r.valid ? 1 : 0), { id: "valid", header: "", size: 34, cell: (c) => <span className={cn("mx-auto block size-2 rounded-full", c.getValue() ? "bg-ok shadow-[0_0_8px_#4ade80]" : "bg-bad")} aria-label={c.getValue() ? "valid" : "rejected"} /> }),
+  col.accessor((r) => (r.valid ? 1 : 0), { id: "valid", header: "", size: 34, cell: (c) => <span className={cn("mx-auto block size-2 rounded-full", c.getValue() ? "bg-ok shadow-[0_0_8px_#46f2a0]" : "bg-bad")} aria-label={c.getValue() ? "valid" : "rejected"} /> }),
   col.accessor((r) => r.title ?? r.id, {
     id: "title", header: "Task", size: 420,
     cell: (c) => (
@@ -48,7 +48,7 @@ const columns = [
   col.accessor("generator", { header: "Generator", size: 118, cell: (c) => <span className="truncate text-[12px] text-muted">{c.getValue() ?? "–"}</span> }),
   col.accessor("difficulty", {
     header: "Difficulty", size: 104,
-    cell: (c) => <span className="inline-flex items-center gap-1.5 text-[12px] text-muted"><span className="size-1.5 rounded-full" style={{ background: DIFF_COLOR[String(c.getValue())] ?? "#5d6279" }} />{c.getValue() ?? "–"}</span>,
+    cell: (c) => <span className="inline-flex items-center gap-1.5 text-[12px] text-muted"><span className="size-1.5 rounded-full" style={{ background: DIFF_COLOR[String(c.getValue())] ?? "#2b5266" }} />{c.getValue() ?? "–"}</span>,
   }),
   col.accessor((r) => r.tier ?? (r.origin === "variant" ? "variant" : "root"), {
     id: "tier", header: "Tier", size: 84,
@@ -61,7 +61,7 @@ const columns = [
       const r = c.row.original;
       return (
         <div className="flex items-center gap-2">
-          <div className="h-1 w-10 overflow-hidden rounded-full bg-white/[0.07]"><div className="h-full rounded-full" style={{ width: `${(isNum(v) ? v : 0) * 100}%`, background: isNum(v) && v >= 0.8 ? "#ff7a45" : "#5d6279" }} /></div>
+          <div className="h-1 w-10 overflow-hidden rounded-full bg-arc/[0.07]"><div className="h-full rounded-full" style={{ width: `${(isNum(v) ? v : 0) * 100}%`, background: isNum(v) && v >= 0.8 ? "#f5b83d" : "#2b5266" }} /></div>
           <span className="font-mono text-[11.5px] tnum text-muted">{pct(v)}</span>
           {r.amplified && <span title="hardened by amplification" className="text-[10px] text-warn">▲</span>}
         </div>
@@ -136,14 +136,14 @@ export default function Explorer() {
   if (q.error) return <ErrorBox error={q.error} />;
   return (
     <div>
-      <PageHeader eyebrow="Task explorer" title={<>Every task, <span className="text-muted">proof attached</span></>} right={<div className="text-[12.5px] text-muted"><span className="font-mono text-fg">{num(filtered.length)}</span> of {num(rows.length)} tasks</div>}>
+      <PageHeader eyebrow="Task explorer" subtitle="Every task the factory minted, each with its requirements, reference fix, hidden tests and certificate." title={<>Every task, <span className="text-muted">proof attached</span></>} right={<div className="text-[12.5px] text-muted"><span className="font-mono text-fg">{num(filtered.length)}</span> of {num(rows.length)} tasks</div>}>
         Filter by generator, kind, difficulty, tier or validity. Click a row to open its requirements, reference diff, hidden tests and certificate. Press <kbd className="font-mono text-fg">Ctrl K</kbd> to jump anywhere.
       </PageHeader>
       <div className="grid gap-5 lg:grid-cols-[220px_1fr]">
         <aside aria-label="Filters" className="space-y-4">
           <div className="relative">
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" />
-            <input value={search} onChange={(e) => { setSearch(e.target.value); setParam("q", e.target.value || null); }} placeholder="Search id, title, tag…" aria-label="Search tasks" className="h-9 w-full rounded-lg border border-line-strong bg-white/[0.03] pl-8 pr-3 text-[13px] text-fg outline-none placeholder:text-dim focus:border-ember/50" />
+            <input value={search} onChange={(e) => { setSearch(e.target.value); setParam("q", e.target.value || null); }} placeholder="Search id, title, tag…" aria-label="Search tasks" className="h-9 w-full rounded-[3px] border border-line-strong bg-arc/[0.03] pl-8 pr-3 text-[13px] text-fg outline-none placeholder:text-dim focus:border-ember/50" />
           </div>
           {anyFilter && <Button size="sm" variant="subtle" onClick={clearAll} className="w-full"><FilterX size={13} /> Clear filters</Button>}
           {q.isLoading && <Skeleton className="h-64" />}
@@ -158,9 +158,9 @@ export default function Explorer() {
                   {vals.slice(0, 12).map(([val, n]) => {
                     const on = filters[key]?.has(val) ?? false;
                     return (
-                      <label key={val} className={cn("flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-[12.5px] hover:bg-white/[0.04]", on ? "text-fg" : "text-muted", n === 0 && !on && "opacity-50")}>
-                        <input type="checkbox" checked={on} onChange={() => toggle(key, val)} className="size-3.5 accent-[#ff7a45]" />
-                        {key === "difficulty" && <span className="size-1.5 rounded-full" style={{ background: DIFF_COLOR[val] ?? "#5d6279" }} />}
+                      <label key={val} className={cn("flex cursor-pointer items-center gap-2 rounded-[3px] px-1.5 py-1 text-[12.5px] hover:bg-arc/[0.04]", on ? "text-fg" : "text-muted", n === 0 && !on && "opacity-50")}>
+                        <input type="checkbox" checked={on} onChange={() => toggle(key, val)} className="size-3.5 accent-[#f5b83d]" />
+                        {key === "difficulty" && <span className="size-1.5 rounded-full" style={{ background: DIFF_COLOR[val] ?? "#2b5266" }} />}
                         {key === "tier" && <span className="size-1.5 rounded-full" style={{ background: tierColor(val) }} />}
                         <span className="truncate">{val}</span>
                         <span className="ml-auto font-mono text-[11px] tnum text-dim">{n}</span>
@@ -175,7 +175,7 @@ export default function Explorer() {
 
         <Card className="overflow-hidden">
           <div role="table" aria-label="Tasks" aria-rowcount={tableRows.length} className="min-w-0">
-            <div role="rowgroup" className="border-b border-line bg-white/[0.02]">
+            <div role="rowgroup" className="border-b border-line bg-arc/[0.02]">
               {table.getHeaderGroups().map((hg) => (
                 <div role="row" key={hg.id} className="grid items-center gap-2.5 px-4" style={{ gridTemplateColumns: gridTemplate }}>
                   {hg.headers.map((h) => {
@@ -216,7 +216,7 @@ export default function Explorer() {
                           if (e.key === "ArrowDown") (e.currentTarget.nextElementSibling as HTMLElement | null)?.focus();
                           if (e.key === "ArrowUp") (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
                         }}
-                        className="absolute left-0 right-0 grid cursor-pointer items-center gap-2.5 border-b border-line/60 px-4 transition-colors hover:bg-white/[0.035] focus:bg-white/[0.05] focus:outline-none"
+                        className="absolute left-0 right-0 grid cursor-pointer items-center gap-2.5 border-b border-line/60 px-4 transition-colors hover:bg-arc/[0.035] focus:bg-arc/[0.05] focus:outline-none"
                         style={{ top: vi.start, height: vi.size, gridTemplateColumns: gridTemplate }}
                       >
                         {row.getVisibleCells().map((c) => (

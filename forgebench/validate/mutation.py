@@ -434,8 +434,11 @@ class MutationTester:
 
     # ------------------------------------------------------------ evaluation
     def variant_timeout(self, reference_duration_s: float) -> float:
-        return max(self.min_timeout_s,
-                   min(self.max_timeout_s, self.timeout_factor * float(reference_duration_s) + 2.0))
+        ref = float(reference_duration_s)
+        # the cap never cuts a run below 3x the reference time: a real project's suite (more-itertools: ~30 s)
+        # would otherwise time out on every stress / mutant run. Fast suites (ref <= 5.6 s) are unchanged.
+        cap = max(self.max_timeout_s, 3.0 * ref + 2.0)
+        return max(self.min_timeout_s, min(cap, self.timeout_factor * ref + 2.0))
 
     def evaluate(self, task: Task, mutants: Sequence[Mutant], reference_duration_s: Optional[float] = None,
                  extra_variants: Sequence[Variant] = ()) -> Tuple[MutationResult, Dict[str, VariantResult], Dict[str, Any]]:

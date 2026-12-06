@@ -46,6 +46,27 @@ No number in the README, deck or docs may differ from this sheet.
 - 8 base tasks (flagship "add discount codes" first) + 1 re-validated variant each = 16 tasks, 0 rejected, all components real.
 - Wall time 50.9 s; `verify-repro` runs took 44.6-59.8 s (same seed -> byte-identical tasks.jsonl `94b19fd0...`; seed 8 -> different).
 
+## codebase/ - real open-source codebases (6 Dec 2026)
+
+Tasks minted from two real projects the factory had never seen, cloned at fixed commits:
+
+| Project | Commit | Licence |
+|---|---|---|
+| [more-itertools](https://github.com/more-itertools/more-itertools) | `2fcba76555fe5dec0ccccc6b30e6dda584b288d2` | MIT (`LICENSE`) |
+| [toolz](https://github.com/pytoolz/toolz) | `451af60dec590a6010e2babdbf391ea8f815122f` | BSD-3-Clause (`LICENSE.txt`) |
+
+```bash
+python -m forgebench run --profile demo --repo out/ext/more-itertools --repo out/ext/toolz   --git-repo out/ext/more-itertools --git-repo out/ext/toolz --generators repo_bug,git_miner   --n 10 --seed 7 --timeout 300 --workers 4 --strict --out out/runs/codebase-a
+```
+
+- 10 base tasks, **10/10 passed the proof gate**, 0 flaky, 0 rejected; controls null 0/10, reference 10/10; all 16 components real.
+- 5 tasks mined from real bug-fix commits in the projects' git history (`git_miner`): toolz #603 (`partition_all`), toolz #635 (`interpose`), more-itertools #1308 (`bucket`), `all_unique` falsey key, `chunked_even` chunk-size validation. 5 tasks are injected, verified bugs (`repo_bug`).
+- Hidden tests: 20 FAIL_TO_PASS, 5,388 PASS_TO_PASS (each project's own suite); mean mutation score 0.93 (90 % of tasks >= 0.8); contamination screen 0 flagged.
+- Every task records `source.url`, `source.commit`, `source.license_file` and any quarantined tests (flaky, slow over 5 s, or failing on the clean repository) with the reason.
+- Variants: 0 of 10 passed re-validation on these suites, so the run exports base tasks only.
+- Wall time 1,856 s on a 12-thread laptop (more-itertools' own suite takes ~28 s per run).
+- tasks.jsonl sha256 `f5f11b52fb8ca693ca10356b92fe4e77fa1d7cb631f5b805df2cca135bf7edf6`. A second run with the same command (`out/runs/codebase-b`) produced a **byte-identical** tasks.jsonl (same SHA).
+
 ## Flagship task: "add discount codes to a shopping app" (ShopCart)
 
 - 9 Given/When/Then acceptance criteria, each mapped to >= 1 hidden test; multi-file reference (new `discounts.py` + errors, cart, orders, `__init__`); all 78 existing ShopCart tests kept as PASS_TO_PASS.
@@ -53,6 +74,6 @@ No number in the README, deck or docs may differ from this sheet.
 
 ## Engineering
 
-- Test suite: 224 passed, 1 skipped (Docker daemon not running) - `python -m pytest -q`.
+- Test suite: 277 passed, 2 skipped (Docker image not pulled locally; tests never pull images) - `python -m pytest -q`.
 - Seed library: 56 Python + 12 JavaScript seed functions (15 domains), 2 seed apps (ShopCart 78 tests, LendLib 44 tests), 9 feature templates, 12-commit replayable git histories.
 - 11 variators across 3 tiers; 6 solver back-ends (null, reference, heuristic, Ollama, OpenAI-compatible, LiteLLM).

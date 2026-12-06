@@ -1,4 +1,37 @@
-# Demo video script (3 minutes)
+# Demo video
+
+**Final video: [`submission/ForgeBench_Demo.mp4`](ForgeBench_Demo.mp4)** (1920x1080, 4 min 12 s, narrated in Indian English by the `en-IN-PrabhatNeural` voice). It is recorded automatically from the running dashboard, so every frame shows real data:
+
+```bash
+python -m forgebench dashboard --runs submission/sample_run          # terminal 1
+pip install edge-tts imageio-ffmpeg                                  # terminal 2
+python submission/video/make_voice.py                                # narration, one mp3 per scene
+node submission/video/record.mjs http://127.0.0.1:8765               # drives headless Edge through the scenes
+python submission/video/mux.py                                       # -> submission/ForgeBench_Demo.mp4
+```
+
+Scenes and narration ([`submission/video/scenes.json`](video/scenes.json)):
+
+| Scene | Screen | Narration |
+|---|---|---|
+| 01-boot | `/?run=full` | Coding benchmarks are failing their own tests. OpenAI stopped reporting SWE-bench Verified after finding flawed tests or descriptions in 59.4 percent of the problems it audited. This is ForgeBench: a factory that mints real-world coding tasks from existing codebases, and only exports the ones it can prove. |
+| 02-overview | `/?run=full` | This is our full sample run. 64 tasks generated, 62 passed the proof gate, 181 re-validated variants, and 243 exported tasks. The gate rejected seven candidates, all for leakage. |
+| 03-forge | `/forge?run=full` | Now watch it forge live. One click runs the whole pipeline offline, with no API key. Each task is generated, proven in a sandbox, varied, and proven again, and every stage streams in as it happens. |
+| 04-flagship | `/flagship?run=full` | The flagship task follows the organisers' own example: add discount codes to a shopping app. Nine Given, When, Then acceptance criteria, each linked to the hidden tests that prove it. The reference is a multi-file patch, and all 78 existing ShopCart tests must stay green. Eleven of eleven gate checks passed, and sixteen of twenty mutants were killed. |
+| 05-replay | `/flagship?run=full` | Don't trust the badge. Proof replay recomputes the hashes and re-runs the hidden tests from scratch, on this machine, while you watch. |
+| 06-families | `/families?run=full` | Every task grows a family of surface, structural and semantic variants, and each one is re-proven from scratch. Semantic variants sit furthest from their parent, at 0.331 on average. So the challenges are genuinely different, not copies. |
+| 07-calibration | `/calibration?run=llm` | We calibrate difficulty against a real model. A local Qwen 2.5, seven billion parameters, solves 12 of 16 tasks: all eight bug fixes, but only four of eight features. Renamed variants act as a memorisation probe. |
+| 08-evidence | `/evidence?run=full` | Different, reliable and repeatable, with evidence for each. 676 of 676 acceptance criteria are tested, the mean mutation score is 0.925, every one of the 243 certificates re-checks, and the same seed produces a byte-identical dataset. |
+| 08b-codebase | `/tasks?run=codebase` | And it works on code it has never seen. Pointed at two real open-source projects, toolz and more-itertools, it mined five real bug-fix commits from their git history, injected five more verified bugs, and proved all ten, with the licence and commit recorded on every task. |
+| 09-studio | `/studio?run=full` | Task Studio brings your own codebase. Point it at any Python project, and ForgeBench mints and proves tasks from it, right in the browser. |
+| 10-builder | `/builder?run=full` | The Dataset Builder slices the run by family, difficulty and tier, then exports a SWE-bench or Hugging Face bundle with a checksummed manifest. |
+| 11-copilot | `/?run=full` | And JARVIS, the offline copilot, answers questions about the run from its own files, and cites every task it uses. |
+| 12-review | `/review?run=full` | Experts only look where the evidence points: the report card flags seven of 243 tasks, ranked by risk, and every decision is saved. |
+| 13-galaxy | `/galaxy?run=full` | Anyone can re-verify every certificate in about a minute, and the export is SWE-bench compatible. ForgeBench: proof, not promises. |
+
+---
+
+# Manual recording script (alternative, 3 minutes)
 
 Format: screen recording at 1920x1080, voice-over, no face cam needed. Record the terminal in a large font (>= 18 pt) and the browser at 100-125 % zoom. All numbers are from `submission/sample_run/NUMBERS.md`; say them exactly as written here.
 

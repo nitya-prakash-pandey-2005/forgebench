@@ -36,14 +36,14 @@ function Preview({ item }: { item: ReviewItem }) {
         <button type="button" onClick={() => navigate(`/task/${encodeURIComponent(item.id)}`)} className="mt-1 inline-flex items-center gap-1 text-[12px] text-ember-2 hover:underline">open full task <ArrowUpRight size={12} /></button>
       </div>
       {(item.hints ?? []).length > 0 && (
-        <div className="rounded-xl border border-warn/25 bg-warn/[0.05] p-3">
+        <div className="rounded-[3px] border border-warn/25 bg-warn/[0.05] p-3">
           <div className="mb-1 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-warn"><Lightbulb size={12} /> why it is in the queue</div>
           <ul className="space-y-0.5">{item.hints!.map((h) => <li key={h} className="text-[12.5px] text-fg/90">• {h}</li>)}</ul>
         </div>
       )}
       <div className="grid grid-cols-3 gap-3 text-center">
         {[["mutation", pct(item.mutation_score)], ["solved", pct(item.pass_rate)], ["tests", num(item.n_tests)]].map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-line bg-white/[0.02] py-2.5"><div className="text-[18px] font-semibold tnum">{v}</div><div className="text-[10.5px] uppercase tracking-wider text-dim">{k}</div></div>
+          <div key={k} className="rounded-[3px] border border-line bg-arc/[0.02] py-2.5"><div className="text-[18px] font-semibold tnum">{v}</div><div className="text-[10.5px] uppercase tracking-wider text-dim">{k}</div></div>
         ))}
       </div>
       {!d ? <Skeleton className="h-40" /> : (
@@ -53,7 +53,7 @@ function Preview({ item }: { item: ReviewItem }) {
               <li key={c.key} className="flex items-center gap-2 text-[12px]"><StateIcon state={c.state} /><span className="truncate text-muted">{c.label ?? c.key}</span></li>
             ))}
           </ul>
-          <div className="prose-fb max-h-56 overflow-auto rounded-xl border border-line bg-black/20 px-4 py-2 text-[13px]">
+          <div className="prose-fb max-h-56 overflow-auto rounded-[3px] border border-line bg-black/20 px-4 py-2 text-[13px]">
             <Markdown remarkPlugins={[remarkGfm]}>{String(d.task?.prompt ?? "").slice(0, 3000)}</Markdown>
           </div>
         </>
@@ -99,6 +99,7 @@ export default function Review() {
     <div className="space-y-5">
       <PageHeader
         eyebrow="Expert in the loop"
+        subtitle="A human expert sees the riskiest tasks first and accepts, flags or rejects each one."
         title={<>Review queue <span className="text-muted">· the riskiest tasks first</span></>}
         right={<a href={runPath(run ?? "", "/review/approved.jsonl")} download><Button variant="outline"><Download size={14} /> approved.jsonl</Button></a>}
       >
@@ -106,14 +107,14 @@ export default function Review() {
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[["Accepted", c.approved, "#4ade80"], ["Needs fix", c.flagged, "#fbbf24"], ["Rejected", c.rejected, "#fb7185"], ["Pending", c.pending, "#9095ab"]].map(([l, v, col]) => (
+        {[["Accepted", c.approved, "#46f2a0"], ["Needs fix", c.flagged, "#ffb547"], ["Rejected", c.rejected, "#ff4d57"], ["Pending", c.pending, "#8aa3b5"]].map(([l, v, col]) => (
           <div key={String(l)} className="card px-4 py-3">
             <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.1em] text-muted"><span className="size-1.5 rounded-full" style={{ background: String(col) }} />{l}</div>
             <div className="mt-1 text-[24px] font-semibold tnum">{num(v as number)}</div>
           </div>
         ))}
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.05]" role="progressbar" aria-valuenow={decided} aria-valuemax={total} aria-label="Review progress">
+      <div className="h-1.5 overflow-hidden rounded-full bg-arc/[0.05]" role="progressbar" aria-valuenow={decided} aria-valuemax={total} aria-label="Review progress">
         <div className="flex h-full">
           <motion.div className="bg-ok" animate={{ width: `${((c.approved ?? 0) / Math.max(1, total)) * 100}%` }} />
           <motion.div className="bg-warn" animate={{ width: `${((c.flagged ?? 0) / Math.max(1, total)) * 100}%` }} />
@@ -142,13 +143,13 @@ export default function Review() {
                 const ui = i.decision && i.decision in DECISION_UI ? DECISION_UI[i.decision as keyof typeof DECISION_UI] : null;
                 return (
                   <motion.li key={i.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: 30 }}>
-                    <button type="button" onClick={() => setSelId(i.id)} aria-current={on} className={cn("flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors", on ? "bg-white/[0.07]" : "hover:bg-white/[0.03]")}>
+                    <button type="button" onClick={() => setSelId(i.id)} aria-current={on} className={cn("flex w-full items-center gap-3 rounded-[3px] px-3 py-2.5 text-left transition-colors", on ? "bg-arc/[0.07]" : "hover:bg-arc/[0.03]")}>
                       <span className="w-9 shrink-0 text-center font-mono text-[11px] tnum text-dim" title="risk priority">{num(i.priority, 1)}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] text-fg">{i.title ?? i.id}</span>
                         <span className="block truncate text-[11px] text-dim">{(i.hints ?? []).join(" · ") || "no risk signals"}</span>
                       </span>
-                      {ui ? <span className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]", ui.cls, ui.on)}><ui.icon size={11} />{ui.label}</span> : <span className="text-[11px] text-dim">pending</span>}
+                      {ui ? <span className={cn("inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 text-[11px]", ui.cls, ui.on)}><ui.icon size={11} />{ui.label}</span> : <span className="text-[11px] text-dim">pending</span>}
                     </button>
                   </motion.li>
                 );

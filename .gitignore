@@ -12,3 +12,11 @@ SPEC.md
 docs/status/
 research/RECOMMENDATIONS.md
 research/SPEC_DELTAS.md
+
+# official Innodata slide template (organizer asset, not ours to redistribute)
+Innodata _ IDEA SUBMISSION.pptx
+
+# local-only working folders (cloned third-party repos, video frames)
+out/ext/
+out/video/
+out/live/

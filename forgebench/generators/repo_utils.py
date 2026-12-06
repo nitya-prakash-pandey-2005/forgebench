@@ -38,7 +38,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 __all__ = [
     "SEEDS_REPOS_DIR", "RepoSnapshot", "RepoError", "RepoTooLargeError", "load_repo", "bundled_repo_paths",
-    "bundled_repo", "collect_files", "is_test_path", "is_test_file", "is_source_module", "detect_license",
+    "bundled_repo", "collect_files", "is_test_path", "is_test_file", "is_source_module", "detect_license", "git_provenance", "add_pythonpath_ini", "has_pytest_config",
     "detect_pythonpath", "pytest_command", "static_test_ids", "function_spans", "enclosing_function",
     "humanize_test_name", "Variant", "VariantResult", "run_variants", "GitRepo", "GitCommit", "git_env",
     "rmtree_robust", "content_digest", "split_files", "verify_task", "verify_tasks", "probe_divergence", "describe_divergence",
@@ -65,7 +65,7 @@ NON_SOURCE_TOP_DIRS = frozenset({"docs", "doc", "examples", "example", "scripts"
                                  "ci", ".github", "contrib", "demo", "demos"})
 NON_SOURCE_FILES = frozenset({"setup.py", "noxfile.py", "fabfile.py", "conftest.py", "manage.py"})
 
-DEFAULT_MAX_FILE_BYTES = 256_000
+DEFAULT_MAX_FILE_BYTES = 512_000
 DEFAULT_MAX_TOTAL_BYTES = 3_000_000
 DEFAULT_MAX_FILES = 600
 
@@ -270,10 +270,36 @@ def _ini_has_addopts(files: Mapping[str, str]) -> bool:
     return False
 
 
+#: Marker line of the ``pytest.ini`` ForgeBench adds to a src-layout workspace that has no pytest config.
+PYTHONPATH_INI_MARKER = "# Added by ForgeBench: src-layout import root for the hidden tests."
+
+
+def has_pytest_config(files: Mapping[str, str]) -> bool:
+    """True if the workspace root carries its own pytest configuration (so pytest never looks above it)."""
+    if "pytest.ini" in files:
+        return True
+    checks = (("tox.ini", r"^\[pytest\]"), ("setup.cfg", r"^\[tool:pytest\]"),
+              ("pyproject.toml", r"^\[tool\.pytest(\.ini_options)?\]"))
+    return any(re.search(rx, files.get(name, ""), re.M) for name, rx in checks)
+
+
+def add_pythonpath_ini(files: Mapping[str, str], pythonpath: Sequence[str]) -> Dict[str, str]:
+    """``files`` plus a minimal root ``pytest.ini`` setting ``pythonpath`` when the repo needs one and has none.
+
+    pytest resolves the ``pythonpath`` option relative to the directory of the ini file it found. A src-layout
+    repository without its own pytest config would otherwise pick up the sandbox's guard ``pytest.ini`` one level
+    above the workspace, and ``-o pythonpath=src`` would point outside the workspace (``ModuleNotFoundError``).
+    """
+    out = dict(files)
+    if pythonpath and not has_pytest_config(files):
+        out["pytest.ini"] = "\n".join(["[pytest]", PYTHONPATH_INI_MARKER, "pythonpath = " + " ".join(pythonpath), ""])
+    return dict(sorted(out.items()))
+
+
 def pytest_command(files: Mapping[str, str], pythonpath: Sequence[str] = ()) -> List[str]:
     """The test command for a workspace: plain ``python -m pytest -q`` plus what the repo needs."""
     cmd = ["python", "-m", "pytest", "-q"]
-    if pythonpath:
+    if pythonpath and PYTHONPATH_INI_MARKER not in files.get("pytest.ini", ""):
         cmd += ["-o", "pythonpath=" + " ".join(pythonpath)]
     if _ini_has_addopts(files):
         cmd += ["-o", "addopts="]
@@ -306,6 +332,17 @@ class RepoSnapshot:
     pythonpath: List[str] = field(default_factory=list)
     bundled: bool = False
     manifest: Dict[str, Any] = field(default_factory=dict)
+    commit: Optional[str] = None        # git HEAD of an outside repository (provenance); None for seeds / non-git
+    remote: Optional[str] = None        # public https origin URL of an outside repository, if any
+    license_file: Optional[str] = None  # top-level licence file the licence id was read from
+    quarantined: Dict[str, str] = field(default_factory=dict)  # test id -> reason (slow / flaky), outside repos
+
+    def deselect_args(self) -> List[str]:
+        """pytest ``--deselect`` arguments for the quarantined tests (sorted, deterministic)."""
+        out: List[str] = []
+        for tid in sorted(self.quarantined):
+            out += ["--deselect", tid]
+        return out
 
     @property
     def digest(self) -> str:
@@ -326,7 +363,7 @@ class RepoSnapshot:
 
     @property
     def test_command(self) -> List[str]:
-        return pytest_command(self.files, self.pythonpath)
+        return pytest_command(self.files, self.pythonpath) + self.deselect_args()
 
     def without_tests(self) -> Dict[str, str]:
         return {rel: text for rel, text in self.files.items() if not is_test_path(rel)}
@@ -371,6 +408,8 @@ def load_repo(path: os.PathLike, name: Optional[str] = None, *, max_file_bytes: 
     if not files:
         raise RepoError(f"no usable text files in {path}")
     pythonpath = list(manifest.get("pythonpath", detect_pythonpath(files)))
+    if not manifest:
+        files = add_pythonpath_ini(files, pythonpath)
     license_id = manifest.get("license") or detect_license(files)
     bundled = False
     try:
@@ -378,6 +417,9 @@ def load_repo(path: os.PathLike, name: Optional[str] = None, *, max_file_bytes: 
         bundled = True
     except ValueError:
         pass
+    commit = remote = None
+    if not bundled:
+        commit, remote = git_provenance(root)
     return RepoSnapshot(
         name=str(name or manifest.get("name") or root.name),
         root=str(root),
@@ -389,7 +431,37 @@ def load_repo(path: os.PathLike, name: Optional[str] = None, *, max_file_bytes: 
         pythonpath=pythonpath,
         bundled=bundled,
         manifest=manifest,
+        commit=commit,
+        remote=remote,
+        license_file=next((n for n in LICENSE_FILE_NAMES if n in files), None),
     )
+
+
+def git_provenance(root: os.PathLike) -> Tuple[Optional[str], Optional[str]]:
+    """``(HEAD sha, public https origin)`` when ``root`` is the top level of a git work tree, else ``(None, None)``.
+
+    Only the repository's own top level counts: a folder nested inside some other repository (for example the
+    bundled seed apps inside the ForgeBench checkout) gets no commit, so its tasks stay byte-identical across
+    ForgeBench commits. Credentials embedded in a remote URL are never recorded.
+    """
+    if shutil.which("git") is None:
+        return None, None
+    repo = GitRepo(root)
+    try:
+        top = repo.run("rev-parse", "--show-toplevel", check=True).decode("utf-8", "replace").strip()
+    except (RepoError, OSError, subprocess.SubprocessError):
+        return None, None
+    if not top or os.path.normcase(str(Path(top).resolve())) != os.path.normcase(str(Path(root).resolve())):
+        return None, None
+    sha = repo.head()
+    remote: Optional[str] = None
+    try:
+        url = repo.run("config", "--get", "remote.origin.url", check=False).decode("utf-8", "replace").strip()
+    except (OSError, subprocess.SubprocessError):
+        url = ""
+    if url.startswith("https://") and "@" not in url.split("/", 3)[2]:
+        remote = url[:-4] if url.endswith(".git") else url
+    return sha, remote
 
 
 def bundled_repo_paths() -> List[Path]:
@@ -551,6 +623,7 @@ class VariantResult:
     messages: Dict[str, str] = field(default_factory=dict)      # node id -> short crash message
     coverage: Dict[str, Dict[str, List[int]]] = field(default_factory=dict)  # node id -> {path: lines}
     collect_errors: Dict[str, str] = field(default_factory=dict)
+    durations: Dict[str, float] = field(default_factory=dict)   # node id -> setup + call + teardown seconds
     exit_code: Optional[int] = None
     timed_out: bool = False
     crashed: bool = False
@@ -600,6 +673,7 @@ def crash_message(report):
 class Collector:
     def __init__(self, trace_files, trace):
         self.outcomes, self.messages, self.coverage, self.collect_errors = {}, {}, {}, {}
+        self.durations = {}
         self.trace_files, self.trace = trace_files, trace
         self._cache, self._current = {}, None
 
@@ -636,6 +710,7 @@ class Collector:
 
     def pytest_runtest_logreport(self, report):
         nid = report.nodeid
+        self.durations[nid] = round(self.durations.get(nid, 0.0) + float(getattr(report, "duration", 0.0) or 0.0), 4)
         if report.when == "call":
             outcome = report.outcome
             if hasattr(report, "wasxfail"):
@@ -767,7 +842,8 @@ def main():
         purge_modules(ws_norm)
         record = {"index": index, "label": variant.get("label", str(index)), "outcomes": collector.outcomes,
                   "messages": collector.messages, "coverage": collector.coverage,
-                  "collect_errors": collector.collect_errors, "exit_code": exit_code,
+                  "collect_errors": collector.collect_errors, "durations": collector.durations,
+                  "exit_code": exit_code,
                   "timed_out": interrupted, "duration_s": round(duration, 3)}
         with open(cfg["results"], "a", encoding="utf-8") as out:
             out.write(json.dumps(record, sort_keys=True) + "\n")
@@ -852,10 +928,7 @@ def run_variants(base_files: Mapping[str, str], variants: Sequence[Variant], *, 
                 proc = subprocess.Popen([python or sys.executable, driver, cfg_path], cwd=ws, env=env,
                                         stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                         creationflags=flags)
-                try:
-                    proc.wait(timeout=budget)
-                except subprocess.TimeoutExpired:
-                    _kill_tree(proc)
+                _wait_driver(proc, results_path, budget, startup_timeout_s, variant_timeout_s)
             done = _read_results(results_path)
             for record in done:
                 i = int(record["index"])
@@ -863,7 +936,8 @@ def run_variants(base_files: Mapping[str, str], variants: Sequence[Variant], *, 
                     results[i] = VariantResult(
                         label=str(record.get("label", i)), outcomes=dict(record.get("outcomes", {})),
                         messages=dict(record.get("messages", {})), coverage=dict(record.get("coverage", {})),
-                        collect_errors=dict(record.get("collect_errors", {})), exit_code=record.get("exit_code"),
+                        collect_errors=dict(record.get("collect_errors", {})),
+                        durations=dict(record.get("durations", {})), exit_code=record.get("exit_code"),
                         timed_out=bool(record.get("timed_out")), duration_s=float(record.get("duration_s", 0.0)))
             nxt = next((i for i in range(start, len(variants)) if results[i] is None), None)
             if nxt is None:
@@ -877,6 +951,42 @@ def run_variants(base_files: Mapping[str, str], variants: Sequence[Variant], *, 
         rmtree_robust(base)
 
 
+def _count_lines(path: str) -> int:
+    try:
+        with open(path, "rb") as fh:
+            return sum(1 for _ in fh)
+    except OSError:
+        return 0
+
+
+def _wait_driver(proc: subprocess.Popen, results_path: str, budget: float, startup_timeout_s: float,
+                 variant_timeout_s: float) -> None:
+    """Wait for a driver; kill it once it stops making progress.
+
+    The in-process watchdog cannot interrupt a hang inside C code (``list(itertools.count())`` after an injected
+    bug), so the parent also watches the results file: no new variant record within ``variant_timeout_s`` + 10 s
+    (plus the start-up allowance before the first record) means the driver is stuck. ``run_variants`` then
+    records that variant as timed out and resumes after it, instead of waiting out the whole batch budget.
+    """
+    t0 = last = time.monotonic()
+    seen = _count_lines(results_path)
+    first = True
+    while True:
+        try:
+            proc.wait(timeout=1.0)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+        now = time.monotonic()
+        count = _count_lines(results_path)
+        if count != seen:
+            seen, last, first = count, now, False
+        stall = variant_timeout_s + 10.0 + (startup_timeout_s if first else 0.0)
+        if now - last > stall or now - t0 > budget:
+            _kill_tree(proc)
+            return
+
+
 def _task_pythonpath(task: Any) -> List[str]:
     cmd = list(task.tests.command)
     for i, item in enumerate(cmd[:-1]):
@@ -885,21 +995,33 @@ def _task_pythonpath(task: Any) -> List[str]:
     return []
 
 
+def _task_deselect(task: Any) -> List[str]:
+    """The ``--deselect <id>`` pairs of a task's test command (quarantined tests of an outside repo)."""
+    cmd = [str(c) for c in task.tests.command]
+    out: List[str] = []
+    for i, item in enumerate(cmd[:-1]):
+        if item == "--deselect":
+            out += ["--deselect", cmd[i + 1]]
+    return out
+
+
 def verify_tasks(tasks: Sequence[Any], *, variant_timeout_s: float = 60.0) -> List[Dict[str, Any]]:
     """:func:`verify_task` for many tasks; tasks sharing a workspace run in ONE driver process."""
     groups: Dict[Tuple[str, Tuple[str, ...]], List[int]] = {}
     for i, task in enumerate(tasks):
         base = {blob.path: blob.content for blob in task.workspace}
-        groups.setdefault((content_digest(base), tuple(_task_pythonpath(task))), []).append(i)
+        groups.setdefault((content_digest(base), tuple(_task_pythonpath(task)), tuple(_task_deselect(task))),
+                          []).append(i)
     reports: List[Dict[str, Any]] = [{} for _ in tasks]
-    for (_digest, pythonpath), indexes in sorted(groups.items()):
+    for (_digest, pythonpath, deselect), indexes in sorted(groups.items()):
         base = {blob.path: blob.content for blob in tasks[indexes[0]].workspace}
         variants: List[Variant] = []
         for i in indexes:
             hidden = {blob.path: blob.content for blob in tasks[i].tests.files}
             ref = {blob.path: blob.content for blob in tasks[i].reference_solution}
             variants += [Variant(f"original{i}", write=dict(hidden)), Variant(f"reference{i}", write={**hidden, **ref})]
-        results = run_variants(base, variants, sys_path=list(pythonpath), variant_timeout_s=variant_timeout_s)
+        results = run_variants(base, variants, sys_path=list(pythonpath), args=list(deselect),
+                               variant_timeout_s=variant_timeout_s)
         for k, i in enumerate(indexes):
             reports[i] = _judge(tasks[i], results[2 * k], results[2 * k + 1])
     return reports

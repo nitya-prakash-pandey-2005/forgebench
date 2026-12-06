@@ -11,19 +11,22 @@ import { useRunQuery } from "../lib/queries";
 import { navigate } from "../lib/router";
 import { cn, DIFF_COLOR, dur, isNum, num, pct, tierColor, when } from "../lib/format";
 import { Badge, Card, CardHeader, CopyButton, Empty, ErrorBox, KV, Meter, Skeleton, StateIcon, Tip } from "../components/ui";
+import { Sticker } from "../components/hud";
 import { Code, Diff } from "../components/Code";
 import { ReviewActions } from "../components/ReviewActions";
+import { ProofReplay } from "../components/live";
+import { useRun } from "../lib/run";
 
 const link = (id: string) => `/task/${encodeURIComponent(id)}`;
 
-function Ring({ value, size = 104, color = "#ff7a45", label }: { value: number | null | undefined; size?: number; color?: string; label?: ReactNode }) {
+function Ring({ value, size = 104, color = "#f5b83d", label }: { value: number | null | undefined; size?: number; color?: string; label?: ReactNode }) {
   const r = size / 2 - 7;
   const c = 2 * Math.PI * r;
   const v = isNum(value) ? Math.max(0, Math.min(1, value)) : 0;
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth={7} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(59 232 255 / 0.07)" strokeWidth={7} />
         <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={7} strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - v) }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }} />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
@@ -57,7 +60,7 @@ function Traceability({ d }: { d: TD }) {
   const hotAcs = new Set(sel?.kind === "test" ? tests.find((t) => t.id === sel.id)?.acs ?? [] : sel?.kind === "ac" ? [sel.id] : []);
   const mapped = reqs.filter((r) => (r.tests ?? []).length).length;
   return (
-    <Card>
+    <Card data-tour="requirements">
       <CardHeader
         icon={<Target size={16} />}
         title="Requirements ↔ hidden tests"
@@ -72,8 +75,8 @@ function Traceability({ d }: { d: TD }) {
               const none = !(r.tests ?? []).length;
               return (
                 <li key={r.id}>
-                  <button type="button" aria-pressed={sel?.kind === "ac" && sel.id === r.id} onClick={() => setSel(sel?.kind === "ac" && sel.id === r.id ? null : { kind: "ac", id: r.id })} className={cn("flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left transition-all", on ? "border-proof/50 bg-proof/[0.08] shadow-[0_0_24px_-10px_#5eead4]" : "border-line hover:border-line-strong hover:bg-white/[0.02]")}>
-                    <span className={cn("mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10.5px] font-semibold", on ? "bg-proof/20 text-proof" : "bg-white/[0.06] text-muted")}>{r.id}</span>
+                  <button type="button" aria-pressed={sel?.kind === "ac" && sel.id === r.id} onClick={() => setSel(sel?.kind === "ac" && sel.id === r.id ? null : { kind: "ac", id: r.id })} className={cn("flex w-full items-start gap-2.5 rounded-[3px] border px-3 py-2 text-left transition-all", on ? "border-proof/50 bg-proof/[0.08] shadow-[0_0_24px_-10px_#3be8ff]" : "border-line hover:border-line-strong hover:bg-arc/[0.02]")}>
+                    <span className={cn("mt-0.5 shrink-0 rounded-[3px] px-1.5 py-0.5 font-mono text-[10.5px] font-semibold", on ? "bg-proof/20 text-proof" : "bg-arc/[0.06] text-muted")}>{r.id}</span>
                     <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-fg/90">{r.text || <span className="text-dim">(criterion text not recorded)</span>}</span>
                     <span className={cn("shrink-0 font-mono text-[10.5px]", none ? "text-bad" : "text-dim")}>{none ? "unmapped" : `${r.tests!.length}×`}</span>
                   </button>
@@ -88,7 +91,7 @@ function Traceability({ d }: { d: TD }) {
             const on = hotTests.has(t.id);
             return (
               <li key={t.id}>
-                <button type="button" aria-pressed={sel?.kind === "test" && sel.id === t.id} onClick={() => setSel(sel?.kind === "test" && sel.id === t.id ? null : { kind: "test", id: t.id })} className={cn("flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all", on ? "border-ember/50 bg-ember/[0.08] shadow-[0_0_24px_-10px_#ff7a45]" : "border-line hover:border-line-strong hover:bg-white/[0.02]")}>
+                <button type="button" aria-pressed={sel?.kind === "test" && sel.id === t.id} onClick={() => setSel(sel?.kind === "test" && sel.id === t.id ? null : { kind: "test", id: t.id })} className={cn("flex w-full items-center gap-2.5 rounded-[3px] border px-3 py-2 text-left transition-all", on ? "border-ember/50 bg-ember/[0.08] shadow-[0_0_24px_-10px_#f5b83d]" : "border-line hover:border-line-strong hover:bg-arc/[0.02]")}>
                   <StateIcon state={t.passed === true ? "pass" : t.passed === false ? "fail" : "na"} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-mono text-[12px] text-fg">{t.name ?? t.id}</span>
@@ -118,7 +121,7 @@ function CodeTabs({ d }: { d: TD }) {
     { v: "reference", label: "Reference files", icon: BadgeCheck, n: f.reference?.length ?? 0 },
   ];
   return (
-    <Card>
+    <Card data-tour="workspace">
       <Tabs.Root defaultValue="diff">
         <Tabs.List aria-label="Code views" className="flex gap-1 overflow-x-auto border-b border-line px-3 pt-2">
           {tabs.map((t) => (
@@ -163,6 +166,7 @@ function CodeTabs({ d }: { d: TD }) {
 
 export default function TaskDetail({ id }: { id: string }) {
   const q = useRunQuery<TD>("task", `/tasks/${encodeURIComponent(id)}`);
+  const { run } = useRun();
   const d = q.data;
   const certRows = useMemo(() => (d?.certificate ? flatten(d.certificate) : []), [d?.certificate]);
   if (q.error) return <ErrorBox error={q.error} />;
@@ -183,34 +187,40 @@ export default function TaskDetail({ id }: { id: string }) {
 
   return (
     <div className="space-y-5">
-      <div>
+      <div data-tour="task-header">
         <button type="button" onClick={() => (history.length > 1 ? history.back() : navigate("/tasks"))} className="mb-3 inline-flex items-center gap-1.5 text-[12.5px] text-muted hover:text-fg"><ArrowLeft size={14} /> Back</button>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={row.valid ? "ok" : "bad"} dot={row.valid ? "#4ade80" : "#fb7185"}>{row.valid ? "certified valid" : d.status ?? "rejected"}</Badge>
+              <Badge tone={row.valid ? "ok" : "bad"} dot={row.valid ? "#46f2a0" : "#ff4d57"}>{row.valid ? "certified valid" : d.status ?? "rejected"}</Badge>
               {row.kind && <Badge>{row.kind}</Badge>}
-              {row.difficulty && <Badge dot={DIFF_COLOR[row.difficulty] ?? "#5d6279"}>{row.difficulty}</Badge>}
+              {row.difficulty && <Badge dot={DIFF_COLOR[row.difficulty] ?? "#2b5266"}>{row.difficulty}</Badge>}
               {tier && <Badge dot={tierColor(tier)}>{tier} tier</Badge>}
               {row.generator && <Badge tone="violet">{row.generator}</Badge>}
               {row.language && <Badge>{row.language}</Badge>}
               {row.contaminated && <Badge tone="bad">near-duplicate of a public benchmark</Badge>}
             </div>
-            <h1 className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.02em]">{t.title ?? id}</h1>
-            <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[12px] text-dim">{id}<CopyButton value={id} label="Copy task id" /></div>
+            <div className="hud-label mt-4 flex items-center gap-2 text-arc"><span aria-hidden className="inline-block h-px w-7 bg-arc/70" />Task dossier</div>
+            <h1 className="mt-2 max-w-4xl font-display text-[clamp(24px,2.8vw,38px)] font-extrabold uppercase leading-[1] tracking-[-0.02em]">{t.title ?? id}</h1>
+            <p className="mt-2.5 max-w-3xl text-[15px] font-medium leading-snug text-fg/90">One coding challenge with everything needed to trust it: the prompt, the reference fix, the hidden tests and the proof that they agree.</p>
+            <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[12px] text-dim">{id}<CopyButton value={id} label="Copy task id" />
+              {graded > 0 && passed === graded && <Sticker tone="gold" rotate={-4} className="ml-4">{passed}/{graded} checks passed</Sticker>}
+            </div>
           </div>
           <div className="w-full max-w-[420px]">
-            <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-dim">Expert review</div>
+            <div className="hud-label mb-1.5 text-dim">Expert review</div>
             <ReviewActions taskId={id} current={d.review?.latest?.decision ?? null} withNote={false} />
           </div>
         </div>
       </div>
 
       {d.rejection && (
-        <div className="rounded-xl border border-bad/30 bg-bad/[0.06] px-4 py-3 text-[13px] text-bad">
+        <div className="rounded-[3px] border border-bad/30 bg-bad/[0.06] px-4 py-3 text-[13px] text-bad">
           Rejected at <b>{String((d.rejection as Dict).stage ?? "proof gate")}</b>: {String((d.rejection as Dict).reason ?? (val?.reasons ?? []).join("; ") ?? "")}
         </div>
       )}
+
+      {run && row.valid && <ProofReplay runId={run} taskId={id} />}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
         <div className="min-w-0 space-y-5">
@@ -225,12 +235,12 @@ export default function TaskDetail({ id }: { id: string }) {
         </div>
 
         <div className="space-y-5">
-          <Card glow={row.valid}>
+          <Card glow={row.valid} data-tour="proof">
             <CardHeader icon={<ShieldCheck size={16} />} title="Proof gate" subtitle="every check this task passed to be exported" right={graded ? <Badge tone={passed === graded ? "ok" : "warn"}>{passed}/{graded}</Badge> : null} />
             <ul className="space-y-0.5 px-3 pb-4">
               {checks.length === 0 && <Empty title="No checks recorded" />}
               {checks.map((c, i) => (
-                <motion.li key={c.key} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }} className="flex items-start gap-2.5 rounded-lg px-2 py-1.5 hover:bg-white/[0.02]">
+                <motion.li key={c.key} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }} className="flex items-start gap-2.5 rounded-[3px] px-2 py-1.5 hover:bg-arc/[0.02]">
                   <StateIcon state={c.state} />
                   <div className="min-w-0">
                     <div className="text-[12.5px] text-fg">{c.label ?? c.key}</div>
@@ -248,7 +258,7 @@ export default function TaskDetail({ id }: { id: string }) {
               <div className="min-w-0 flex-1 space-y-2 text-[12.5px]">
                 <div className="text-muted">{num(val?.mutants_killed)} / {num(val?.mutants_total)} mutants killed</div>
                 {amp ? (
-                  <div className="rounded-lg border border-warn/25 bg-warn/[0.05] p-2.5">
+                  <div className="rounded-[3px] border border-warn/25 bg-warn/[0.05] p-2.5">
                     <div className="flex items-center gap-2 font-medium text-warn">Amplified <span className="font-mono">{pct(amp.before)}</span><ArrowRight size={13} /><span className="font-mono">{pct(amp.after)}</span></div>
                     <div className="mt-0.5 text-[11.5px] text-dim">+{num(amp.added_tests)} generated tests{amp.file ? ` in ${amp.file}` : ""}</div>
                   </div>
@@ -335,7 +345,7 @@ export default function TaskDetail({ id }: { id: string }) {
                 </dl>
               )}
               {[...(fam?.ancestors ?? []).map((a) => ["parent", a] as const), ...(fam?.children ?? []).map((c) => ["child", c] as const), ...(fam?.siblings ?? []).map((s) => ["sibling", s] as const)].slice(0, 12).map(([rel, r]) => (
-                <button key={`${rel}-${r.id}`} type="button" onClick={() => navigate(link(r.id))} className="flex w-full items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-left hover:border-line-strong hover:bg-white/[0.02]">
+                <button key={`${rel}-${r.id}`} type="button" onClick={() => navigate(link(r.id))} className="flex w-full items-center gap-2 rounded-[3px] border border-line px-2.5 py-1.5 text-left hover:border-line-strong hover:bg-arc/[0.02]">
                   <span className="w-14 shrink-0 text-[10.5px] uppercase tracking-wider text-dim">{rel}</span>
                   <span className="size-1.5 shrink-0 rounded-full" style={{ background: tierColor(r.tier ?? (r.origin === "variant" ? "variant" : "root")) }} />
                   <span className="min-w-0 flex-1 truncate text-fg/90">{r.title ?? r.id}</span>
@@ -347,7 +357,7 @@ export default function TaskDetail({ id }: { id: string }) {
                   <div className="mb-1 mt-2 text-[11px] uppercase tracking-wider text-dim">nearest other tasks (Jaccard)</div>
                   {(d.neighbors ?? []).filter((n) => !n.family).slice(0, 4).map((n) => (
                     <button key={n.id} type="button" onClick={() => navigate(link(n.id))} className="flex w-full items-center gap-2 py-1 text-left hover:text-fg">
-                      <Meter value={n.similarity} className="w-12" color="#7dd3fc" label="similarity" />
+                      <Meter value={n.similarity} className="w-12" color="#7fdcff" label="similarity" />
                       <span className="min-w-0 flex-1 truncate text-muted">{n.title ?? n.id}</span>
                       <span className="font-mono text-[10.5px] text-dim">{num(n.similarity, 2)}</span>
                     </button>

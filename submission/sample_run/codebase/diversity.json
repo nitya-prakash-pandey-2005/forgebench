@@ -1,0 +1,105 @@
+{
+  "n_tasks": 10,
+  "params": {
+    "k": 5,
+    "num_perm": 128,
+    "bands": 32,
+    "near_dup_threshold": 0.8,
+    "max_pairs": 20000,
+    "seed": 0
+  },
+  "lexical_diversity": 0.9346,
+  "lexical_diversity_cross_family": 0.9346,
+  "mean_pairwise_jaccard": 0.0654,
+  "mean_intra_family_jaccard": null,
+  "pairs_compared": 45,
+  "coverage_entropy": 0.844541,
+  "n_categories": 5,
+  "categories": {
+    "bug_fix|boundary|python": 2,
+    "bug_fix|comparison|python": 1,
+    "bug_fix|exception|python": 1,
+    "bug_fix|logic|python": 1,
+    "bug_fix|none|python": 5
+  },
+  "dimension_entropy": {
+    "kind": 0.0,
+    "language": 0.0,
+    "bug_tag": 0.844541,
+    "origin": 1.0,
+    "generator": 1.0,
+    "domain": 0.0,
+    "tier": 0.0
+  },
+  "dimension_counts": {
+    "kind": {
+      "bug_fix": 10
+    },
+    "language": {
+      "python": 10
+    },
+    "bug_tag": {
+      "boundary": 2,
+      "comparison": 1,
+      "exception": 1,
+      "logic": 1,
+      "none": 5
+    },
+    "origin": {
+      "mined": 5,
+      "synthetic": 5
+    },
+    "generator": {
+      "git_miner": 5,
+      "repo_bug": 5
+    },
+    "domain": {
+      "software": 10
+    },
+    "tier": {
+      "base": 10
+    }
+  },
+  "diversity_score": 0.7893,
+  "near_duplicates": {
+    "threshold": 0.8,
+    "pairs_total": 0,
+    "pairs_cross_family": 0,
+    "pairs_intra_family": 0,
+    "near_dup_rate": 0.0,
+    "strict_threshold": 0.9,
+    "pairs_any_at_strict": 0,
+    "near_dup_rate_any_pair_at_strict": 0.0,
+    "target_rate": 0.05,
+    "meets_target": true,
+    "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+    "examples": [],
+    "intra_family_examples": []
+  },
+  "exact_duplicates": 0,
+  "families": {
+    "n_families": 10,
+    "mean_size": 1.0,
+    "max_size": 1,
+    "size_histogram": {
+      "1": 10
+    },
+    "multi_tier_families": 0,
+    "multi_tier_rate": 0.0
+  },
+  "variants": {
+    "n_variants": 0,
+    "by_variator": {},
+    "by_tier": {},
+    "distance_by_tier": {},
+    "distance_by_variator": {},
+    "components_by_tier": {},
+    "semantic_delta_by_tier": {}
+  },
+  "method": {
+    "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+    "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+    "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+    "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+  }
+}

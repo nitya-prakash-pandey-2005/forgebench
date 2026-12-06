@@ -25,7 +25,7 @@ function useHighlighted(mode: Mode) {
 export function Code({ code, lang, numbered = true, className, maxHeight = 520 }: { code: string; lang?: string | null; numbered?: boolean; className?: string; maxHeight?: number }) {
   const html = useHighlighted({ kind: "code", code: code ?? "", lang });
   return (
-    <div className={cn("shiki-wrap overflow-auto rounded-xl border border-line bg-black/30", numbered && "numbered", className)} style={{ maxHeight }}>
+    <div className={cn("shiki-wrap overflow-auto rounded-[3px] border border-line bg-black/30", numbered && "numbered", className)} style={{ maxHeight }}>
       {html ? (
         <div dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
@@ -38,7 +38,7 @@ export function Code({ code, lang, numbered = true, className, maxHeight = 520 }
 export function Diff({ diff, lang, className, maxHeight = 560 }: { diff: string; lang?: string | null; className?: string; maxHeight?: number }) {
   const html = useHighlighted({ kind: "diff", diff: diff ?? "", lang });
   return (
-    <div className={cn("shiki-wrap overflow-auto rounded-xl border border-line bg-black/30", className)} style={{ maxHeight }}>
+    <div className={cn("shiki-wrap overflow-auto rounded-[3px] border border-line bg-black/30", className)} style={{ maxHeight }}>
       {html ? (
         <div dangerouslySetInnerHTML={{ __html: html }} />
       ) : (

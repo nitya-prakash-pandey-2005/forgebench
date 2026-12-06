@@ -66,5 +66,7 @@ def test_docker_runs_golden():
     ref = r.run(common.run_files(task, task.reference_solution), task.tests.command, 120)
     if "No module named pytest" in (ref.stdout + ref.stderr):
         pytest.skip(f"image {r.image} has no pytest")
+    if "No such image" in ref.stderr or "Unable to find image" in ref.stderr:
+        pytest.skip(f"image {r.image} is not pulled locally (tests never pull images)")
     assert ref.passed
     assert all(per_test_outcomes(ref, "pytest").values())

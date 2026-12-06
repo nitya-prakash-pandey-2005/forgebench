@@ -20,7 +20,7 @@ Every number is from `submission/sample_run/NUMBERS.md` (runs `full/`, `llm/`, `
 | Verify | 243 / 243 certificates in 62 s |
 | Determinism | seed 7, SHA-256 `159474b0...a5d230`; demo rerun byte-identical, seed 8 differs |
 | Time | demo 50.9 s (44.6-59.8 s); full ~19 min; llm ~43 min (CPU) |
-| Engineering | 224 tests pass, 1 skipped; 18 components real (`--strict`); 11 variators; 6 solver back-ends |
+| Engineering | 277 tests pass, 2 skipped; 18 components real (`--strict`); 11 variators; 6 solver back-ends |
 
 ## A. Novelty and positioning
 
@@ -158,7 +158,7 @@ No. All runs used `--strict`, which fails instead of using a fallback; `run_mani
 
 ### 32. How is it tested?
 
-224 tests pass and 1 is skipped (Docker daemon not running), `python -m pytest -q`.
+277 tests pass and 2 are skipped (Docker image not pulled locally), `python -m pytest -q`.
 
 ### 33. You execute model-written code. Is that safe?
 

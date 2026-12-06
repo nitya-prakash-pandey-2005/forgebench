@@ -70,3 +70,21 @@ shadcn/ui conventions (MIT) and is written in `dashboard/web/src`.
 
 Full licence texts of the front-end packages ship inside `dashboard/web/node_modules/<package>/LICENSE`
 when the dashboard is built from source.
+
+## Sample run `submission/sample_run/codebase/` (tasks minted from real open-source projects)
+
+The tasks in `submission/sample_run/codebase/` are built from two unmodified open-source Python projects.
+Each task's workspace, reference solution and hidden tests contain those projects' source and test code, so
+this folder (not the ForgeBench package) redistributes third-party code. Licences are preserved per task:
+every workspace keeps the project's own licence file with its copyright notice, and every task records the
+licence in `source.license`, the licence file in `source.license_file`, the repository URL in `source.url`
+and the exact commit in `source.commit`.
+
+| Project | Commit used | Licence | Copyright |
+|---|---|---|---|
+| more-itertools, github.com/more-itertools/more-itertools | `2fcba76555fe5dec0ccccc6b30e6dda584b288d2` (HEAD) plus earlier bug-fix commits mined from its history (`source.commit` per task) | MIT (`LICENSE`) | Copyright (c) 2012 Erik Rose |
+| toolz, github.com/pytoolz/toolz | `451af60dec590a6010e2babdbf391ea8f815122f` (HEAD) plus earlier bug-fix commits mined from its history (`source.commit` per task) | BSD-3-Clause (`LICENSE.txt`) | Copyright (c) 2013 Matthew Rocklin |
+
+Injected-bug tasks (`repo_bug`) change one line of the project's code on purpose; the reference solution is the
+project's original file. Mined tasks (`git_miner`) use the project's own commit: the parent tree is the
+workspace and the commit's files are the reference and hidden tests. Neither project endorses ForgeBench.

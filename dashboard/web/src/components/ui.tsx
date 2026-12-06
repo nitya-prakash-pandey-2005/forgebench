@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate as fmAnimate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, stagger } from "animejs";
 import { Tooltip } from "radix-ui";
 import { AlertTriangle, Check, Copy, Inbox } from "lucide-react";
 import { toast } from "sonner";
 import { cn, isNum } from "../lib/format";
+import { nextStaggerSlot, powerOn, useAnime } from "./hud/motion";
 
-export function Card({ className, children, glow, as: As = "section", ...rest }: { className?: string; children: ReactNode; glow?: boolean; as?: "section" | "div" | "article" } & Record<string, unknown>) {
+/** HUD panel (chamfered, bracketed). Powers on with a short flicker when it mounts. */
+export function Card({ className, children, glow, tone, as: As = "section", ...rest }: { className?: string; children: ReactNode; glow?: boolean; tone?: "gold" | "red"; as?: "section" | "div" | "article" } & Record<string, unknown>) {
+  const ref = useRef<HTMLElement>(null);
+  useAnime(ref, (el) => powerOn(el, nextStaggerSlot()), []);
   return (
-    <As className={cn("card", glow && "card-glow", className)} {...rest}>
+    <As ref={ref as never} className={cn("card", glow && "card-glow", tone === "gold" && "hud-gold", tone === "red" && "hud-red", className)} {...rest}>
       {children}
     </As>
   );
@@ -17,10 +22,10 @@ export function CardHeader({ title, subtitle, icon, right, className }: { title:
   return (
     <header className={cn("flex items-start justify-between gap-4 px-5 pt-4 pb-3", className)}>
       <div className="flex min-w-0 items-start gap-3">
-        {icon && <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03] text-ember-2">{icon}</div>}
+        {icon && <div className="hud-btn-clip mt-0.5 grid size-8 shrink-0 place-items-center border border-line-strong bg-[rgb(59_232_255/0.06)] text-arc">{icon}</div>}
         <div className="min-w-0">
-          <h2 className="text-[13.5px] font-semibold tracking-tight text-fg">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-[12px] leading-snug text-muted">{subtitle}</p>}
+          <h2 className="hud-label text-[13.5px] tracking-[0.12em] text-fg">{title}</h2>
+          {subtitle && <p className="mt-1 text-[12.5px] leading-snug text-muted">{subtitle}</p>}
         </div>
       </div>
       {right}
@@ -29,7 +34,7 @@ export function CardHeader({ title, subtitle, icon, right, className }: { title:
 }
 
 const BADGE_TONES = {
-  neutral: "border-line-strong bg-white/[0.04] text-muted",
+  neutral: "border-line-strong bg-[rgb(59_232_255/0.04)] text-muted",
   ember: "border-ember/30 bg-ember/10 text-ember-2",
   proof: "border-proof/30 bg-proof/10 text-proof",
   ok: "border-ok/30 bg-ok/10 text-ok",
@@ -42,7 +47,7 @@ export type Tone = keyof typeof BADGE_TONES;
 
 export function Badge({ tone = "neutral", children, className, dot, style }: { tone?: Tone; children: ReactNode; className?: string; dot?: string; style?: React.CSSProperties }) {
   return (
-    <span style={style} className={cn("inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-md border px-2 text-[11.5px] font-medium", BADGE_TONES[tone], className)}>
+    <span style={style} className={cn("inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-2 text-[11.5px] font-medium", BADGE_TONES[tone], className)}>
       {dot && <span className="size-1.5 rounded-full" style={{ background: dot }} />}
       {children}
     </span>
@@ -54,12 +59,12 @@ export function Button({ className, variant = "ghost", size = "md", ...rest }: B
     <button
       {...rest}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" ? "h-7 px-2.5 text-[12px]" : "h-9 px-3.5 text-[13px]",
-        variant === "primary" && "bg-gradient-to-b from-ember-2 to-ember text-[#1a0c05] shadow-[0_8px_24px_-8px_rgb(255_122_69/0.7)] hover:brightness-110",
-        variant === "outline" && "border border-line-strong bg-white/[0.02] text-fg hover:bg-white/[0.06]",
-        variant === "subtle" && "bg-white/[0.05] text-fg hover:bg-white/[0.09]",
-        variant === "ghost" && "text-muted hover:bg-white/[0.05] hover:text-fg",
+        "hud-btn-clip inline-flex items-center justify-center gap-2 font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50",
+        size === "sm" ? "h-7 px-2.5 text-[12px]" : "h-10 px-4 text-[13px]",
+        variant === "primary" && "bg-gradient-to-b from-ember-2 to-ember font-semibold text-[#1a1203] hover:brightness-110 hover:shadow-[0_0_24px_rgb(245_184_61/0.5)]",
+        variant === "outline" && "border border-line-strong bg-[rgb(59_232_255/0.05)] text-fg hover:border-arc hover:bg-[rgb(59_232_255/0.12)] hover:text-white",
+        variant === "subtle" && "bg-[rgb(59_232_255/0.07)] text-fg hover:bg-[rgb(59_232_255/0.13)]",
+        variant === "ghost" && "text-muted hover:bg-[rgb(59_232_255/0.07)] hover:text-fg",
         className,
       )}
     />
@@ -67,7 +72,7 @@ export function Button({ className, variant = "ghost", size = "md", ...rest }: B
 }
 
 export const Kbd = ({ children }: { children: ReactNode }) => (
-  <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-white/[0.04] px-1 font-mono text-[10.5px] text-muted">{children}</kbd>
+  <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-[3px] border border-line-strong bg-[rgb(59_232_255/0.05)] px-1 font-mono text-[10.5px] text-muted">{children}</kbd>
 );
 
 export const Skeleton = ({ className }: { className?: string }) => <div className={cn("skeleton", className)} />;
@@ -75,7 +80,7 @@ export const Skeleton = ({ className }: { className?: string }) => <div classNam
 export function Empty({ title, hint, icon }: { title: ReactNode; hint?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-6 py-10 text-center">
-      <div className="grid size-10 place-items-center rounded-xl border border-line bg-white/[0.03] text-dim">{icon ?? <Inbox size={18} />}</div>
+      <div className="hud-btn-clip grid size-10 place-items-center border border-line bg-[rgb(59_232_255/0.04)] text-arc/70">{icon ?? <Inbox size={18} />}</div>
       <div className="text-[13px] font-medium text-muted">{title}</div>
       {hint && <div className="max-w-md text-[12px] leading-relaxed text-dim">{hint}</div>}
     </div>
@@ -85,7 +90,7 @@ export function Empty({ title, hint, icon }: { title: ReactNode; hint?: ReactNod
 export function ErrorBox({ error }: { error: unknown }) {
   const msg = error instanceof Error ? error.message : String(error ?? "unknown error");
   return (
-    <div role="alert" className="flex items-start gap-3 rounded-xl border border-bad/30 bg-bad/[0.07] p-4 text-[13px] text-bad">
+    <div role="alert" className="hud-btn-clip flex items-start gap-3 border border-bad/40 bg-bad/[0.08] p-4 text-[13px] text-bad">
       <AlertTriangle size={16} className="mt-0.5 shrink-0" />
       <div>
         <div className="font-medium">Could not load this view</div>
@@ -126,7 +131,7 @@ export function Tip({ content, children, side = "top" }: { content: ReactNode; c
     <Tooltip.Root delayDuration={150}>
       <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
       <Tooltip.Portal>
-        <Tooltip.Content side={side} sideOffset={6} className="z-50 max-w-xs rounded-lg border border-line-strong bg-surface-3/95 px-2.5 py-1.5 text-[12px] leading-snug text-fg shadow-xl backdrop-blur">
+        <Tooltip.Content side={side} sideOffset={6} className="z-50 max-w-xs border border-line-strong bg-surface-2/95 px-2.5 py-1.5 text-[12px] leading-snug text-fg shadow-[0_0_24px_rgb(59_232_255/0.15)] backdrop-blur">
           {content}
         </Tooltip.Content>
       </Tooltip.Portal>
@@ -146,7 +151,7 @@ export function Ticker({ value, format, className }: { value: number | null | un
       el.textContent = format(value);
       return;
     }
-    const ctl = animate(0, value, { duration: 1.1, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => (el.textContent = format(v)) });
+    const ctl = fmAnimate(0, value, { duration: 1.1, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => (el.textContent = format(v)) });
     // safety net: frames may be throttled (background tab, headless capture) - always land on the true value
     const t = setTimeout(() => (el.textContent = format(value)), 1400);
     return () => {
@@ -164,21 +169,32 @@ export function Ticker({ value, format, className }: { value: number | null | un
 export function Meter({ value, color = "var(--color-ember)", className, label }: { value: number | null | undefined; color?: string; className?: string; label?: string }) {
   const v = isNum(value) ? Math.max(0, Math.min(1, value)) : 0;
   return (
-    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]", className)} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label}>
-      <motion.div className="h-full rounded-full" style={{ background: color }} initial={{ width: 0 }} animate={{ width: `${v * 100}%` }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} />
+    <div className={cn("h-1.5 w-full overflow-hidden bg-[rgb(59_232_255/0.08)]", className)} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label}>
+      <motion.div className="h-full" style={{ background: color, boxShadow: "0 0 10px rgb(59 232 255 / .35)" }} initial={{ width: 0 }} animate={{ width: `${v * 100}%` }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} />
     </div>
   );
 }
 
-export function PageHeader({ eyebrow, title, children, right }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode; right?: ReactNode }) {
+/** Page header: HUD kicker, big Sora display title (uppercase) and a one-line plain-English subtitle. */
+export function PageHeader({ eyebrow, title, children, right, subtitle }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode; right?: ReactNode; subtitle?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useAnime(ref, (el) => [
+    animate(el.querySelectorAll("[data-ph]"), { opacity: [0, 1], translateY: [16, 0], duration: 700, delay: stagger(90), ease: "outExpo" }),
+  ], []);
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div ref={ref} className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        {eyebrow && <div className="mb-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-ember-2/90">{eyebrow}</div>}
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-fg">{title}</h1>
-        {children && <div className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-muted">{children}</div>}
+        {eyebrow && (
+          <div data-ph className="hud-label mb-2.5 flex items-center gap-2 text-arc">
+            <span aria-hidden className="inline-block h-px w-7 bg-arc/70" />
+            {eyebrow}
+          </div>
+        )}
+        <h1 data-ph className="font-display text-[clamp(26px,2.9vw,42px)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-fg [&_.text-muted]:text-arc-soft/55">{title}</h1>
+        {subtitle && <p data-ph className="mt-3 max-w-3xl text-[15px] font-medium leading-snug text-fg/90">{subtitle}</p>}
+        {children && <div data-ph className={cn("max-w-3xl text-[13.5px] leading-relaxed text-muted", subtitle ? "mt-1.5" : "mt-3")}>{children}</div>}
       </div>
-      {right}
+      {right && <div data-ph>{right}</div>}
     </div>
   );
 }
@@ -189,7 +205,7 @@ export function StateIcon({ state }: { state?: string | null }) {
     pass: ["bg-ok/15 text-ok border-ok/30", "✓"],
     fail: ["bg-bad/15 text-bad border-bad/30", "✕"],
     warn: ["bg-warn/15 text-warn border-warn/30", "!"],
-    na: ["bg-white/[0.04] text-dim border-line", "–"],
+    na: ["bg-[rgb(59_232_255/0.04)] text-dim border-line", "–"],
   };
   const [c, g] = map[s] ?? map.na;
   return <span aria-label={s} className={cn("grid size-5 shrink-0 place-items-center rounded-md border text-[11px] font-bold", c)}>{g}</span>;

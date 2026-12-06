@@ -1,0 +1,1465 @@
+{
+  "schema": "forgebench.summary/v2",
+  "generated_at": "2026-12-06T15:25:33Z",
+  "run": {
+    "run_id": "codebase-a",
+    "profile": "demo",
+    "seed": 7,
+    "n_tasks": 10,
+    "generators": [
+      "repo_bug",
+      "git_miner"
+    ],
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic"
+    ],
+    "samples": 1,
+    "variants_per_task": 1,
+    "variation_tiers": [
+      "surface",
+      "structural",
+      "semantic"
+    ],
+    "max_mutants": 6,
+    "reruns": 3,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "contamination_threshold": 0.8,
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "forgebench_version": "0.2.0",
+    "python": "3.14.6",
+    "code_fingerprint": "931f49f50b40b1bff9694eb7e4ad71054584f8a55476acca90bb141c7bc0cbab",
+    "name": "codebase-a"
+  },
+  "totals": {
+    "tasks": 10,
+    "base_tasks": 10,
+    "variants": 0,
+    "validated": 10,
+    "valid": 10,
+    "valid_pct": 1.0,
+    "calibrated": 10,
+    "contaminated": 0,
+    "exported": 10,
+    "generated": 10,
+    "families": 10,
+    "swebench_records": 10
+  },
+  "counts": {
+    "kind": {
+      "bug_fix": 10
+    },
+    "origin": {
+      "mined": 5,
+      "synthetic": 5
+    },
+    "language": {
+      "python": 10
+    },
+    "difficulty": {
+      "unsolved": 10
+    },
+    "bug_type": {
+      "mined": 5,
+      "boundary": 2,
+      "comparison": 1,
+      "exception": 1,
+      "logic": 1
+    },
+    "generator": {
+      "git_miner": 5,
+      "repo_bug": 5
+    },
+    "domain": {
+      "software": 10
+    },
+    "tag": {
+      "software": 10,
+      "kind:bug_fix": 10,
+      "repo-level": 10,
+      "repo:more-itertools": 6,
+      "mined": 5,
+      "repo:toolz": 4,
+      "boundary": 2,
+      "op:range_end_off_by_one": 1,
+      "logic": 1,
+      "op:and_or_swap": 1,
+      "exception": 1,
+      "op:exception_swallowed": 1,
+      "op:slice_bound_off_by_one": 1,
+      "comparison": 1,
+      "op:comparison_flip": 1
+    },
+    "variator": {},
+    "tier": {},
+    "kind_x_difficulty": {
+      "bug_fix": {
+        "unsolved": 10
+      }
+    }
+  },
+  "counts_valid": {
+    "kind": {
+      "bug_fix": 10
+    },
+    "language": {
+      "python": 10
+    },
+    "difficulty": {
+      "unsolved": 10
+    },
+    "bug_type": {
+      "mined": 5,
+      "boundary": 2,
+      "comparison": 1,
+      "exception": 1,
+      "logic": 1
+    }
+  },
+  "validation": {
+    "checked": 10,
+    "reference_passes": 10,
+    "original_fails": 10,
+    "not_flaky": 10,
+    "flaky": 0,
+    "valid": 10,
+    "yield": {
+      "reference_passes": 1.0,
+      "original_fails": 1.0,
+      "not_flaky": 1.0,
+      "valid": 1.0,
+      "base_valid": 1.0,
+      "variants_valid": null
+    },
+    "by_origin": {
+      "mined": {
+        "total": 5,
+        "valid": 5
+      },
+      "synthetic": {
+        "total": 5,
+        "valid": 5
+      }
+    },
+    "reasons": {},
+    "certificates": 10
+  },
+  "funnel": [
+    {
+      "stage": "generated",
+      "label": "Generated",
+      "count": 10,
+      "detail": "base tasks from generators"
+    },
+    {
+      "stage": "valid",
+      "label": "Proof gate",
+      "count": 10,
+      "detail": "reference passes 3x, original fails, F2P/P2P measured, mutation-scored"
+    },
+    {
+      "stage": "amplified",
+      "label": "Amplified",
+      "count": 0,
+      "detail": "weak hidden tests hardened by mutation-guided amplification, then re-validated"
+    },
+    {
+      "stage": "varied",
+      "label": "Variants",
+      "count": 0,
+      "detail": "valid variants of 0 parents (every one re-validated)"
+    },
+    {
+      "stage": "calibrated",
+      "label": "Calibrated",
+      "count": 10,
+      "detail": "solver ladder + controls + contamination"
+    },
+    {
+      "stage": "exported",
+      "label": "Exported",
+      "count": 10,
+      "detail": "valid, controls hold, not contamination-flagged"
+    }
+  ],
+  "mutation": {
+    "scored": 10,
+    "mean": 0.9333,
+    "median": 1.0,
+    "min": 0.6667,
+    "max": 1.0,
+    "share_ge_0_8": 0.9,
+    "mean_valid": 0.9333,
+    "mean_all_candidates": 0.9333,
+    "mutants_total": 60,
+    "mutants_killed": 56,
+    "histogram": [
+      {
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0
+      },
+      {
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 0
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 1
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 2
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 7
+      }
+    ]
+  },
+  "amplification": {
+    "enabled": true,
+    "target": 0.8,
+    "candidates": 1,
+    "hardened": 0,
+    "failed": 0,
+    "unchanged": 1,
+    "skipped": null,
+    "exported_amplified": 0,
+    "mean_before": null,
+    "mean_after": null,
+    "mean_gain": null,
+    "tests_added": 0,
+    "tasks": []
+  },
+  "tests": {
+    "fail_to_pass": 20,
+    "pass_to_pass": 5388,
+    "tasks_with_exact_lists": 10,
+    "mean_fail_to_pass": 2.0,
+    "hidden_tests_static": 373,
+    "list_source": {
+      "metadata": 10
+    }
+  },
+  "requirements": {
+    "tasks_with_requirements": 0,
+    "acceptance_criteria": 0,
+    "criteria_with_tests": 0,
+    "criteria_traced_to_existing_tests": 0,
+    "mapped_test_links": 0,
+    "coverage": null,
+    "tasks_full_coverage": 0
+  },
+  "variants": {
+    "total": 0,
+    "valid": 0,
+    "generated": 0,
+    "validated": 0,
+    "valid_yield": null,
+    "parents_with_variants": 0,
+    "mean_per_parent": 0.0,
+    "max_per_parent": 0,
+    "per_parent": {},
+    "by_variator": {},
+    "valid_by_variator": {},
+    "by_tier": {}
+  },
+  "families": {
+    "families": 10,
+    "mean_size": 1.0,
+    "max_size": 1,
+    "with_variants": 0,
+    "variants_by_tier": {},
+    "mean_variant_distance": null,
+    "mean_distance_by_tier": {}
+  },
+  "calibration": {
+    "calibrated": 10,
+    "mean_pass_rate": 0.0,
+    "difficulty": {
+      "unsolved": 10
+    },
+    "llm_task_ids": []
+  },
+  "controls": {
+    "null": {
+      "attempts": 10,
+      "passed": 0,
+      "pass_rate": 0.0
+    },
+    "reference": {
+      "attempts": 10,
+      "passed": 10,
+      "pass_rate": 1.0
+    },
+    "violations_rejected": 0,
+    "hold": true
+  },
+  "solvers": {
+    "heuristic": {
+      "attempts": 10,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 60.143,
+      "oracle": false,
+      "control": false
+    },
+    "null": {
+      "attempts": 10,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "mean_duration_s": 10.9544,
+      "oracle": false,
+      "control": true
+    },
+    "reference": {
+      "attempts": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "mean_duration_s": 11.4767,
+      "oracle": true,
+      "control": true
+    }
+  },
+  "pass_at_k": {
+    "heuristic": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 10
+      }
+    },
+    "null": {
+      "1": {
+        "mean": 0.0,
+        "tasks": 10
+      }
+    },
+    "reference": {
+      "1": {
+        "mean": 1.0,
+        "tasks": 10
+      }
+    }
+  },
+  "irt": {
+    "model": "rasch-1pl",
+    "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+    "prior_sd": {
+      "ability": 1.5,
+      "difficulty": 1.5
+    },
+    "n_tasks": 10,
+    "n_solvers": 1,
+    "n_responses": 10,
+    "solver_ability": {
+      "heuristic": -2.0776
+    },
+    "task_se": {
+      "mined-5d2b372d95": 1.3759,
+      "mined-8959640fa2": 1.3759,
+      "mined-9808980a46": 1.3759,
+      "mined-cbf2a1b45b": 1.3759,
+      "mined-e6d31b9c1f": 1.3759,
+      "synthetic-00dd7905c8": 1.3759,
+      "synthetic-0fcc1e836c": 1.3759,
+      "synthetic-15cfb63883": 1.3759,
+      "synthetic-6767a624de": 1.3759,
+      "synthetic-edcba0a91f": 1.3759
+    },
+    "solver_se": {
+      "heuristic": 0.883
+    },
+    "task_fit": {
+      "mined-5d2b372d95": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-8959640fa2": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-9808980a46": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-cbf2a1b45b": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "mined-e6d31b9c1f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-00dd7905c8": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-0fcc1e836c": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-15cfb63883": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-6767a624de": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      },
+      "synthetic-edcba0a91f": {
+        "n": 1,
+        "infit": null,
+        "outfit": null
+      }
+    },
+    "solver_fit": {
+      "heuristic": {
+        "n": 10,
+        "infit": 0.1017,
+        "outfit": 0.1017
+      }
+    },
+    "misfit_tasks": [],
+    "converged": true,
+    "iterations": 8,
+    "log_likelihood": -0.9688,
+    "log_posterior": -2.024,
+    "separation_reliability": {
+      "tasks": 0.0,
+      "solvers": null
+    },
+    "solver_expected_vs_observed": {
+      "heuristic": {
+        "observed": 0.0,
+        "expected": 0.0923
+      }
+    },
+    "wright_map": {
+      "bin_width": 0.5,
+      "range": [
+        -2.5,
+        0.5
+      ],
+      "bins": [
+        {
+          "lo": -2.5,
+          "hi": -2.0,
+          "solvers": [
+            "heuristic"
+          ],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -2.0,
+          "hi": -1.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.5,
+          "hi": -1.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -1.0,
+          "hi": -0.5,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": -0.5,
+          "hi": 0.0,
+          "solvers": [],
+          "n_tasks": 0,
+          "task_ids": []
+        },
+        {
+          "lo": 0.0,
+          "hi": 0.5,
+          "solvers": [],
+          "n_tasks": 10,
+          "task_ids": [
+            "mined-5d2b372d95",
+            "mined-8959640fa2",
+            "mined-9808980a46",
+            "mined-cbf2a1b45b",
+            "mined-e6d31b9c1f",
+            "synthetic-00dd7905c8",
+            "synthetic-0fcc1e836c",
+            "synthetic-15cfb63883",
+            "synthetic-6767a624de",
+            "synthetic-edcba0a91f"
+          ]
+        }
+      ],
+      "points": {
+        "solvers": [
+          {
+            "name": "heuristic",
+            "theta": -2.0776,
+            "se": 0.883
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "mined-5d2b372d95",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "mined-8959640fa2",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "mined-9808980a46",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "mined-cbf2a1b45b",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "mined-e6d31b9c1f",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "synthetic-00dd7905c8",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "synthetic-0fcc1e836c",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "synthetic-15cfb63883",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "synthetic-6767a624de",
+            "b": 0.2078,
+            "se": 1.3759
+          },
+          {
+            "task_id": "synthetic-edcba0a91f",
+            "b": 0.2078,
+            "se": 1.3759
+          }
+        ]
+      }
+    },
+    "notes": [
+      "fewer than 2 graded solvers: difficulties only re-express pass rates (priors dominate)"
+    ],
+    "controls_included": false,
+    "tasks_scored": 10,
+    "difficulty": {
+      "min": 0.2078,
+      "mean": 0.2078,
+      "max": 0.2078
+    },
+    "hardest": [
+      {
+        "task_id": "synthetic-edcba0a91f",
+        "difficulty": 0.2078
+      },
+      {
+        "task_id": "synthetic-6767a624de",
+        "difficulty": 0.2078
+      },
+      {
+        "task_id": "synthetic-15cfb63883",
+        "difficulty": 0.2078
+      },
+      {
+        "task_id": "synthetic-0fcc1e836c",
+        "difficulty": 0.2078
+      },
+      {
+        "task_id": "synthetic-00dd7905c8",
+        "difficulty": 0.2078
+      }
+    ]
+  },
+  "robustness": {
+    "schema": "forgebench.memorization/v1",
+    "tiers": [
+      "surface"
+    ],
+    "min_pairs": 5,
+    "confidence": 0.95,
+    "n_tasks": 10,
+    "n_originals": 10,
+    "n_variants": 0,
+    "n_pairs": 0,
+    "unpaired_variants": [],
+    "solvers": {
+      "heuristic": {
+        "n_pairs": 0,
+        "pairs_missing_calibration": 0,
+        "orig_pass_rate": null,
+        "variant_pass_rate": null,
+        "gap": null,
+        "ci95": null,
+        "mcnemar": null,
+        "verdict": "no pairs: nothing to compare"
+      }
+    },
+    "families": {},
+    "flagged_families": [],
+    "per_task": {},
+    "summary": "no original/surface-variant pairs in this run: memorisation probe not applicable",
+    "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+  },
+  "report_card": {
+    "schema": "forgebench.report_card/v1",
+    "counts": {
+      "tasks": 10,
+      "kind": {
+        "bug_fix": 10
+      },
+      "language": {
+        "python": 10
+      },
+      "origin": {
+        "mined": 5,
+        "synthetic": 5
+      },
+      "difficulty": {
+        "unsolved": 10
+      },
+      "tier": {
+        "original": 10
+      },
+      "domain": {
+        "software": 10
+      },
+      "generator": {
+        "git_miner": 5,
+        "repo_bug": 5
+      },
+      "families": 10
+    },
+    "validity": {
+      "reports": 10,
+      "tasks_without_report": 0,
+      "valid": 10,
+      "valid_rate": 1.0,
+      "flaky": 0,
+      "reference_passes": 10,
+      "original_fails": 10,
+      "top_reasons": {},
+      "checks": {
+        "declared_lists": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "fail_to_pass": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "leakage": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "mutation": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "not_flaky": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "original_fails": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "reference_passes": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "shortcut_probe": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "stub_probe": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1.0
+        }
+      }
+    },
+    "mutation": {
+      "n": 10,
+      "min": 0.6667,
+      "p25": 0.875,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0,
+      "mean": 0.9333,
+      "histogram": {
+        "0.0-0.2": 0,
+        "0.2-0.4": 0,
+        "0.4-0.6": 0,
+        "0.6-0.8": 1,
+        "0.8-1.0": 9
+      },
+      "threshold": 0.6,
+      "below_threshold": 0,
+      "below_threshold_ids": [],
+      "mutants_total": 60,
+      "mutants_killed": 56
+    },
+    "amplification": {
+      "tasks_amplified": 0,
+      "tests_added": 0,
+      "mean_before": null,
+      "mean_after": null
+    },
+    "ac_coverage": {
+      "tasks_with_acs": 0,
+      "acs_total": 0,
+      "acs_covered": 0,
+      "coverage": null,
+      "tasks_fully_covered": 0
+    },
+    "tests": {
+      "tasks_with_test_ids": 10,
+      "fail_to_pass_total": 20,
+      "pass_to_pass_total": 5388,
+      "tasks_without_fail_to_pass": []
+    },
+    "solver_ladder": [
+      {
+        "solver": "heuristic",
+        "control": false,
+        "tasks": 10,
+        "graded_tasks": 10,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "tests_failed": 10
+        }
+      },
+      {
+        "solver": "null",
+        "control": true,
+        "tasks": 10,
+        "graded_tasks": 10,
+        "solved_tasks": 0,
+        "pass_rate": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "modes": {
+          "tests_failed": 10
+        }
+      },
+      {
+        "solver": "reference",
+        "control": true,
+        "tasks": 10,
+        "graded_tasks": 10,
+        "solved_tasks": 10,
+        "pass_rate": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "modes": {
+          "passed": 10
+        }
+      }
+    ],
+    "irt": {
+      "available": true,
+      "source": "fit",
+      "tasks": 10,
+      "difficulty": {
+        "n": 10,
+        "min": 0.2078,
+        "p25": 0.2078,
+        "median": 0.2078,
+        "p75": 0.2078,
+        "max": 0.2078,
+        "mean": 0.2078
+      },
+      "solver_ability": {
+        "heuristic": -2.078
+      },
+      "converged": true
+    },
+    "near_duplicate_screen": {
+      "label": "near-duplicate screen (MinHash, signatures only)",
+      "corpora": [
+        {
+          "name": "HumanEval",
+          "license": "MIT",
+          "items": 164
+        },
+        {
+          "name": "MBPP",
+          "license": "CC-BY-4.0",
+          "items": 974
+        }
+      ],
+      "threshold": 0.8,
+      "screened": 10,
+      "flagged": 0,
+      "flagged_ids": [],
+      "max_score": 0.25,
+      "top": [
+        {
+          "task_id": "mined-5d2b372d95",
+          "score": 0.25,
+          "nearest": "MBPP/924",
+          "source": "MBPP",
+          "code_similarity": 0.5312
+        },
+        {
+          "task_id": "mined-9808980a46",
+          "score": 0.25,
+          "nearest": "MBPP/924",
+          "source": "MBPP",
+          "code_similarity": 0.5312
+        },
+        {
+          "task_id": "mined-e6d31b9c1f",
+          "score": 0.25,
+          "nearest": "MBPP/924",
+          "source": "MBPP",
+          "code_similarity": 0.5312
+        },
+        {
+          "task_id": "synthetic-00dd7905c8",
+          "score": 0.25,
+          "nearest": "MBPP/924",
+          "source": "MBPP",
+          "code_similarity": 0.5312
+        },
+        {
+          "task_id": "synthetic-0fcc1e836c",
+          "score": 0.25,
+          "nearest": "MBPP/924",
+          "source": "MBPP",
+          "code_similarity": 0.5312
+        }
+      ],
+      "wording": "A near-duplicate screen against hashed signatures of public benchmarks. A low score does not prove a task is contamination-free: paraphrases can evade n-gram screens."
+    },
+    "false_pass_audit": {
+      "weak_solvers": [
+        "heuristic",
+        "null"
+      ],
+      "audited_tasks": 10,
+      "flagged_tasks": 0,
+      "false_pass_rate": 0.0,
+      "items": [],
+      "genuine_pattern_fixes": [],
+      "definition": "share of calibrated tasks that the null control or a weak baseline passes with a patch not equivalent to the reference; each is queued for expert review"
+    },
+    "review_queue": [],
+    "notes": [],
+    "memorization": {
+      "n_pairs": 0,
+      "summary": "no original/surface-variant pairs in this run: memorisation probe not applicable",
+      "flagged_families": [],
+      "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+    },
+    "diversity": {
+      "n_tasks": 10,
+      "params": {
+        "k": 5,
+        "num_perm": 128,
+        "bands": 32,
+        "near_dup_threshold": 0.8,
+        "max_pairs": 20000,
+        "seed": 0
+      },
+      "lexical_diversity": 0.9346,
+      "lexical_diversity_cross_family": 0.9346,
+      "mean_pairwise_jaccard": 0.0654,
+      "mean_intra_family_jaccard": null,
+      "pairs_compared": 45,
+      "coverage_entropy": 0.844541,
+      "n_categories": 5,
+      "categories": {
+        "bug_fix|boundary|python": 2,
+        "bug_fix|comparison|python": 1,
+        "bug_fix|exception|python": 1,
+        "bug_fix|logic|python": 1,
+        "bug_fix|none|python": 5
+      },
+      "dimension_entropy": {
+        "kind": 0.0,
+        "language": 0.0,
+        "bug_tag": 0.844541,
+        "origin": 1.0,
+        "generator": 1.0,
+        "domain": 0.0,
+        "tier": 0.0
+      },
+      "dimension_counts": {
+        "kind": {
+          "bug_fix": 10
+        },
+        "language": {
+          "python": 10
+        },
+        "bug_tag": {
+          "boundary": 2,
+          "comparison": 1,
+          "exception": 1,
+          "logic": 1,
+          "none": 5
+        },
+        "origin": {
+          "mined": 5,
+          "synthetic": 5
+        },
+        "generator": {
+          "git_miner": 5,
+          "repo_bug": 5
+        },
+        "domain": {
+          "software": 10
+        },
+        "tier": {
+          "base": 10
+        }
+      },
+      "diversity_score": 0.7893,
+      "near_duplicates": {
+        "threshold": 0.8,
+        "pairs_total": 0,
+        "pairs_cross_family": 0,
+        "pairs_intra_family": 0,
+        "near_dup_rate": 0.0,
+        "strict_threshold": 0.9,
+        "pairs_any_at_strict": 0,
+        "near_dup_rate_any_pair_at_strict": 0.0,
+        "target_rate": 0.05,
+        "meets_target": true,
+        "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+        "examples": [],
+        "intra_family_examples": []
+      },
+      "exact_duplicates": 0,
+      "families": {
+        "n_families": 10,
+        "mean_size": 1.0,
+        "max_size": 1,
+        "size_histogram": {
+          "1": 10
+        },
+        "multi_tier_families": 0,
+        "multi_tier_rate": 0.0
+      },
+      "variants": {
+        "n_variants": 0,
+        "by_variator": {},
+        "by_tier": {},
+        "distance_by_tier": {},
+        "distance_by_variator": {},
+        "components_by_tier": {},
+        "semantic_delta_by_tier": {}
+      },
+      "method": {
+        "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+        "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+        "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+        "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+      }
+    }
+  },
+  "diversity": {
+    "n_tasks": 10,
+    "params": {
+      "k": 5,
+      "num_perm": 128,
+      "bands": 32,
+      "near_dup_threshold": 0.8,
+      "max_pairs": 20000,
+      "seed": 0
+    },
+    "lexical_diversity": 0.9346,
+    "lexical_diversity_cross_family": 0.9346,
+    "mean_pairwise_jaccard": 0.0654,
+    "mean_intra_family_jaccard": null,
+    "pairs_compared": 45,
+    "coverage_entropy": 0.844541,
+    "n_categories": 5,
+    "categories": {
+      "bug_fix|boundary|python": 2,
+      "bug_fix|comparison|python": 1,
+      "bug_fix|exception|python": 1,
+      "bug_fix|logic|python": 1,
+      "bug_fix|none|python": 5
+    },
+    "dimension_entropy": {
+      "kind": 0.0,
+      "language": 0.0,
+      "bug_tag": 0.844541,
+      "origin": 1.0,
+      "generator": 1.0,
+      "domain": 0.0,
+      "tier": 0.0
+    },
+    "dimension_counts": {
+      "kind": {
+        "bug_fix": 10
+      },
+      "language": {
+        "python": 10
+      },
+      "bug_tag": {
+        "boundary": 2,
+        "comparison": 1,
+        "exception": 1,
+        "logic": 1,
+        "none": 5
+      },
+      "origin": {
+        "mined": 5,
+        "synthetic": 5
+      },
+      "generator": {
+        "git_miner": 5,
+        "repo_bug": 5
+      },
+      "domain": {
+        "software": 10
+      },
+      "tier": {
+        "base": 10
+      }
+    },
+    "diversity_score": 0.7893,
+    "near_duplicates": {
+      "threshold": 0.8,
+      "pairs_total": 0,
+      "pairs_cross_family": 0,
+      "pairs_intra_family": 0,
+      "near_dup_rate": 0.0,
+      "strict_threshold": 0.9,
+      "pairs_any_at_strict": 0,
+      "near_dup_rate_any_pair_at_strict": 0.0,
+      "target_rate": 0.05,
+      "meets_target": true,
+      "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+      "examples": [],
+      "intra_family_examples": []
+    },
+    "exact_duplicates": 0,
+    "families": {
+      "n_families": 10,
+      "mean_size": 1.0,
+      "max_size": 1,
+      "size_histogram": {
+        "1": 10
+      },
+      "multi_tier_families": 0,
+      "multi_tier_rate": 0.0
+    },
+    "variants": {
+      "n_variants": 0,
+      "by_variator": {},
+      "by_tier": {},
+      "distance_by_tier": {},
+      "distance_by_variator": {},
+      "components_by_tier": {},
+      "semantic_delta_by_tier": {}
+    },
+    "method": {
+      "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+      "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+      "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+      "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+    }
+  },
+  "analysis_status": {
+    "irt": "ok",
+    "memorization": "ok",
+    "diversity": "ok",
+    "report_card": "ok"
+  },
+  "contamination": {
+    "checked": 10,
+    "flagged": 0,
+    "flagged_ids": [],
+    "threshold": 0.8,
+    "mean_score": 0.2469,
+    "max_score": 0.25,
+    "nearest": [
+      {
+        "task_id": "synthetic-0fcc1e836c",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 185,
+        "units_total": 201,
+        "score": 0.25,
+        "id": "MBPP/924",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "seekable.__getitem__",
+        "path": "more_itertools/more.py",
+        "channel": "full",
+        "containment": 0.3,
+        "top": [
+          {
+            "id": "MBPP/924",
+            "source": "MBPP",
+            "score": 0.25,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/502",
+            "source": "MBPP",
+            "score": 0.2422,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/112",
+            "source": "MBPP",
+            "score": 0.2344,
+            "unit": "seekable.__getitem__"
+          }
+        ],
+        "code_similarity": 0.5312,
+        "code_match": {
+          "id": "MBPP/255",
+          "source": "MBPP",
+          "unit": "take"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "mined-9808980a46",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 185,
+        "units_total": 201,
+        "score": 0.25,
+        "id": "MBPP/924",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "seekable.__getitem__",
+        "path": "more_itertools/more.py",
+        "channel": "full",
+        "containment": 0.3,
+        "top": [
+          {
+            "id": "MBPP/924",
+            "source": "MBPP",
+            "score": 0.25,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/502",
+            "source": "MBPP",
+            "score": 0.2422,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/112",
+            "source": "MBPP",
+            "score": 0.2344,
+            "unit": "SequenceView.__getitem__"
+          }
+        ],
+        "code_similarity": 0.5312,
+        "code_match": {
+          "id": "MBPP/255",
+          "source": "MBPP",
+          "unit": "take"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-edcba0a91f",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 185,
+        "units_total": 201,
+        "score": 0.25,
+        "id": "MBPP/924",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "seekable.__getitem__",
+        "path": "more_itertools/more.py",
+        "channel": "full",
+        "containment": 0.3,
+        "top": [
+          {
+            "id": "MBPP/924",
+            "source": "MBPP",
+            "score": 0.25,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/502",
+            "source": "MBPP",
+            "score": 0.2422,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/112",
+            "source": "MBPP",
+            "score": 0.2344,
+            "unit": "seekable.__getitem__"
+          }
+        ],
+        "code_similarity": 0.5312,
+        "code_match": {
+          "id": "MBPP/255",
+          "source": "MBPP",
+          "unit": "take"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "mined-e6d31b9c1f",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 185,
+        "units_total": 201,
+        "score": 0.25,
+        "id": "MBPP/924",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "seekable.__getitem__",
+        "path": "more_itertools/more.py",
+        "channel": "full",
+        "containment": 0.3,
+        "top": [
+          {
+            "id": "MBPP/924",
+            "source": "MBPP",
+            "score": 0.25,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/502",
+            "source": "MBPP",
+            "score": 0.2422,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/112",
+            "source": "MBPP",
+            "score": 0.2344,
+            "unit": "SequenceView.__getitem__"
+          }
+        ],
+        "code_similarity": 0.5312,
+        "code_match": {
+          "id": "MBPP/255",
+          "source": "MBPP",
+          "unit": "take"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      },
+      {
+        "task_id": "synthetic-00dd7905c8",
+        "threshold": 0.8,
+        "method": "minhash128-b16 token-5-gram py-canon-ids/1",
+        "units_compared": 185,
+        "units_total": 201,
+        "score": 0.25,
+        "id": "MBPP/924",
+        "source": "MBPP",
+        "license": "CC-BY-4.0",
+        "unit": "seekable.__getitem__",
+        "path": "more_itertools/more.py",
+        "channel": "full",
+        "containment": 0.3,
+        "top": [
+          {
+            "id": "MBPP/924",
+            "source": "MBPP",
+            "score": 0.25,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/502",
+            "source": "MBPP",
+            "score": 0.2422,
+            "unit": "seekable.__getitem__"
+          },
+          {
+            "id": "MBPP/112",
+            "source": "MBPP",
+            "score": 0.2344,
+            "unit": "seekable.__getitem__"
+          }
+        ],
+        "code_similarity": 0.5312,
+        "code_match": {
+          "id": "MBPP/255",
+          "source": "MBPP",
+          "unit": "take"
+        },
+        "contaminated": false,
+        "flag_channels": [],
+        "corpus": {
+          "entries": 1138,
+          "sources": [
+            "HumanEval",
+            "MBPP"
+          ]
+        }
+      }
+    ]
+  },
+  "rejected": {
+    "total": 0,
+    "by_stage": {},
+    "by_generator": {},
+    "reasons": {}
+  },
+  "licenses": {
+    "MIT": 6,
+    "BSD-3-Clause": 4
+  },
+  "timings_s": {
+    "generate": 549.536,
+    "validate": 447.678,
+    "amplify": 9.18,
+    "vary": 603.457,
+    "calibrate": 243.735,
+    "analyse": 1.172
+  },
+  "components": {
+    "status": {
+      "amplifier": "real",
+      "calibrator": "real",
+      "contamination_checker": "real",
+      "diversity": "real",
+      "generator:git_miner": "real",
+      "generator:repo_bug": "real",
+      "irt": "real",
+      "memorization": "real",
+      "report_card": "real",
+      "runner": "real",
+      "solver:heuristic": "real",
+      "solver:null": "real",
+      "solver:reference": "real",
+      "validator": "real",
+      "variation_engine": "real"
+    },
+    "counts": {
+      "real": 15
+    }
+  },
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "f5f11b52fb8ca693ca10356b92fe4e77fa1d7cb631f5b805df2cca135bf7edf6",
+    "code_fingerprint": "931f49f50b40b1bff9694eb7e4ad71054584f8a55476acca90bb141c7bc0cbab",
+    "sorted": true,
+    "volatile_keys_removed": 0,
+    "tasks_jsonl_bytes": 7045628
+  },
+  "files": [
+    "tasks.jsonl",
+    "validation.jsonl",
+    "calibration.jsonl",
+    "summary.json",
+    "swebench_format.jsonl",
+    "datacard.md"
+  ]
+}

@@ -52,7 +52,7 @@ from .repo_utils import (
     probe_divergence,
 )
 
-__all__ = ["RepoBugGenerator", "coverage_map", "BugCandidate"]
+__all__ = ["RepoBugGenerator", "coverage_map", "BugCandidate", "quarantine_tests", "SLOW_TEST_S"]
 
 GENERATOR_NAME = "repo_bug"
 
@@ -71,20 +71,66 @@ class BugCandidate:
     messages: Dict[str, str]
 
 
+#: A test of an outside repository slower than this (seconds, untraced) is quarantined: every proof-gate
+#: check re-runs the whole suite many times, so one slow test would dominate the cost of every task.
+SLOW_TEST_S = 5.0
+#: Time limit for one whole-suite run when a minted task is re-checked end to end.
+VERIFY_TIMEOUT_S = 120.0
+#: Time limit for one clean run of a whole suite (coverage baseline).
+BASELINE_TIMEOUT_S = 900.0
+
 _BASELINE: Dict[str, Tuple[List[str], Dict[str, Dict[str, List[int]]]]] = {}
+_QUARANTINE: Dict[str, Dict[str, str]] = {}
 
 
 def coverage_map(snapshot: RepoSnapshot) -> Tuple[List[str], Dict[str, Dict[str, List[int]]]]:
-    """``(passing test ids, {test id: {source path: [executed lines]}})`` for the clean repo (cached)."""
+    """``(passing test ids, {test id: {source path: [executed lines]}})`` for the clean repo (cached).
+
+    For an outside (non-bundled) repository the clean suite runs twice - once traced, once plain - and tests
+    whose outcome differs between the two runs (flaky), that fail in both (environment) or that take longer than :data:`SLOW_TEST_S` (slow) are
+    quarantined: they are left out of FAIL_TO_PASS / PASS_TO_PASS, deselected in every task's test command and
+    recorded with their reason in ``snapshot.quarantined``. Bundled seed repos keep the single run, so their
+    tasks are unchanged.
+    """
     key = snapshot.digest
     if key not in _BASELINE:
+        # the traced run of a large suite (more-itertools: ~800 tests) can take minutes on a busy machine
         result = run_variants(snapshot.files, [Variant("baseline")], trace=snapshot.source_modules,
-                              sys_path=snapshot.pythonpath)[0]
+                              sys_path=snapshot.pythonpath, variant_timeout_s=BASELINE_TIMEOUT_S)[0]
         passed = result.passed
+        quarantine: Dict[str, str] = {}
+        if not snapshot.bundled:
+            plain = run_variants(snapshot.files, [Variant("baseline-plain")], sys_path=snapshot.pythonpath,
+                                 variant_timeout_s=BASELINE_TIMEOUT_S)[0]
+            quarantine = quarantine_tests(result, plain)
+            passed = [t for t in passed if t not in quarantine]
         coverage = {tid: result.coverage.get(tid, {}) for tid in passed}
         _BASELINE[key] = (passed, coverage)
+        _QUARANTINE[key] = quarantine
+    if not snapshot.bundled:
+        snapshot.quarantined = dict(_QUARANTINE.get(key, {}))
     passed, coverage = _BASELINE[key]
     return list(passed), {k: dict(v) for k, v in coverage.items()}
+
+
+def quarantine_tests(first: Any, second: Any, slow_s: float = SLOW_TEST_S) -> Dict[str, str]:
+    """``{test id: reason}`` for tests that are flaky across two clean runs, fail on both (usually the environment,
+    e.g. a test that needs the package installed) or are slower than ``slow_s``."""
+    out: Dict[str, str] = {}
+    for tid in sorted(set(first.outcomes) | set(second.outcomes)):
+        a, b = first.outcomes.get(tid), second.outcomes.get(tid)
+        if a is not None and b is not None and a != b and "passed" in (a, b):
+            out[tid] = f"flaky: {a or 'not run'} then {b or 'not run'} on the clean repository"
+            continue
+        if a == b and a in ("failed", "error"):
+            msg = (second.messages.get(tid) or first.messages.get(tid) or "").strip().splitlines()
+            out[tid] = "fails on the clean repository" + (f": {msg[0][:120]}" if msg else "")
+            continue
+        dur = second.durations.get(tid, 0.0)
+        if b == "passed" and dur > slow_s:
+            # no measured time in the reason: task content must not depend on machine speed
+            out[tid] = f"slow: over {slow_s:.0f} s on the clean repository"
+    return out
 
 
 def _derive(seed: int, *parts: Any) -> int:
@@ -101,6 +147,7 @@ class RepoBugGenerator:
     operators: restrict to these ``bug_ops`` operator names (``None`` = all).
     exclude_tags: bug families to skip (e.g. ``("loop",)``).
     max_f2p: drop injections that break more tests than this (too blunt to be a realistic bug).
+    max_rejects: give up on a repository after this many end-to-end verification failures in a row.
     verify: re-run every emitted task end to end (recommended).
     """
 
@@ -109,7 +156,7 @@ class RepoBugGenerator:
     def __init__(self, repo_paths: Optional[Sequence[Union[str, Path]]] = None, *,
                  operators: Optional[Sequence[str]] = None, exclude_tags: Sequence[str] = (),
                  max_f2p: int = 12, verify: bool = True, batch_size: int = 4,
-                 variant_timeout_s: float = 15.0) -> None:
+                 variant_timeout_s: float = 15.0, max_rejects: int = 30) -> None:
         self.repo_paths = [Path(p) for p in repo_paths] if repo_paths is not None else None
         self.operators = list(operators) if operators is not None else None
         self.exclude_tags = tuple(exclude_tags)
@@ -117,6 +164,8 @@ class RepoBugGenerator:
         self.verify = verify
         self.batch_size = max(1, batch_size)
         self.variant_timeout_s = variant_timeout_s
+        self.max_rejects = max(1, int(max_rejects))   # per repo: stop after this many verify failures in a row
+        self._reject_streak: Dict[str, int] = {}
         self.rejected: List[Dict[str, Any]] = []     # verification failures (for reports / debugging)
 
     # ------------------------------------------------------------------ repos
@@ -211,6 +260,8 @@ class RepoBugGenerator:
     def _fill(self, snap: RepoSnapshot, queue: List[Tuple[str, bug_ops.Injection, List[str]]],
               cursor: Dict[str, int], out: List[Task], seen: set, seed: int, want: int) -> None:
         while not out and cursor[snap.name] < len(queue):
+            if self._reject_streak.get(snap.name, 0) >= self.max_rejects:
+                return  # the suite itself is unsuitable (e.g. environment-dependent): give up on this repo
             start = cursor[snap.name]
             size = min(len(queue) - start, max(self.batch_size, want + 2))
             batch = queue[start:start + size]
@@ -223,11 +274,13 @@ class RepoBugGenerator:
                     continue
                 task = self.build_task(snap, cand, seed)
                 if self.verify:
-                    report = verify_task(task, variant_timeout_s=max(30.0, self.variant_timeout_s))
+                    report = verify_task(task, variant_timeout_s=max(VERIFY_TIMEOUT_S, self.variant_timeout_s))
                     if not report["ok"]:
                         self.rejected.append({"repo": snap.name, "bug": cand.injection.meta(),
                                               "problems": report["problems"][:5]})
+                        self._reject_streak[snap.name] = self._reject_streak.get(snap.name, 0) + 1
                         continue
+                    self._reject_streak[snap.name] = 0
                 seen.add(key)
                 out.append(task)
 
@@ -255,11 +308,12 @@ class RepoBugGenerator:
                 "generator": GENERATOR_NAME,
                 "seed": int(seed),
                 "repo": snap.name,
-                "commit": None,
+                "commit": snap.commit,
                 "path": cand.path,
                 "license": snap.license or "unknown",
                 "bundled": snap.bundled,
                 "repo_digest": snap.digest[:16],
+                **_outside_provenance(snap),
             },
             metadata={
                 "bug": {"operator": inj.operator, "tag": inj.tag, "file": cand.path, "lineno": inj.lineno,
@@ -272,10 +326,27 @@ class RepoBugGenerator:
                 "hidden_test_files": hidden_files,
                 "difficulty_knobs": {"fail_to_pass": len(cand.fail_to_pass), "hidden_test_files": len(hidden_files),
                                      "module_lines": snap.files[cand.path].count("\n") + 1},
+                **({"quarantined_tests": dict(sorted(snap.quarantined.items()))}
+                   if not snap.bundled and snap.quarantined else {}),
             },
         )
         task.task_id = stable_task_id(task)
         return task
+
+
+def _outside_provenance(snap: RepoSnapshot) -> Dict[str, Any]:
+    """Extra provenance for an outside repository (empty for bundled seeds, so their tasks stay byte-identical)."""
+    if snap.bundled:
+        return {}
+    out: Dict[str, Any] = {}
+    if snap.remote:
+        out["url"] = snap.remote
+    if snap.license_file:
+        out["license_file"] = snap.license_file
+    quarantined = getattr(snap, "quarantined", None)
+    if quarantined:
+        out["quarantined_tests"] = len(quarantined)
+    return out
 
 
 # ---------------------------------------------------------------- prompts

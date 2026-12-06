@@ -1,0 +1,30 @@
+{
+  "schema": "forgebench.memorization/v1",
+  "tiers": [
+    "surface"
+  ],
+  "min_pairs": 5,
+  "confidence": 0.95,
+  "n_tasks": 10,
+  "n_originals": 10,
+  "n_variants": 0,
+  "n_pairs": 0,
+  "unpaired_variants": [],
+  "solvers": {
+    "heuristic": {
+      "n_pairs": 0,
+      "pairs_missing_calibration": 0,
+      "orig_pass_rate": null,
+      "variant_pass_rate": null,
+      "gap": null,
+      "ci95": null,
+      "mcnemar": null,
+      "verdict": "no pairs: nothing to compare"
+    }
+  },
+  "families": {},
+  "flagged_families": [],
+  "per_task": {},
+  "summary": "no original/surface-variant pairs in this run: memorisation probe not applicable",
+  "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+}

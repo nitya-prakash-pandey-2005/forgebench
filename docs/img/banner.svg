@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="ForgeBench: proof-carrying coding task factory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04070c"/>
+      <stop offset="1" stop-color="#0a1624"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#f5a623"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3be8ff" stroke-opacity="0.07"/>
+    </pattern>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#9ff6ff"/>
+      <stop offset="1" stop-color="#3be8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  <path d="M0 2H1200M0 298H1200" stroke="#3be8ff" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M24 24h60M24 24v40M1176 276h-60M1176 276v-40" stroke="#f5b83d" stroke-width="3"/>
+  <g transform="translate(80 54) scale(1.5)">
+    <polygon points="64,10 110.8,37 110.8,91 64,118 17.2,91 17.2,37" fill="none" stroke="#3be8ff" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="36" fill="none" stroke="#3be8ff" stroke-width="2" opacity="0.45"/>
+    <circle cx="64" cy="64" r="36" fill="none" stroke="#3be8ff" stroke-width="6" stroke-dasharray="6 8.85" opacity="0.8"/>
+    <circle cx="64" cy="64" r="24" fill="url(#core)" opacity="0.55"/>
+    <path d="M40 54h40c0 6-5 10-12 11v7h8v6H52v-6h8v-7c-9-1-15-5-20-11z" fill="url(#gold)"/>
+    <path d="M55 44l6 6 13-13" fill="none" stroke="#46f2a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="330" y="138" font-family="Sora, Segoe UI, Arial, sans-serif" font-weight="800" font-size="84" fill="#e8f6ff" letter-spacing="-2">Forge<tspan fill="url(#gold)">Bench</tspan></text>
+  <text x="334" y="188" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" font-size="28" fill="#3be8ff" letter-spacing="6">PROOF-CARRYING CODING TASK FACTORY</text>
+  <text x="334" y="236" font-family="JetBrains Mono, Consolas, monospace" font-size="20" fill="#8aa4b8">243 tasks · every one proven · same seed → byte-identical dataset</text>
+</svg>

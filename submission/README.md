@@ -53,7 +53,7 @@ Where each headline number lives:
 | memorisation gap +0.00 (n = 8) | `llm/memorization.json` |
 | demo 16 tasks, 50.9 s | `demo/summary.json`, `demo/run_manifest.json` |
 | all components real, no fallbacks | `*/run_manifest.json` -> `component_status`, `fallbacks_used` |
-| 277 tests passed, 2 skipped | `python -m pytest -q` |
+| 278 tests passed, 1 skipped | `python -m pytest -q` |
 
 The LLM run needs Ollama with `qwen2.5:7b` (`python -m forgebench run --profile llm --strict --out out/runs/llm-sample`, ~43 min on CPU); cached responses in `out/llm_cache/` let it replay without re-querying the model. Timing figures depend on the machine (measured on Windows 11, 12 threads, 16 GB RAM, CPU only).
 

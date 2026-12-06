@@ -57,4 +57,4 @@ Slides from `submission/ForgeBench_Pitch.pptx`; dashboard and terminal ready as 
 | "Re-check the certificates" | `python -m forgebench verify submission/sample_run/full --limit 20` (seconds; the full 243 take ~62 s) |
 | "Prove repeatability" | `python -m forgebench verify-repro --profile demo` runs the demo 3 times (2 same seed + 1 different), so allow ~3 minutes; otherwise show `EVIDENCE.md` section "3. Repeatable" |
 | "Show the SWE-bench export" | open `submission/sample_run/full/swebench_format.jsonl` |
-| "Run the tests" | `python -m pytest -q` (277 passed, 2 skipped) |
+| "Run the tests" | `python -m pytest -q` (278 passed, 1 skipped) |

@@ -74,6 +74,6 @@ python -m forgebench run --profile demo --repo out/ext/more-itertools --repo out
 
 ## Engineering
 
-- Test suite: 277 passed, 2 skipped (Docker image not pulled locally; tests never pull images) - `python -m pytest -q`.
+- Test suite: 278 passed, 1 skipped (by design while Docker is running), with `FORGEBENCH_DOCKER_IMAGE=forgebench-sandbox:py312` built from `docker/sandbox.Dockerfile` - `python -m pytest -q`.
 - Seed library: 56 Python + 12 JavaScript seed functions (15 domains), 2 seed apps (ShopCart 78 tests, LendLib 44 tests), 9 feature templates, 12-commit replayable git histories.
 - 11 variators across 3 tiers; 6 solver back-ends (null, reference, heuristic, Ollama, OpenAI-compatible, LiteLLM).

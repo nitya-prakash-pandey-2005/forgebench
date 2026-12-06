@@ -9,7 +9,7 @@ For judges with ten minutes. Each row points to a file you can open, a command y
 | Does it install and run? | `README.md` quickstart | `pip install -e ".[dashboard]"`, `python -m forgebench doctor`, `python -m forgebench run --profile demo --strict` (50.9 s measured) |
 | Is the output real? | `submission/sample_run/full/tasks.jsonl` (243 tasks), `validation.jsonl` (250 reports), `calibration.jsonl` | `python -m forgebench inspect submission/sample_run/full --task synthetic-205744451e` |
 | Were any components stubbed? | `run_manifest.json` -> `fallbacks_used` is `[]` and `component_status` is all `real` in all three runs (`--strict`) | |
-| Is it tested? | `tests/` (277 passed, 2 skipped: Docker image not pulled locally) | `python -m pytest -q` |
+| Is it tested? | `tests/` (278 passed, 1 skipped: by design while Docker is running) | `python -m pytest -q` |
 | Is there a UI? | `dashboard/screenshots/01-overview.png` ... `08-galaxy.png` | `python -m forgebench dashboard --runs submission/sample_run`, open <http://127.0.0.1:8765> |
 
 ## Accuracy and validation (25%)

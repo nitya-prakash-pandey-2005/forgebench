@@ -57,6 +57,14 @@ npm run typecheck && npm test
 
 `--strict` makes the run fail instead of using any built-in fallback component; all 18 components were real in every sample run (`run_manifest.json` -> `fallbacks_used: []`).
 
+**Optional: run every hidden test inside Docker** (no network, 1 CPU, 1 GB, all capabilities dropped):
+
+```bash
+docker build -t forgebench-sandbox:py312 -f docker/sandbox.Dockerfile docker
+# PowerShell: $env:FORGEBENCH_DOCKER_IMAGE="forgebench-sandbox:py312"   bash: export FORGEBENCH_DOCKER_IMAGE=forgebench-sandbox:py312
+python -m forgebench run --profile demo --strict --runner docker
+```
+
 **Optional: calibrate against a real local model.** Install [Ollama](https://ollama.com), then:
 
 ```bash
@@ -109,7 +117,7 @@ Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_r
 | Determinism | seed 7, SHA-256 `159474b0...a5d230` | LLM answers replay from cache | same seed -> identical bytes; seed 8 -> different |
 | Wall time | ~19 min | ~43 min (LLM on CPU) | **50.9 s** |
 
-Engineering: 277 tests passed, 2 skipped (Docker image not pulled locally), `python -m pytest -q`.
+Engineering: 278 tests passed, 1 skipped (by design while Docker is running), `python -m pytest -q`.
 
 ## Pipeline
 
@@ -225,7 +233,7 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 | `forgebench/` | the factory: `generators/`, `sandbox/`, `validate/`, `variation/`, `calibrate/`, `report/`, `pipeline.py`, `cli.py` |
 | `configs/` | run profiles `demo.json`, `full.json`, `llm.json` |
 | `dashboard/` | FastAPI backend + prebuilt web front-end; `screenshots/` |
-| `tests/` | 277 passing tests |
+| `tests/` | 278 passing tests |
 | `submission/` | pitch deck (`ForgeBench_Pitch.pptx`), scripts, form answers, finale Q&A, `sample_run/` with the three measured runs |
 | `docs/` | architecture, metrics, judging map |
 | `research/` | problem evidence, prior art, sponsor context, sources |

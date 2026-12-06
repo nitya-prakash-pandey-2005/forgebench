@@ -54,10 +54,11 @@ class DockerRunner:
 
     name = "docker"
 
-    def __init__(self, image: str = "python:3.12-slim", network: bool = False, memory_mb: int = 1024,
+    def __init__(self, image: Optional[str] = None, network: bool = False, memory_mb: int = 1024,
                  cpus: float = 1.0, max_output_chars: int = 20_000, pids_limit: int = 256,
                  tmp_root: Optional[str] = None, extra_args: Sequence[str] = ()) -> None:
-        self.image = image
+        # FORGEBENCH_DOCKER_IMAGE picks a local image with pytest, e.g. the one built from docker/sandbox.Dockerfile
+        self.image = image or os.environ.get("FORGEBENCH_DOCKER_IMAGE") or "python:3.12-slim"
         self.network = bool(network)
         self.memory_mb = int(memory_mb)
         self.cpus = float(cpus)

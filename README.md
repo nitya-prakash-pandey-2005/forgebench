@@ -9,7 +9,7 @@ Innodata AI Hackathon 2026 · Track 01 "Coding Task Factory" · MIT licence · r
 | | |
 |---|---|
 | **Live demo** | LIVE_DEMO_URL (read-only dashboard over the sample runs; live forging needs a local install) |
-| **Demo video** | DEMO_VIDEO_URL (3.5 min, narrated) · local copy: [`submission/ForgeBench_Demo.mp4`](submission/ForgeBench_Demo.mp4) |
+| **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1s691YdVoAiwbNvm9XJ1IwKrOXW_WlJWT/view?usp=sharing) (4 min, narrated) · local copy: [`submission/ForgeBench_Demo.mp4`](submission/ForgeBench_Demo.mp4) |
 | **Pitch deck** | [Idea submission deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Idea_Submission.pdf) · [FORGE OS pitch deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Pitch.pdf) · [`submission/ForgeBench_Idea_Submission.pdf`](submission/ForgeBench_Idea_Submission.pdf) (official template, 11 slides) · [`submission/ForgeBench_Pitch.pdf`](submission/ForgeBench_Pitch.pdf) (FORGE OS deck) |
 
 ![FORGE OS overview: 243 tasks, every one proven](dashboard/screenshots/01-overview.png)

@@ -91,7 +91,7 @@ See it yourself: `python -m forgebench inspect submission/sample_run/full --task
 
 # 🧰 Harbor task packages (Track 1 submission format)
 
-[`harbor_tasks/click/`](harbor_tasks/click/) holds five **feature** tasks generated from **pallets/click 8.5.1** (base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) in the **Harbor 0.25.x** layout: `instruction.md`, `solution/`, `tests/` with `fail_to_pass.json` / `pass_to_pass.json`, `environment/Dockerfile`, `task.toml`. Each adds a new parameter type with its own rules (`Duration`, `KeyValue`, `CommaList`, `ByteSize`, `Regex`). Every package was proven before export: feature tests fail on the base commit, pass with the reference patch, and all 2,356 existing click tests stay green. Builder and validation steps: [`harbor_tasks/README.md`](harbor_tasks/README.md).
+[`harbor_tasks/click/`](harbor_tasks/click/) holds five **feature** tasks generated from **pallets/click 8.5.1** (base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) in the **Harbor 0.25.x** layout: `instruction.md`, `solution/`, `tests/` with `fail_to_pass.json` / `pass_to_pass.json`, `environment/Dockerfile`, `task.toml`. Each adds a new parameter type with its own rules (`Duration`, `KeyValue`, `CommaList`, `ByteSize`, `Regex`). Every package was proven before export: feature tests fail on the base commit, pass with the reference patch, and all 2,356 existing click tests stay green. In Docker with Harbor 0.25, all five score **nop 0.0 / oracle 1.0**. Builder and validation steps: [`harbor_tasks/README.md`](harbor_tasks/README.md).
 
 # 🌍 Real open-source codebases
 

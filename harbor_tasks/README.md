@@ -44,3 +44,15 @@ Harbor validation matrix (Docker running, `pip install "harbor==0.25.*"`):
 harbor run -p harbor_tasks/click/<task> -a nop    -k 1 -o out/harbor/nop    --no-delete -y   # expected reward 0.0
 harbor run -p harbor_tasks/click/<task> -a oracle -k 1 -o out/harbor/oracle --no-delete -y   # expected reward 1.0
 ```
+
+Measured on 8 Dec 2026 with Harbor 0.25 and Docker 29.6 (one trial per task and agent):
+
+| Task | nop | oracle | click regression suite |
+|---|---|---|---|
+| click-01-duration-param-type | 0.0 (13 feature tests fail) | 1.0 | 2,434 passed |
+| click-02-key-value-param-type | 0.0 (4 fail) | 1.0 | 2,434 passed |
+| click-03-comma-list-param-type | 0.0 (4 fail) | 1.0 | 2,434 passed |
+| click-04-byte-size-param-type | 0.0 (13 fail) | 1.0 | 2,434 passed |
+| click-05-regex-param-type | 0.0 (4 fail) | 1.0 | 2,434 passed |
+
+Task files use LF line endings (`git apply` rejects a CRLF patch), and the image installs `less` because click's pager tests call it.

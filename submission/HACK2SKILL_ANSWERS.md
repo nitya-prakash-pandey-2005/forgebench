@@ -64,7 +64,7 @@ The combination, used as release gates with per-task evidence: (1) every task sh
 
 ## What's next
 
-Class-aware test amplification; real-model calibration on repository-level tasks (today it is function-level only); more solvers for finer IRT estimates; the Docker runner by default for model-written code (it is not yet tested on a live daemon); more languages; pilots on client codebases with expert review in the loop.
+Class-aware test amplification; real-model calibration on repository-level tasks (today it is function-level only); more solvers for finer IRT estimates; the Docker runner by default for model-written code; more languages; pilots on client codebases with expert review in the loop.
 
 ## Business value / impact
 

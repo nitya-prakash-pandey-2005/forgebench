@@ -455,7 +455,7 @@ else:
 '''
 
 DOCKERFILE = f'''FROM python:3.12-slim
-RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends git less && rm -rf /var/lib/apt/lists/*
 RUN git clone {REPO_URL} /app && cd /app && git checkout {BASE_COMMIT}
 WORKDIR /app
 RUN pip install --no-cache-dir -e . "pytest>=8"
@@ -491,16 +491,16 @@ def build(repo: Path, out: Path) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp) / "click"
             shutil.copytree(repo, work, ignore=shutil.ignore_patterns(".venv", "__pycache__", "*.egg-info"))
-            (work / "tests" / "test_forgebench_feature.py").write_text(textwrap.dedent(ft["tests"]).lstrip(), encoding="utf-8")
+            (work / "tests" / "test_forgebench_feature.py").write_text(textwrap.dedent(ft["tests"]).lstrip(), encoding="utf-8", newline="\n")
             # nop: feature tests must fail on the untouched repository
             _, nop_fail = pytest_ids(work, "tests/test_forgebench_feature.py")
             # reference implementation
             types_py = work / "src" / "click" / "types.py"
-            types_py.write_text(types_py.read_text(encoding="utf-8").rstrip() + "\n\n" + textwrap.dedent(ft["impl"]).strip() + "\n", encoding="utf-8")
+            types_py.write_text(types_py.read_text(encoding="utf-8").rstrip() + "\n\n" + textwrap.dedent(ft["impl"]).strip() + "\n", encoding="utf-8", newline="\n")
             init_py = work / "src" / "click" / "__init__.py"
             src = init_py.read_text(encoding="utf-8")
             anchor = "from .types import BOOL as BOOL\n"
-            init_py.write_text(src.replace(anchor, anchor + f"from .types import {ft['cls']} as {ft['cls']}\n", 1), encoding="utf-8")
+            init_py.write_text(src.replace(anchor, anchor + f"from .types import {ft['cls']} as {ft['cls']}\n", 1), encoding="utf-8", newline="\n")
             oracle_pass, oracle_fail = pytest_ids(work, "tests/test_forgebench_feature.py")
             reg_pass, reg_fail = pytest_ids(work, "tests --ignore=tests/test_forgebench_feature.py")
             patch = sh(["git", "diff", "--", "src"], work).stdout
@@ -515,21 +515,21 @@ def build(repo: Path, out: Path) -> None:
         (d / "environment").mkdir(parents=True)
         (d / "solution").mkdir()
         (d / "tests").mkdir()
-        (d / "environment" / "Dockerfile").write_text(DOCKERFILE, encoding="utf-8")
-        (d / "solution" / "solution.patch").write_text(patch, encoding="utf-8")
+        (d / "environment" / "Dockerfile").write_text(DOCKERFILE, encoding="utf-8", newline="\n")
+        (d / "solution" / "solution.patch").write_text(patch, encoding="utf-8", newline="\n")
         (d / "solution" / "solve.sh").write_text("#!/bin/bash\nset -e\ncd /app\ngit apply /solution/solution.patch\n", encoding="utf-8", newline="\n")
-        (d / "tests" / "test_feature.py").write_text(textwrap.dedent(ft["tests"]).lstrip(), encoding="utf-8")
+        (d / "tests" / "test_feature.py").write_text(textwrap.dedent(ft["tests"]).lstrip(), encoding="utf-8", newline="\n")
         (d / "tests" / "test.sh").write_text(RUN_TESTS, encoding="utf-8", newline="\n")
-        (d / "tests" / "reward.py").write_text(REWARD_PY, encoding="utf-8")
+        (d / "tests" / "reward.py").write_text(REWARD_PY, encoding="utf-8", newline="\n")
         f2p = [t.replace("tests/test_forgebench_feature.py", "tests/test_feature.py") for t in oracle_pass]
-        (d / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=1), encoding="utf-8")
-        (d / "tests" / "pass_to_pass.json").write_text(json.dumps(base_pass, indent=1), encoding="utf-8")
+        (d / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=1), encoding="utf-8", newline="\n")
+        (d / "tests" / "pass_to_pass.json").write_text(json.dumps(base_pass, indent=1), encoding="utf-8", newline="\n")
         rules = "\n".join(f"{n}. {r}" for n, r in enumerate(ft["rules"], start=1))
         (d / "instruction.md").write_text(
             f"# {ft['title']}\n\nRepository: `/app` (pallets/click at `{BASE_COMMIT}`).\n\n{ft['story']}\n\n"
             f"## Requirements\n\n{rules}\n\nExport the new type from the top-level `click` package (`click.{ft['cls']}`), "
             "alongside the existing parameter types. Do not change existing behaviour: the current test suite must keep passing.\n",
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         (d / "task.toml").write_text(f'''schema_version = "1.4"
 artifacts = []
 
@@ -576,9 +576,9 @@ mcp_servers = []
 [environment.env]
 
 [solution.env]
-''', encoding="utf-8")
+''', encoding="utf-8", newline="\n")
         summary.append({"task": name, "fail_to_pass": len(f2p), "pass_to_pass": len(base_pass), "nop_feature_failures": len(nop_fail)})
-    (out / "MANIFEST.json").write_text(json.dumps({"repository": REPO_URL, "base_commit": BASE_COMMIT, "tasks": summary}, indent=1), encoding="utf-8")
+    (out / "MANIFEST.json").write_text(json.dumps({"repository": REPO_URL, "base_commit": BASE_COMMIT, "tasks": summary}, indent=1), encoding="utf-8", newline="\n")
     print(f"{len(summary)} task packages -> {out}")
 
 

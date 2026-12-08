@@ -1,0 +1,322 @@
+{
+  "model": "rasch-1pl",
+  "estimator": "MAP with Gaussian priors, alternating Newton-Raphson",
+  "prior_sd": {
+    "ability": 1.5,
+    "difficulty": 1.5
+  },
+  "n_tasks": 16,
+  "n_solvers": 1,
+  "n_responses": 16,
+  "task_difficulty": {
+    "synthetic-102363618b": 0.1537,
+    "synthetic-11ed2da2e0": 0.1537,
+    "synthetic-129aac5e2a": 0.1537,
+    "synthetic-205744451e": 0.1537,
+    "synthetic-4f828a1e31": 0.1537,
+    "synthetic-79bb1c0367": 0.1537,
+    "synthetic-d0ee9abcd6": 0.1537,
+    "synthetic-db2c806a94": 0.1537,
+    "variant-02981de106": 0.1537,
+    "variant-0d2de05a27": 0.1537,
+    "variant-262544c208": 0.1537,
+    "variant-327ac989b7": 0.1537,
+    "variant-4bd52a5ba0": 0.1537,
+    "variant-56ec7eab0c": 0.1537,
+    "variant-a90acc5979": 0.1537,
+    "variant-f840fa2e34": 0.1537
+  },
+  "solver_ability": {
+    "heuristic": -2.4592
+  },
+  "task_se": {
+    "synthetic-102363618b": 1.4029,
+    "synthetic-11ed2da2e0": 1.4029,
+    "synthetic-129aac5e2a": 1.4029,
+    "synthetic-205744451e": 1.4029,
+    "synthetic-4f828a1e31": 1.4029,
+    "synthetic-79bb1c0367": 1.4029,
+    "synthetic-d0ee9abcd6": 1.4029,
+    "synthetic-db2c806a94": 1.4029,
+    "variant-02981de106": 1.4029,
+    "variant-0d2de05a27": 1.4029,
+    "variant-262544c208": 1.4029,
+    "variant-327ac989b7": 1.4029,
+    "variant-4bd52a5ba0": 1.4029,
+    "variant-56ec7eab0c": 1.4029,
+    "variant-a90acc5979": 1.4029,
+    "variant-f840fa2e34": 1.4029
+  },
+  "solver_se": {
+    "heuristic": 0.8268
+  },
+  "task_fit": {
+    "synthetic-102363618b": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-11ed2da2e0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-129aac5e2a": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-205744451e": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-4f828a1e31": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-79bb1c0367": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-d0ee9abcd6": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "synthetic-db2c806a94": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-02981de106": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-0d2de05a27": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-262544c208": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-327ac989b7": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-4bd52a5ba0": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-56ec7eab0c": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-a90acc5979": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    },
+    "variant-f840fa2e34": {
+      "n": 1,
+      "infit": null,
+      "outfit": null
+    }
+  },
+  "solver_fit": {
+    "heuristic": {
+      "n": 16,
+      "infit": 0.0733,
+      "outfit": 0.0733
+    }
+  },
+  "misfit_tasks": [],
+  "converged": true,
+  "iterations": 8,
+  "log_likelihood": -1.1321,
+  "log_posterior": -2.5601,
+  "separation_reliability": {
+    "tasks": 0.0,
+    "solvers": null
+  },
+  "solver_expected_vs_observed": {
+    "heuristic": {
+      "observed": 0.0,
+      "expected": 0.0683
+    }
+  },
+  "wright_map": {
+    "bin_width": 0.5,
+    "range": [
+      -2.5,
+      0.5
+    ],
+    "bins": [
+      {
+        "lo": -2.5,
+        "hi": -2.0,
+        "solvers": [
+          "heuristic"
+        ],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -2.0,
+        "hi": -1.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -1.5,
+        "hi": -1.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -1.0,
+        "hi": -0.5,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": -0.5,
+        "hi": 0.0,
+        "solvers": [],
+        "n_tasks": 0,
+        "task_ids": []
+      },
+      {
+        "lo": 0.0,
+        "hi": 0.5,
+        "solvers": [],
+        "n_tasks": 16,
+        "task_ids": [
+          "synthetic-102363618b",
+          "synthetic-11ed2da2e0",
+          "synthetic-129aac5e2a",
+          "synthetic-205744451e",
+          "synthetic-4f828a1e31",
+          "synthetic-79bb1c0367",
+          "synthetic-d0ee9abcd6",
+          "synthetic-db2c806a94",
+          "variant-02981de106",
+          "variant-0d2de05a27",
+          "variant-262544c208",
+          "variant-327ac989b7",
+          "variant-4bd52a5ba0",
+          "variant-56ec7eab0c",
+          "variant-a90acc5979",
+          "variant-f840fa2e34"
+        ]
+      }
+    ],
+    "points": {
+      "solvers": [
+        {
+          "name": "heuristic",
+          "theta": -2.4592,
+          "se": 0.8268
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "synthetic-102363618b",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-11ed2da2e0",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-129aac5e2a",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-205744451e",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-4f828a1e31",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-79bb1c0367",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-d0ee9abcd6",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "synthetic-db2c806a94",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-02981de106",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-0d2de05a27",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-262544c208",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-327ac989b7",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-4bd52a5ba0",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-56ec7eab0c",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-a90acc5979",
+          "b": 0.1537,
+          "se": 1.4029
+        },
+        {
+          "task_id": "variant-f840fa2e34",
+          "b": 0.1537,
+          "se": 1.4029
+        }
+      ]
+    }
+  },
+  "notes": [
+    "fewer than 2 graded solvers: difficulties only re-express pass rates (priors dominate)"
+  ],
+  "controls_included": false
+}

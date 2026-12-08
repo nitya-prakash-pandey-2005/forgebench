@@ -5,7 +5,8 @@ import { ArrowRight, Flame, Loader2, Square } from "lucide-react";
 import { ApiError } from "../lib/api";
 import { cn, dur, shortHash } from "../lib/format";
 import { navigate } from "../lib/router";
-import { cancelJob, liveStatus, startJob, useJobStream } from "../lib/sse";
+import { cancelJob, liveOptions, liveStatus, startJob, useJobStream } from "../lib/sse";
+import { RecordedNote } from "../components/live/RecordedNote";
 import { useRun } from "../lib/run";
 import { Button, CopyButton, PageHeader } from "../components/ui";
 import { ArcReactor, HudChip, HudPanel, HudRule, ScanLine, Sticker, animate, useAnime } from "../components/hud";
@@ -13,7 +14,6 @@ import { Counter, LogConsole } from "../components/live/bits";
 import { PipelineTrack } from "../components/live/PipelineTrack";
 import { TaskBins } from "../components/live/TaskBins";
 import { foldForge, STAGES, type ForgeView } from "../components/live/forgeModel";
-import { api } from "../lib/api";
 
 interface Options { forge: { generators: string[]; max_tasks: number; max_variants: number; default_seed: number; default_tasks: number; enabled: boolean } }
 
@@ -60,7 +60,7 @@ const inputCls = "h-10 w-full border border-line-strong bg-black/30 px-3 font-mo
 export default function Forge() {
   const qc = useQueryClient();
   const { setRun } = useRun();
-  const opts = useQuery({ queryKey: ["live-options"], queryFn: () => api<Options>("/api/live/options"), staleTime: Infinity });
+  const opts = useQuery({ queryKey: ["live-options"], queryFn: () => liveOptions<Options>(), staleTime: Infinity });
   const status = useQuery({ queryKey: ["live-status"], queryFn: liveStatus, staleTime: 0 });
   const [jobId, setJobId] = useState<string | null>(null);
   const [seed, setSeed] = useState<string>("7");
@@ -125,6 +125,7 @@ export default function Forge() {
       >
         Same code as <code className="text-arc-soft">forgebench run --profile demo --strict</code>; the finished run joins the run switcher.
       </PageHeader>
+      <RecordedNote what="FORGE" />
 
       <div className="grid gap-4 lg:grid-cols-12">
         <HudPanel className="lg:col-span-4" kicker="01 · Settings" title="What to forge" tone="gold">

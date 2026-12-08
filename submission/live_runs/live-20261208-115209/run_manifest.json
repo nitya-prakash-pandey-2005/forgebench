@@ -1,0 +1,433 @@
+{
+  "manifest_version": 2,
+  "run_id": "live-20261208-115209",
+  "status": "completed",
+  "started_at": "2026-12-08T06:22:10+00:00",
+  "finished_at": "2026-12-08T06:22:57+00:00",
+  "duration_s": 47.414,
+  "config": {
+    "n_tasks": 8,
+    "seed": 7,
+    "generators": [
+      "repo_feature",
+      "synthetic",
+      "spec"
+    ],
+    "kinds": [],
+    "languages": [],
+    "git_repos": [],
+    "repo_paths": [],
+    "feature_templates": [],
+    "n_bugs": 1,
+    "oversample": 1.0,
+    "runner": "subprocess",
+    "max_mutants": 6,
+    "reruns": 3,
+    "min_mutation_score": 0.0,
+    "timeout_s": null,
+    "amplify": true,
+    "amplify_target": 0.8,
+    "amplify_max_new_tests": 6,
+    "amplify_time_budget_s": 25.0,
+    "amplify_max_tasks": 2,
+    "variants_per_task": 1,
+    "variators": [],
+    "variation_tiers": [
+      "surface",
+      "structural",
+      "semantic"
+    ],
+    "validate_variants": true,
+    "variant_max_mutants": 2,
+    "solvers": [
+      "null",
+      "reference",
+      "heuristic"
+    ],
+    "samples": 1,
+    "llm_max_tasks": 3,
+    "calibrate": true,
+    "contamination": true,
+    "contamination_threshold": 0.8,
+    "drop_contaminated": true,
+    "irt": true,
+    "memorization": true,
+    "report_card": true,
+    "diversity": true,
+    "evidence": true,
+    "out_dir": "D:\\Hackathons\\Innodata_AI_Hackathon_ForgeBench\\out\\runs\\live-20261208-115209",
+    "workers": 8,
+    "allow_fallbacks": false,
+    "log_level": "INFO",
+    "profile": "demo",
+    "description": "Live demo: 'add discount codes to a shopping app' + bug-fix and spec tasks -> proof gate -> amplify weak tests -> 1 re-validated variant each -> null/reference/heuristic ladder -> EVIDENCE.md. Offline, < 60 s."
+  },
+  "counts": {
+    "generated": 8,
+    "valid_base": 8,
+    "amplified": 0,
+    "variants": 8,
+    "valid_variants": 8,
+    "calibrated": 16,
+    "contaminated": 0,
+    "control_violations": 0,
+    "exported": 16
+  },
+  "timings_s": {
+    "generate": 1.581,
+    "validate": 16.132,
+    "amplify": 2.354,
+    "vary": 1.986,
+    "validate_variants": 17.807,
+    "calibrate": 7.1,
+    "analyse": 0.365,
+    "export": 0.044
+  },
+  "dataset": {
+    "by_kind": {
+      "bug_fix": 6,
+      "feature": 10
+    },
+    "by_language": {
+      "python": 12,
+      "javascript": 4
+    },
+    "by_origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "by_difficulty": {
+      "unsolved": 16
+    }
+  },
+  "stages": {
+    "generate": {
+      "requested": 8,
+      "per_generator": {
+        "repo_feature": 3,
+        "synthetic": 3,
+        "spec": 2
+      },
+      "errors": [],
+      "available_per_generator": {
+        "repo_feature": 3,
+        "synthetic": 3,
+        "spec": 3
+      },
+      "generator_time_s": {
+        "repo_feature": 1.001,
+        "synthetic": 0.444,
+        "spec": 0.077
+      },
+      "generated": 9,
+      "filtered_out": 0,
+      "duplicates": 0,
+      "kept": 8,
+      "by_kind": {
+        "feature": 5,
+        "bug_fix": 3
+      },
+      "by_language": {
+        "python": 6,
+        "javascript": 2
+      },
+      "duration_s": 1.581
+    },
+    "validate": {
+      "input": 8,
+      "valid": 8,
+      "invalid": 0,
+      "flaky": 0,
+      "reference_passes": 8,
+      "original_fails": 8,
+      "mean_mutation_score": 0.8958,
+      "fail_to_pass_tests": 46,
+      "pass_to_pass_tests": 256,
+      "rejection_reasons": {},
+      "duration_s": 16.132
+    },
+    "amplify": {
+      "target": 0.8,
+      "candidates": 1,
+      "hardened": 0,
+      "failed": 0,
+      "unchanged": 1,
+      "mean_gain": null,
+      "records": [
+        {
+          "task_id": "synthetic-79bb1c0367",
+          "before": 0.6666666666666666,
+          "status": "unchanged",
+          "reason": "no candidate input distinguishes a surviving mutant from the reference"
+        }
+      ],
+      "duration_s": 2.354
+    },
+    "vary": {
+      "input": 8,
+      "k": 1,
+      "errors": 0,
+      "variants": 8,
+      "by_variator": {
+        "bug_swap": 1,
+        "distractors": 2,
+        "module_move": 1,
+        "rename": 4
+      },
+      "by_tier": {
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      },
+      "duration_s": 1.986
+    },
+    "validate_variants": {
+      "input": 8,
+      "valid": 8,
+      "invalid": 0,
+      "flaky": 0,
+      "reference_passes": 8,
+      "original_fails": 8,
+      "mean_mutation_score": 0.9375,
+      "fail_to_pass_tests": 44,
+      "pass_to_pass_tests": 258,
+      "rejection_reasons": {},
+      "duration_s": 17.807
+    },
+    "calibrate": {
+      "input": 16,
+      "samples": 1,
+      "calibrated": 16,
+      "failures": 0,
+      "contaminated": 0,
+      "control_violations": 0,
+      "kept": 16,
+      "llm_tasks": [],
+      "by_difficulty": {
+        "unsolved": 16
+      },
+      "mean_pass_rate": 0.0,
+      "solvers": {
+        "heuristic": {
+          "attempts": 16,
+          "passed": 0
+        },
+        "null": {
+          "attempts": 16,
+          "passed": 0
+        },
+        "reference": {
+          "attempts": 16,
+          "passed": 16
+        }
+      },
+      "duration_s": 7.1
+    },
+    "analyse": {
+      "status": {
+        "irt": "ok",
+        "memorization": "ok",
+        "diversity": "ok",
+        "report_card": "ok"
+      },
+      "timings_s": {
+        "irt": 0.0,
+        "memorization": 0.0,
+        "diversity": 0.36,
+        "report_card": 0.0
+      },
+      "duration_s": 0.365
+    },
+    "export": {
+      "tasks": 16,
+      "reports": 16,
+      "calibrations": 16,
+      "duration_s": 0.044,
+      "evidence_s": 0.012
+    }
+  },
+  "components": {
+    "amplifier": "forgebench.validate.amplify.TestAmplifier",
+    "calibrator": "forgebench.calibrate.calibrator.Calibrator",
+    "contamination_checker": "forgebench.calibrate.contamination.ContaminationChecker",
+    "diversity": "forgebench.variation.diversity.diversity_report",
+    "exporter": "forgebench.report.export.export_dataset",
+    "generator:repo_feature": "forgebench.generators.repo_feature.RepoFeatureGenerator",
+    "generator:spec": "forgebench.generators.spec.SpecFeatureGenerator",
+    "generator:synthetic": "forgebench.generators.synthetic.SyntheticBugGenerator",
+    "irt": "forgebench.calibrate.irt.fit_from_calibrations",
+    "memorization": "forgebench.calibrate.memorization.probe",
+    "report_card": "forgebench.calibrate.report_card.build",
+    "runner": "forgebench.sandbox.runner.SubprocessRunner",
+    "solver:heuristic": "forgebench.calibrate.heuristic.HeuristicSolver",
+    "solver:null": "forgebench.calibrate.solvers.NullSolver",
+    "solver:reference": "forgebench.calibrate.solvers.ReferenceSolver",
+    "validator": "forgebench.validate.validator.Validator",
+    "variation_engine": "forgebench.variation.engine.VariationEngine"
+  },
+  "component_status": {
+    "amplifier": "real",
+    "calibrator": "real",
+    "contamination_checker": "real",
+    "diversity": "real",
+    "exporter": "real",
+    "generator:repo_feature": "real",
+    "generator:spec": "real",
+    "generator:synthetic": "real",
+    "irt": "real",
+    "memorization": "real",
+    "report_card": "real",
+    "runner": "real",
+    "solver:heuristic": "real",
+    "solver:null": "real",
+    "solver:reference": "real",
+    "validator": "real",
+    "variation_engine": "real"
+  },
+  "component_counts": {
+    "real": 17,
+    "fallback": 0,
+    "unavailable": 0
+  },
+  "fallbacks_used": [],
+  "unavailable": [],
+  "llm_task_ids": [],
+  "warnings": [],
+  "errors": [],
+  "rejected": 0,
+  "determinism": {
+    "seed": 7,
+    "tasks_sha256": "94b19fd02b7bbb999b0b595321481fb8101c85b589a238c19e7ceb5df2cf8e84",
+    "code_fingerprint": "6789a35b0e50bc9cb877b33b9691783b3f56f11ff3018662e0cc31bbe112862c",
+    "volatile_keys_removed": 0
+  },
+  "provenance": {
+    "forgebench_version": "0.2.0",
+    "code_sha256": "6789a35b0e50bc9cb877b33b9691783b3f56f11ff3018662e0cc31bbe112862c",
+    "python": "3.14.6",
+    "implementation": "CPython",
+    "platform": "Windows-11",
+    "seed": 7,
+    "generated_tasks_sha256": "22541163487e48ada82605375b0caf3e42ef856eecdee937ef7606a117d5c30e",
+    "files": {
+      "tasks.jsonl": {
+        "sha256": "94b19fd02b7bbb999b0b595321481fb8101c85b589a238c19e7ceb5df2cf8e84",
+        "bytes": 660019
+      },
+      "validation.jsonl": {
+        "sha256": "afa69cdb5c26068df093d514b31b686a6458a526d632b8fa121b44b6b746639a",
+        "bytes": 276120
+      },
+      "calibration.jsonl": {
+        "sha256": "8b325f6df7fb43304cc437015a1d6a8675b185f78b274ff18259fa11c28c0eb5",
+        "bytes": 61145
+      },
+      "summary.json": {
+        "sha256": "eecfd1bec3b9ca65db7f6d573e9a4126df9447026b5a69fac08c5b40e9eaaf1b",
+        "bytes": 67520
+      },
+      "swebench_format.jsonl": {
+        "sha256": "e564dcfa083ea491224623c1039b778233960382def3134296f195c76f1a86d9",
+        "bytes": 201845
+      },
+      "datacard.md": {
+        "sha256": "af475646bffef1d42b462258c09a66137d37927039d9264520d91f4b3ee0a67f",
+        "bytes": 6228
+      },
+      "irt.json": {
+        "sha256": "a56f84cfd78387eaf8427c040057452915b24dc2262b8f64a2243fb069bc499a",
+        "bytes": 6904
+      },
+      "memorization.json": {
+        "sha256": "57c750c9087affd28ae2348560b386c7c484a2040326b715a613562d455ab4f4",
+        "bytes": 1736
+      },
+      "report_card.json": {
+        "sha256": "99e920a9e45bebd47a6015ed712268848f7d9ec622fcd9ee438ff03c0e6a945f",
+        "bytes": 22694
+      },
+      "diversity.json": {
+        "sha256": "90ce6dd58aef410bc1a8811d0dcc35c5a54d2415166ee9604c0f5a233ad58b1d",
+        "bytes": 15189
+      },
+      "stages/generated.jsonl": {
+        "sha256": "22541163487e48ada82605375b0caf3e42ef856eecdee937ef7606a117d5c30e",
+        "bytes": 319870
+      },
+      "stages/amplified.jsonl": {
+        "sha256": "6890ec516fdf2b89e646c368f7a41ae88aa04fb1bbeb76f297a99756865b79f7",
+        "bytes": 560
+      },
+      "stages/variants.jsonl": {
+        "sha256": "ef772b201299736090cb883504d99fe6622eea25e211e28c5dba076e5c0b731a",
+        "bytes": 335659
+      },
+      "stages/rejected.jsonl": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "files": {
+    "tasks.jsonl": {
+      "sha256": "94b19fd02b7bbb999b0b595321481fb8101c85b589a238c19e7ceb5df2cf8e84",
+      "bytes": 660019
+    },
+    "validation.jsonl": {
+      "sha256": "afa69cdb5c26068df093d514b31b686a6458a526d632b8fa121b44b6b746639a",
+      "bytes": 276120
+    },
+    "calibration.jsonl": {
+      "sha256": "8b325f6df7fb43304cc437015a1d6a8675b185f78b274ff18259fa11c28c0eb5",
+      "bytes": 61145
+    },
+    "summary.json": {
+      "sha256": "eecfd1bec3b9ca65db7f6d573e9a4126df9447026b5a69fac08c5b40e9eaaf1b",
+      "bytes": 67520
+    },
+    "swebench_format.jsonl": {
+      "sha256": "e564dcfa083ea491224623c1039b778233960382def3134296f195c76f1a86d9",
+      "bytes": 201845
+    },
+    "datacard.md": {
+      "sha256": "af475646bffef1d42b462258c09a66137d37927039d9264520d91f4b3ee0a67f",
+      "bytes": 6228
+    },
+    "EVIDENCE.md": {
+      "sha256": "c54eb66d6c64f4872c2998d1befdc611369464698cc3b4a99c37de6cdcf99015",
+      "bytes": 13948
+    },
+    "irt.json": {
+      "sha256": "a56f84cfd78387eaf8427c040057452915b24dc2262b8f64a2243fb069bc499a",
+      "bytes": 6904
+    },
+    "memorization.json": {
+      "sha256": "57c750c9087affd28ae2348560b386c7c484a2040326b715a613562d455ab4f4",
+      "bytes": 1736
+    },
+    "report_card.json": {
+      "sha256": "99e920a9e45bebd47a6015ed712268848f7d9ec622fcd9ee438ff03c0e6a945f",
+      "bytes": 22694
+    },
+    "diversity.json": {
+      "sha256": "90ce6dd58aef410bc1a8811d0dcc35c5a54d2415166ee9604c0f5a233ad58b1d",
+      "bytes": 15189
+    },
+    "stages/generated.jsonl": {
+      "sha256": "22541163487e48ada82605375b0caf3e42ef856eecdee937ef7606a117d5c30e",
+      "bytes": 319870
+    },
+    "stages/amplified.jsonl": {
+      "sha256": "6890ec516fdf2b89e646c368f7a41ae88aa04fb1bbeb76f297a99756865b79f7",
+      "bytes": 560
+    },
+    "stages/variants.jsonl": {
+      "sha256": "ef772b201299736090cb883504d99fe6622eea25e211e28c5dba076e5c0b731a",
+      "bytes": 335659
+    },
+    "stages/rejected.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

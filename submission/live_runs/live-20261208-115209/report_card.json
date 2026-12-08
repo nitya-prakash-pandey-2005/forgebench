@@ -1,0 +1,949 @@
+{
+  "schema": "forgebench.report_card/v1",
+  "counts": {
+    "tasks": 16,
+    "kind": {
+      "bug_fix": 6,
+      "feature": 10
+    },
+    "language": {
+      "javascript": 4,
+      "python": 12
+    },
+    "origin": {
+      "synthetic": 8,
+      "variant": 8
+    },
+    "difficulty": {
+      "unsolved": 16
+    },
+    "tier": {
+      "original": 8,
+      "semantic": 1,
+      "structural": 3,
+      "surface": 4
+    },
+    "domain": {
+      "dates": 2,
+      "e-commerce": 6,
+      "library-loans": 2,
+      "money": 2,
+      "pagination": 2,
+      "statistics": 2
+    },
+    "generator": {
+      "repo_feature": 6,
+      "spec": 4,
+      "synthetic": 6
+    },
+    "families": 8
+  },
+  "validity": {
+    "reports": 16,
+    "tasks_without_report": 0,
+    "valid": 16,
+    "valid_rate": 1.0,
+    "flaky": 0,
+    "reference_passes": 16,
+    "original_fails": 16,
+    "top_reasons": {},
+    "checks": {
+      "ac_coverage": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "declared_lists": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "fail_to_pass": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "leakage": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "mutation": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "not_flaky": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "original_fails": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "reference_passes": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "shortcut_probe": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "stub_probe": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      }
+    }
+  },
+  "mutation": {
+    "n": 16,
+    "min": 0.5,
+    "p25": 0.8333,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0,
+    "mean": 0.9167,
+    "histogram": {
+      "0.0-0.2": 0,
+      "0.2-0.4": 0,
+      "0.4-0.6": 1,
+      "0.6-0.8": 1,
+      "0.8-1.0": 14
+    },
+    "threshold": 0.6,
+    "below_threshold": 1,
+    "below_threshold_ids": [
+      "variant-4bd52a5ba0"
+    ],
+    "mutants_total": 64,
+    "mutants_killed": 58
+  },
+  "amplification": {
+    "tasks_amplified": 0,
+    "tests_added": 0,
+    "mean_before": null,
+    "mean_after": null
+  },
+  "ac_coverage": {
+    "tasks_with_acs": 16,
+    "acs_total": 72,
+    "acs_covered": 72,
+    "coverage": 1.0,
+    "tasks_fully_covered": 16
+  },
+  "tests": {
+    "tasks_with_test_ids": 16,
+    "fail_to_pass_total": 90,
+    "pass_to_pass_total": 514,
+    "tasks_without_fail_to_pass": []
+  },
+  "solver_ladder": [
+    {
+      "solver": "heuristic",
+      "control": false,
+      "tasks": 16,
+      "graded_tasks": 16,
+      "solved_tasks": 0,
+      "pass_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.0
+      },
+      "modes": {
+        "no_patch": 10,
+        "tests_failed": 6
+      }
+    },
+    {
+      "solver": "null",
+      "control": true,
+      "tasks": 16,
+      "graded_tasks": 16,
+      "solved_tasks": 0,
+      "pass_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.0
+      },
+      "modes": {
+        "tests_failed": 16
+      }
+    },
+    {
+      "solver": "reference",
+      "control": true,
+      "tasks": 16,
+      "graded_tasks": 16,
+      "solved_tasks": 16,
+      "pass_rate": 1.0,
+      "pass_at_k": {
+        "1": 1.0
+      },
+      "modes": {
+        "passed": 16
+      }
+    }
+  ],
+  "irt": {
+    "available": true,
+    "source": "fit",
+    "tasks": 16,
+    "difficulty": {
+      "n": 16,
+      "min": 0.1537,
+      "p25": 0.1537,
+      "median": 0.1537,
+      "p75": 0.1537,
+      "max": 0.1537,
+      "mean": 0.1537
+    },
+    "solver_ability": {
+      "heuristic": -2.459
+    },
+    "converged": true
+  },
+  "near_duplicate_screen": {
+    "label": "near-duplicate screen (MinHash, signatures only)",
+    "corpora": [
+      {
+        "name": "HumanEval",
+        "license": "MIT",
+        "items": 164
+      },
+      {
+        "name": "MBPP",
+        "license": "CC-BY-4.0",
+        "items": 974
+      }
+    ],
+    "threshold": 0.8,
+    "screened": 12,
+    "flagged": 0,
+    "flagged_ids": [],
+    "max_score": 0.1875,
+    "top": [
+      {
+        "task_id": "variant-262544c208",
+        "score": 0.1875,
+        "nearest": "MBPP/959",
+        "source": "MBPP",
+        "code_similarity": 0.3281
+      },
+      {
+        "task_id": "variant-327ac989b7",
+        "score": 0.1875,
+        "nearest": "MBPP/959",
+        "source": "MBPP",
+        "code_similarity": 0.3281
+      },
+      {
+        "task_id": "synthetic-79bb1c0367",
+        "score": 0.125,
+        "nearest": "MBPP/785",
+        "source": "MBPP",
+        "code_similarity": 0.2031
+      },
+      {
+        "task_id": "variant-f840fa2e34",
+        "score": 0.125,
+        "nearest": "MBPP/785",
+        "source": "MBPP",
+        "code_similarity": 0.2031
+      },
+      {
+        "task_id": "synthetic-205744451e",
+        "score": 0.1015,
+        "nearest": "HumanEval/23",
+        "source": "HumanEval",
+        "code_similarity": 0.2578
+      }
+    ],
+    "wording": "A near-duplicate screen against hashed signatures of public benchmarks. A low score does not prove a task is contamination-free: paraphrases can evade n-gram screens."
+  },
+  "false_pass_audit": {
+    "weak_solvers": [
+      "heuristic",
+      "null"
+    ],
+    "audited_tasks": 16,
+    "flagged_tasks": 0,
+    "false_pass_rate": 0.0,
+    "items": [],
+    "genuine_pattern_fixes": [],
+    "definition": "share of calibrated tasks that the null control or a weak baseline passes with a patch not equivalent to the reference; each is queued for expert review"
+  },
+  "review_queue": [
+    "variant-4bd52a5ba0"
+  ],
+  "notes": [],
+  "memorization": {
+    "n_pairs": 4,
+    "summary": "4 original/surface-variant pair(s); fewer than 5 pairs per solver, so no confidence interval is reported (insufficient pairs)",
+    "flagged_families": [],
+    "caveat": "A drop on surface variants suggests reliance on surface form; it is not proof of memorisation, and no drop is not proof of its absence."
+  },
+  "diversity": {
+    "n_tasks": 16,
+    "params": {
+      "k": 5,
+      "num_perm": 128,
+      "bands": 32,
+      "near_dup_threshold": 0.8,
+      "max_pairs": 20000,
+      "seed": 0
+    },
+    "lexical_diversity": 0.9334,
+    "lexical_diversity_cross_family": 0.9846,
+    "mean_pairwise_jaccard": 0.0666,
+    "mean_intra_family_jaccard": 0.7833,
+    "pairs_compared": 120,
+    "coverage_entropy": 0.822062,
+    "n_categories": 6,
+    "categories": {
+      "bug_fix|arithmetic|javascript": 1,
+      "bug_fix|comparison|python": 2,
+      "bug_fix|exception|javascript": 1,
+      "bug_fix|type|python": 2,
+      "feature|feature|javascript": 2,
+      "feature|feature|python": 8
+    },
+    "dimension_entropy": {
+      "kind": 0.954434,
+      "language": 0.811278,
+      "bug_tag": 0.720864,
+      "origin": 1.0,
+      "generator": 0.985057,
+      "domain": 0.930628,
+      "tier": 0.85141
+    },
+    "dimension_counts": {
+      "kind": {
+        "bug_fix": 6,
+        "feature": 10
+      },
+      "language": {
+        "javascript": 4,
+        "python": 12
+      },
+      "bug_tag": {
+        "arithmetic": 1,
+        "comparison": 2,
+        "exception": 1,
+        "feature": 10,
+        "type": 2
+      },
+      "origin": {
+        "synthetic": 8,
+        "variant": 8
+      },
+      "generator": {
+        "repo_feature": 6,
+        "spec": 4,
+        "synthetic": 6
+      },
+      "domain": {
+        "dates": 2,
+        "e-commerce": 6,
+        "library-loans": 2,
+        "money": 2,
+        "pagination": 2,
+        "statistics": 2
+      },
+      "tier": {
+        "base": 8,
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      }
+    },
+    "diversity_score": 0.7673,
+    "near_duplicates": {
+      "threshold": 0.8,
+      "pairs_total": 3,
+      "pairs_cross_family": 0,
+      "pairs_intra_family": 3,
+      "near_dup_rate": 0.0,
+      "strict_threshold": 0.9,
+      "pairs_any_at_strict": 3,
+      "near_dup_rate_any_pair_at_strict": 0.375,
+      "target_rate": 0.05,
+      "meets_target": true,
+      "definition": "near_dup_rate = share of tasks in >= 1 cross-family pair with Jaccard >= threshold (intra-family pairs are expected for surface variants and reported separately)",
+      "examples": [],
+      "intra_family_examples": [
+        {
+          "a": "synthetic-11ed2da2e0",
+          "b": "variant-262544c208",
+          "jaccard": 1.0,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-79bb1c0367",
+          "b": "variant-f840fa2e34",
+          "jaccard": 0.9894,
+          "same_family": true
+        },
+        {
+          "a": "synthetic-db2c806a94",
+          "b": "variant-327ac989b7",
+          "jaccard": 1.0,
+          "same_family": true
+        }
+      ]
+    },
+    "exact_duplicates": 0,
+    "families": {
+      "n_families": 8,
+      "mean_size": 2.0,
+      "max_size": 2,
+      "size_histogram": {
+        "2": 8
+      },
+      "multi_tier_families": 0,
+      "multi_tier_rate": 0.0
+    },
+    "variants": {
+      "n_variants": 8,
+      "by_variator": {
+        "bug_swap": 1,
+        "distractors": 2,
+        "module_move": 1,
+        "rename": 4
+      },
+      "by_tier": {
+        "semantic": 1,
+        "structural": 3,
+        "surface": 4
+      },
+      "distance_by_tier": {
+        "semantic": {
+          "n": 1,
+          "mean": 0.4082,
+          "median": 0.4082,
+          "min": 0.4082,
+          "max": 0.4082,
+          "stdev": 0.0,
+          "p25": 0.4082,
+          "p75": 0.4082,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 1,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "structural": {
+          "n": 3,
+          "mean": 0.1007,
+          "median": 0.1081,
+          "min": 0.0084,
+          "max": 0.1857,
+          "stdev": 0.0726,
+          "p25": 0.0582,
+          "p75": 0.1469,
+          "histogram": {
+            "0.0-0.1": 1,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "surface": {
+          "n": 4,
+          "mean": 0.3069,
+          "median": 0.3089,
+          "min": 0.2389,
+          "max": 0.371,
+          "stdev": 0.0613,
+          "p25": 0.2493,
+          "p75": 0.3665,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "distance_by_variator": {
+        "bug_swap": {
+          "n": 1,
+          "mean": 0.4082,
+          "median": 0.4082,
+          "min": 0.4082,
+          "max": 0.4082,
+          "stdev": 0.0,
+          "p25": 0.4082,
+          "p75": 0.4082,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 1,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "distractors": {
+          "n": 2,
+          "mean": 0.1469,
+          "median": 0.1469,
+          "min": 0.1081,
+          "max": 0.1857,
+          "stdev": 0.0388,
+          "p25": 0.1275,
+          "p75": 0.1663,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 2,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "module_move": {
+          "n": 1,
+          "mean": 0.0084,
+          "median": 0.0084,
+          "min": 0.0084,
+          "max": 0.0084,
+          "stdev": 0.0,
+          "p25": 0.0084,
+          "p75": 0.0084,
+          "histogram": {
+            "0.0-0.1": 1,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        },
+        "rename": {
+          "n": 4,
+          "mean": 0.3069,
+          "median": 0.3089,
+          "min": 0.2389,
+          "max": 0.371,
+          "stdev": 0.0613,
+          "p25": 0.2493,
+          "p75": 0.3665,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 2,
+            "0.3-0.4": 2,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 0
+          }
+        }
+      },
+      "components_by_tier": {
+        "semantic": {
+          "ast": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 1,
+            "mean": 0.0683,
+            "median": 0.0683,
+            "min": 0.0683,
+            "max": 0.0683,
+            "stdev": 0.0,
+            "p25": 0.0683,
+            "p75": 0.0683,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 1,
+            "mean": 0.9737,
+            "median": 0.9737,
+            "min": 0.9737,
+            "max": 0.9737,
+            "stdev": 0.0,
+            "p25": 0.9737,
+            "p75": 0.9737,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 1
+            }
+          },
+          "prompt": {
+            "n": 1,
+            "mean": 0.982,
+            "median": 0.982,
+            "min": 0.982,
+            "max": 0.982,
+            "stdev": 0.0,
+            "p25": 0.982,
+            "p75": 0.982,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 1
+            }
+          },
+          "tests": {
+            "n": 1,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "structural": {
+          "ast": {
+            "n": 3,
+            "mean": 0.2221,
+            "median": 0.246,
+            "min": 0.0,
+            "max": 0.4202,
+            "stdev": 0.1724,
+            "p25": 0.123,
+            "p75": 0.3331,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 3,
+            "mean": 0.2156,
+            "median": 0.2355,
+            "min": 0.0045,
+            "max": 0.4067,
+            "stdev": 0.1648,
+            "p25": 0.12,
+            "p75": 0.3211,
+            "histogram": {
+              "0.0-0.1": 1,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 0,
+              "0.4-0.5": 1,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 3,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 3,
+            "mean": 0.0045,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0134,
+            "stdev": 0.0063,
+            "p25": 0.0,
+            "p75": 0.0067,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 3,
+            "mean": 0.0102,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0307,
+            "stdev": 0.0145,
+            "p25": 0.0,
+            "p75": 0.0154,
+            "histogram": {
+              "0.0-0.1": 3,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        },
+        "surface": {
+          "ast": {
+            "n": 4,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "histogram": {
+              "0.0-0.1": 4,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "code": {
+            "n": 4,
+            "mean": 0.5211,
+            "median": 0.494,
+            "min": 0.4626,
+            "max": 0.6338,
+            "stdev": 0.0699,
+            "p25": 0.4626,
+            "p75": 0.5524,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 0,
+              "0.3-0.4": 0,
+              "0.4-0.5": 2,
+              "0.5-0.6": 1,
+              "0.6-0.7": 1,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "patch": {
+            "n": 4,
+            "mean": 0.5046,
+            "median": 0.4739,
+            "min": 0.2878,
+            "max": 0.7826,
+            "stdev": 0.1914,
+            "p25": 0.3516,
+            "p75": 0.6269,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 1,
+              "0.6-0.7": 0,
+              "0.7-0.8": 1,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "prompt": {
+            "n": 4,
+            "mean": 0.2417,
+            "median": 0.2662,
+            "min": 0.137,
+            "max": 0.2974,
+            "stdev": 0.0624,
+            "p25": 0.2251,
+            "p75": 0.2829,
+            "histogram": {
+              "0.0-0.1": 0,
+              "0.1-0.2": 1,
+              "0.2-0.3": 3,
+              "0.3-0.4": 0,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          },
+          "tests": {
+            "n": 4,
+            "mean": 0.1827,
+            "median": 0.159,
+            "min": 0.0415,
+            "max": 0.3714,
+            "stdev": 0.132,
+            "p25": 0.069,
+            "p75": 0.2727,
+            "histogram": {
+              "0.0-0.1": 2,
+              "0.1-0.2": 0,
+              "0.2-0.3": 1,
+              "0.3-0.4": 1,
+              "0.4-0.5": 0,
+              "0.5-0.6": 0,
+              "0.6-0.7": 0,
+              "0.7-0.8": 0,
+              "0.8-0.9": 0,
+              "0.9-1.0": 0
+            }
+          }
+        }
+      },
+      "semantic_delta_by_tier": {
+        "semantic": {
+          "n": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0,
+          "p25": 1.0,
+          "p75": 1.0,
+          "histogram": {
+            "0.0-0.1": 0,
+            "0.1-0.2": 0,
+            "0.2-0.3": 0,
+            "0.3-0.4": 0,
+            "0.4-0.5": 0,
+            "0.5-0.6": 0,
+            "0.6-0.7": 0,
+            "0.7-0.8": 0,
+            "0.8-0.9": 0,
+            "0.9-1.0": 1
+          }
+        }
+      }
+    },
+    "method": {
+      "lexical": "1 - mean exact Jaccard of token 5-gram shingles of title+prompt, reference diff and hidden tests",
+      "coverage": "normalised Shannon entropy H/log(K) over (kind, bug tag, language)",
+      "near_dup": "MinHash(128, seed=0) + LSH(32 bands x 4 rows), verified with exact Jaccard >= 0.8",
+      "distance": "task_distance = 0.2*prompt + 0.25*code + 0.2*patch + 0.15*tests + 0.2*ast"
+    }
+  }
+}

@@ -2,12 +2,12 @@
 // Mount on the task page:  <ProofReplay runId={run} taskId={id} />
 import { useMemo, useRef, useState } from "react";
 import { Play, RotateCcw, ShieldAlert, ShieldCheck } from "lucide-react";
-import { ApiError } from "../../lib/api";
 import { cn, shortHash } from "../../lib/format";
-import { startJob, useJobStream, type LiveEvent } from "../../lib/sse";
+import { isRecorded, startJob, useJobStream, type LiveEvent } from "../../lib/sse";
 import { animate, stagger, useAnime } from "../hud";
 import { Button } from "../ui";
 import { PhaseRow, type PhaseState } from "./bits";
+import { RecordedNote, RecordedReplayList } from "./RecordedNote";
 
 interface TestCell { test_id: string; group: string; expected: string; outcome: string; ok: boolean }
 interface HashRow { key: string; label: string; certified?: string | null; actual?: string | null; ok: boolean }
@@ -107,7 +107,7 @@ export function ProofReplay({ runId, taskId, className }: { runId: string; taskI
       const job = await startJob("replay", { run_id: runId, task_id: taskId });
       setJobId(job.id);
     } catch (e) {
-      setStartError(e instanceof ApiError ? e.message : String(e));
+      setStartError(e instanceof Error ? e.message : String(e));
     } finally {
       setStarting(false);
     }
@@ -120,7 +120,7 @@ export function ProofReplay({ runId, taskId, className }: { runId: string; taskI
       <div className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="hud-label text-arc">Proof replay · live</div>
+            <div className="hud-label text-arc">Proof replay · {isRecorded() ? "recorded" : "live"}</div>
             <h2 className="mt-1 font-display text-[16px] font-bold uppercase leading-tight text-fg">Re-check this task's certificate now</h2>
             <p className="mt-1 max-w-2xl text-[13px] leading-snug text-muted">
               Recomputes the content hashes, runs the hidden tests on the starting code (the FAIL_TO_PASS tests must fail) and on the reference solution (every test must pass), in a fresh sandbox on this machine.
@@ -128,9 +128,11 @@ export function ProofReplay({ runId, taskId, className }: { runId: string; taskI
           </div>
           <Button variant={jobId ? "outline" : "primary"} onClick={run} disabled={running || starting} aria-busy={running || starting}>
             {jobId ? <RotateCcw aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
-            {running || starting ? "Replaying…" : jobId ? "Replay again" : "Replay proof live"}
+            {running || starting ? "Replaying…" : jobId ? "Replay again" : isRecorded() ? "Play recorded replay" : "Replay proof live"}
           </Button>
         </div>
+        <RecordedNote what="Play recorded replay" className="mb-0 mt-3" />
+        <RecordedReplayList runId={runId} taskId={taskId} />
         {(startError || error || v.error) && <div role="alert" className="mt-3 text-[13px] text-bad">{startError || error || v.error}</div>}
         {jobId && (
           <div className="mt-4 space-y-4">

@@ -2,9 +2,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { FolderGit2, Library, Loader2, Wand2 } from "lucide-react";
-import { api, ApiError } from "../lib/api";
 import { cn } from "../lib/format";
-import { startJob, useJobStream, type LiveEvent } from "../lib/sse";
+import { isRecorded, liveOptions, startJob, useJobStream, type LiveEvent } from "../lib/sse";
+import { RecordedNote } from "../components/live/RecordedNote";
 import { PageHeader } from "../components/ui";
 import { HudChip, HudPanel, HudRule, Sticker } from "../components/hud";
 import { PhaseRow, type PhaseState } from "../components/live/bits";
@@ -80,7 +80,7 @@ function Field({ label, children, hint, htmlFor }: { label: string; children: Re
 }
 
 export default function Studio() {
-  const opts = useQuery({ queryKey: ["live-options"], queryFn: () => api<StudioOptions>("/api/live/options"), staleTime: Infinity });
+  const opts = useQuery({ queryKey: ["live-options"], queryFn: () => liveOptions<StudioOptions>(), staleTime: Infinity });
   const o = opts.data?.studio;
   const [mode, setMode] = useState<"library" | "byo">("library");
   const [kind, setKind] = useState("bug_fix");
@@ -124,7 +124,7 @@ export default function Studio() {
       setErr("Seed must be a whole number between 0 and 2147483647.");
       return;
     }
-    if (mode === "byo" && !repoPath.trim()) {
+    if (mode === "byo" && !repoPath.trim() && !isRecorded()) {
       setErr("Enter the absolute path of a local Python project that has pytest tests.");
       return;
     }
@@ -136,7 +136,7 @@ export default function Studio() {
       const job = await startJob("studio", body);
       setJobId(job.id);
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : String(e));
+      setErr(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
@@ -154,6 +154,7 @@ export default function Studio() {
         subtitle="Pick a generator and a domain (or point it at your own Python project); the factory writes the task, runs the full proof gate and shows the evidence."
         right={<HudChip tone="arc">Deterministic per seed</HudChip>}
       />
+      <RecordedNote what="Play recorded mint" />
       <div className="grid gap-4 lg:grid-cols-12">
         <HudPanel className="lg:col-span-4" kicker="01 · Recipe" title="What to mint" tone="gold">
           <fieldset disabled={running} className="space-y-4">
@@ -223,7 +224,7 @@ export default function Studio() {
             <button type="button" onClick={mint} disabled={busy || running || !o}
               className="hud-btn-clip flex h-14 w-full items-center justify-center gap-2 bg-gradient-to-b from-ember-2 to-ember font-display text-[20px] font-extrabold uppercase tracking-[0.04em] text-[#1a1203] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-arc disabled:cursor-not-allowed disabled:opacity-60">
               {running || busy ? <Loader2 aria-hidden className="size-5 animate-spin motion-reduce:animate-none" /> : <Wand2 aria-hidden className="size-5" />}
-              {running ? "Minting…" : "Mint task"}
+              {running ? "Minting…" : isRecorded() ? "Play recorded mint" : "Mint task"}
             </button>
             {(err || streamErr) && <div role="alert" className="text-[13px] text-bad">{err || streamErr}</div>}
           </fieldset>

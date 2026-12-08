@@ -16,6 +16,8 @@ try:
     from dashboard.app import create_app
 
     app = create_app(str(ROOT / "submission" / "sample_run"))
+    # the run a recorded live forge produced (dashboard/web/public/recordings/forge.json), listed after the sample runs
+    app.state.store.add_root(str(ROOT / "submission" / "live_runs"), prefix="live-")
 except Exception:  # pragma: no cover - deployment diagnostics only
     _err = traceback.format_exc()
     print(_err, file=sys.stderr)

@@ -10,6 +10,7 @@ import { match, navigate, useLocation } from "./lib/router";
 import { useRunQuery } from "./lib/queries";
 import type { Overview as OV } from "./lib/api";
 import { RunProvider, useRun } from "./lib/run";
+import { Welcome } from "./components/Welcome";
 import Overview from "./pages/Overview";
 
 const Explorer = lazy(() => import("./pages/Explorer"));
@@ -102,6 +103,7 @@ export function App() {
               <Routes />
             </Shell>
             <Suspense fallback={null}><JarvisOverlay /></Suspense>
+            <Welcome />
           </RunProvider>
           <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#10131d", border: "1px solid rgb(255 255 255 / 0.1)", color: "#eceef6" } }} />
         </Tooltip.Provider>

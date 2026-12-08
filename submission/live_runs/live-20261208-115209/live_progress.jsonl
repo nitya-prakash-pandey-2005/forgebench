@@ -1,0 +1,494 @@
+{"seq":1,"ts":1796710930.148,"type":"run_start","out_dir":"D:\\Hackathons\\Innodata_AI_Hackathon_ForgeBench\\out\\runs\\live-20261208-115209","config":{"n_tasks":8,"seed":7,"generators":["repo_feature","synthetic","spec"],"kinds":[],"languages":[],"git_repos":[],"repo_paths":[],"feature_templates":[],"n_bugs":1,"oversample":1.0,"runner":"subprocess","max_mutants":6,"reruns":3,"min_mutation_score":0.0,"timeout_s":null,"amplify":true,"amplify_target":0.8,"amplify_max_new_tests":6,"amplify_time_budget_s":25.0,"amplify_max_tasks":2,"variants_per_task":1,"variators":[],"variation_tiers":["surface","structural","semantic"],"validate_variants":true,"variant_max_mutants":2,"solvers":["null","reference","heuristic"],"samples":1,"llm_max_tasks":3,"calibrate":true,"contamination":true,"contamination_threshold":0.8,"drop_contaminated":true,"irt":true,"memorization":true,"report_card":true,"diversity":true,"evidence":true,"out_dir":"D:\\Hackathons\\Innodata_AI_Hackathon_ForgeBench\\out\\runs\\live-20261208-115209","workers":8,"allow_fallbacks":false,"log_level":"INFO","profile":"demo","description":"Live demo: 'add discount codes to a shopping app' + bug-fix and spec tasks -> proof gate -> amplify weak tests -> 1 re-validated variant each -> null/reference/heuristic ladder -> EVIDENCE.md. Offline, < 60 s."}}
+{"seq":2,"ts":1796710930.149,"type":"stage_start","stage":"generate"}
+{"seq":3,"ts":1796710931.208,"type":"progress","stage":"generate","done":1,"total":3,"ok":3,"detail":"repo_feature 3","elapsed_s":1.06}
+{"seq":4,"ts":1796710931.652,"type":"progress","stage":"generate","done":2,"total":3,"ok":6,"detail":"synthetic 3","elapsed_s":1.5}
+{"seq":5,"ts":1796710931.729,"type":"progress","stage":"generate","done":3,"total":3,"ok":9,"detail":"spec 3","elapsed_s":1.58}
+{"seq":6,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-205744451e","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature"}
+{"seq":7,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-102363618b","title":"`page_count()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic"}
+{"seq":8,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-129aac5e2a","title":"Implement ema() in stats.js","kind":"feature","language":"javascript","origin":"synthetic","parent_id":null,"generator":"spec"}
+{"seq":9,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-79bb1c0367","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature"}
+{"seq":10,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-d0ee9abcd6","title":"`cartTotal()` returns a wrong result in cart.js","kind":"bug_fix","language":"javascript","origin":"synthetic","parent_id":null,"generator":"synthetic"}
+{"seq":11,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-11ed2da2e0","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"spec"}
+{"seq":12,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-4f828a1e31","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature"}
+{"seq":13,"ts":1796710931.729,"type":"task","stage":"generate","task_id":"synthetic-db2c806a94","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic"}
+{"seq":14,"ts":1796710931.729,"type":"stage_end","stage":"generate","status":"ok","stats":{"requested":8,"per_generator":{"repo_feature":3,"synthetic":3,"spec":2},"errors":[],"available_per_generator":{"repo_feature":3,"synthetic":3,"spec":3},"generator_time_s":{"repo_feature":1.001,"synthetic":0.444,"spec":0.077},"generated":9,"filtered_out":0,"duplicates":0,"kept":8,"by_kind":{"feature":5,"bug_fix":3},"by_language":{"python":6,"javascript":2},"duration_s":1.581},"duration_s":1.581}
+{"seq":15,"ts":1796710931.733,"type":"stage_start","stage":"validate"}
+{"seq":16,"ts":1796710931.733,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.0}
+{"seq":17,"ts":1796710931.94,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.21}
+{"seq":18,"ts":1796710932.079,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.35}
+{"seq":19,"ts":1796710932.187,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.45}
+{"seq":20,"ts":1796710932.297,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.56}
+{"seq":21,"ts":1796710932.456,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.72}
+{"seq":22,"ts":1796710932.592,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":0.86}
+{"seq":23,"ts":1796710932.74,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.01}
+{"seq":24,"ts":1796710932.897,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.16}
+{"seq":25,"ts":1796710933.043,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.31}
+{"seq":26,"ts":1796710933.165,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.43}
+{"seq":27,"ts":1796710933.304,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.57}
+{"seq":28,"ts":1796710933.442,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.71}
+{"seq":29,"ts":1796710933.604,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":1.87}
+{"seq":30,"ts":1796710933.741,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.01}
+{"seq":31,"ts":1796710933.893,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.16}
+{"seq":32,"ts":1796710934.022,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.29}
+{"seq":33,"ts":1796710934.148,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.42}
+{"seq":34,"ts":1796710934.27,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.54}
+{"seq":35,"ts":1796710934.399,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.67}
+{"seq":36,"ts":1796710934.514,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.78}
+{"seq":37,"ts":1796710934.619,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.89}
+{"seq":38,"ts":1796710934.727,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":2.99}
+{"seq":39,"ts":1796710934.843,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.11}
+{"seq":40,"ts":1796710934.953,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.22}
+{"seq":41,"ts":1796710935.08,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.35}
+{"seq":42,"ts":1796710935.194,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.46}
+{"seq":43,"ts":1796710935.302,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.57}
+{"seq":44,"ts":1796710935.411,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.68}
+{"seq":45,"ts":1796710935.522,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.79}
+{"seq":46,"ts":1796710935.631,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":3.9}
+{"seq":47,"ts":1796710935.742,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.01}
+{"seq":48,"ts":1796710935.865,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.13}
+{"seq":49,"ts":1796710935.982,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.25}
+{"seq":50,"ts":1796710936.087,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.35}
+{"seq":51,"ts":1796710936.196,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.46}
+{"seq":52,"ts":1796710936.309,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.58}
+{"seq":53,"ts":1796710936.435,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.7}
+{"seq":54,"ts":1796710936.544,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.81}
+{"seq":55,"ts":1796710936.668,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":4.93}
+{"seq":56,"ts":1796710936.775,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.04}
+{"seq":57,"ts":1796710936.883,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.15}
+{"seq":58,"ts":1796710936.994,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.26}
+{"seq":59,"ts":1796710937.106,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.37}
+{"seq":60,"ts":1796710937.209,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.47}
+{"seq":61,"ts":1796710937.318,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.59}
+{"seq":62,"ts":1796710937.428,"type":"progress","stage":"validate","done":0,"total":8,"ok":0,"elapsed_s":5.69}
+{"seq":63,"ts":1796710937.448,"type":"task","stage":"validate","task_id":"synthetic-d0ee9abcd6","title":"`cartTotal()` returns a wrong result in cart.js","kind":"bug_fix","language":"javascript","origin":"synthetic","parent_id":null,"generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":6,"mutants_total":6,"flaky":false,"fail_to_pass":3,"pass_to_pass":9,"certificate_sha256":"293cf12178ec6598591e90d245a9bb5bdef6872a0a2bf264ec195b92b96a321a"}
+{"seq":64,"ts":1796710937.448,"type":"progress","stage":"validate","done":1,"total":8,"ok":1,"elapsed_s":5.71}
+{"seq":65,"ts":1796710937.528,"type":"task","stage":"validate","task_id":"synthetic-db2c806a94","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":6,"mutants_total":6,"flaky":false,"fail_to_pass":4,"pass_to_pass":15,"certificate_sha256":"d58c16c6787f2f6909cfdf86b6423f3e497c96c92b20683097dd7248554dc1ee"}
+{"seq":66,"ts":1796710937.528,"type":"progress","stage":"validate","done":2,"total":8,"ok":2,"elapsed_s":5.79}
+{"seq":67,"ts":1796710937.643,"type":"progress","stage":"validate","done":2,"total":8,"ok":2,"elapsed_s":5.91}
+{"seq":68,"ts":1796710937.696,"type":"task","stage":"validate","task_id":"synthetic-102363618b","title":"`page_count()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":6,"mutants_total":6,"flaky":false,"fail_to_pass":6,"pass_to_pass":9,"certificate_sha256":"0523361371421590b86b33581ff28ecd0978cb40df8ce437c5092033a1368b5b"}
+{"seq":69,"ts":1796710937.697,"type":"progress","stage":"validate","done":3,"total":8,"ok":3,"elapsed_s":5.96}
+{"seq":70,"ts":1796710937.799,"type":"progress","stage":"validate","done":3,"total":8,"ok":3,"elapsed_s":6.07}
+{"seq":71,"ts":1796710937.859,"type":"task","stage":"validate","task_id":"synthetic-11ed2da2e0","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"spec","valid":true,"reasons":[],"mutation_score":0.8333333333333334,"mutants_killed":5,"mutants_total":6,"flaky":false,"fail_to_pass":3,"pass_to_pass":18,"certificate_sha256":"9ff280ae1a1ac04081c8b96da9c983488c89b2623a28f014d1adddb77e7eb57e"}
+{"seq":72,"ts":1796710937.859,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.13}
+{"seq":73,"ts":1796710937.969,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.24}
+{"seq":74,"ts":1796710938.073,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.34}
+{"seq":75,"ts":1796710938.181,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.45}
+{"seq":76,"ts":1796710938.294,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.56}
+{"seq":77,"ts":1796710938.403,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.67}
+{"seq":78,"ts":1796710938.512,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.78}
+{"seq":79,"ts":1796710938.62,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.89}
+{"seq":80,"ts":1796710938.728,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":6.99}
+{"seq":81,"ts":1796710938.835,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.1}
+{"seq":82,"ts":1796710938.944,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.21}
+{"seq":83,"ts":1796710939.053,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.32}
+{"seq":84,"ts":1796710939.162,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.43}
+{"seq":85,"ts":1796710939.271,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.54}
+{"seq":86,"ts":1796710939.38,"type":"progress","stage":"validate","done":4,"total":8,"ok":4,"elapsed_s":7.65}
+{"seq":87,"ts":1796710939.417,"type":"task","stage":"validate","task_id":"synthetic-79bb1c0367","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","valid":true,"reasons":[],"mutation_score":0.6666666666666666,"mutants_killed":4,"mutants_total":6,"flaky":false,"fail_to_pass":5,"pass_to_pass":44,"certificate_sha256":"cc5e5d5c80cc7c876e4cfef4e7a31725bd1f7e8783db971fbb3cae3fe08573cb"}
+{"seq":88,"ts":1796710939.417,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":7.68}
+{"seq":89,"ts":1796710939.524,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":7.79}
+{"seq":90,"ts":1796710939.633,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":7.9}
+{"seq":91,"ts":1796710939.742,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.01}
+{"seq":92,"ts":1796710939.85,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.12}
+{"seq":93,"ts":1796710939.958,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.22}
+{"seq":94,"ts":1796710940.072,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.34}
+{"seq":95,"ts":1796710940.181,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.45}
+{"seq":96,"ts":1796710940.292,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.56}
+{"seq":97,"ts":1796710940.398,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.66}
+{"seq":98,"ts":1796710940.508,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.77}
+{"seq":99,"ts":1796710940.616,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.88}
+{"seq":100,"ts":1796710940.724,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":8.99}
+{"seq":101,"ts":1796710940.831,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":9.1}
+{"seq":102,"ts":1796710940.941,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":9.21}
+{"seq":103,"ts":1796710941.05,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":9.32}
+{"seq":104,"ts":1796710941.158,"type":"progress","stage":"validate","done":5,"total":8,"ok":5,"elapsed_s":9.42}
+{"seq":105,"ts":1796710941.171,"type":"task","stage":"validate","task_id":"synthetic-4f828a1e31","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","valid":true,"reasons":[],"mutation_score":0.8333333333333334,"mutants_killed":5,"mutants_total":6,"flaky":false,"fail_to_pass":6,"pass_to_pass":78,"certificate_sha256":"5a4841ac44d340237bbe78b6e7a8276ea31026226e27586699ecdca21396e551"}
+{"seq":106,"ts":1796710941.172,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.44}
+{"seq":107,"ts":1796710941.282,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.55}
+{"seq":108,"ts":1796710941.39,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.66}
+{"seq":109,"ts":1796710941.498,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.76}
+{"seq":110,"ts":1796710941.607,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.87}
+{"seq":111,"ts":1796710941.715,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":9.98}
+{"seq":112,"ts":1796710941.824,"type":"progress","stage":"validate","done":6,"total":8,"ok":6,"elapsed_s":10.09}
+{"seq":113,"ts":1796710941.909,"type":"task","stage":"validate","task_id":"synthetic-205744451e","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","valid":true,"reasons":[],"mutation_score":0.8333333333333334,"mutants_killed":5,"mutants_total":6,"flaky":false,"fail_to_pass":15,"pass_to_pass":78,"certificate_sha256":"090d0a50d24de13fb68b006e3352444e575f82ad940810e2cb5f7d4631f71ada"}
+{"seq":114,"ts":1796710941.909,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.18}
+{"seq":115,"ts":1796710942.014,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.28}
+{"seq":116,"ts":1796710942.123,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.39}
+{"seq":117,"ts":1796710942.23,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.5}
+{"seq":118,"ts":1796710942.338,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.61}
+{"seq":119,"ts":1796710942.448,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.71}
+{"seq":120,"ts":1796710942.557,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.82}
+{"seq":121,"ts":1796710942.665,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":10.93}
+{"seq":122,"ts":1796710942.774,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.04}
+{"seq":123,"ts":1796710942.881,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.15}
+{"seq":124,"ts":1796710942.991,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.26}
+{"seq":125,"ts":1796710943.101,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.37}
+{"seq":126,"ts":1796710943.204,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.47}
+{"seq":127,"ts":1796710943.314,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.58}
+{"seq":128,"ts":1796710943.423,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.69}
+{"seq":129,"ts":1796710943.532,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.8}
+{"seq":130,"ts":1796710943.641,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":11.91}
+{"seq":131,"ts":1796710943.752,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.02}
+{"seq":132,"ts":1796710943.861,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.13}
+{"seq":133,"ts":1796710943.97,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.24}
+{"seq":134,"ts":1796710944.084,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.35}
+{"seq":135,"ts":1796710944.194,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.46}
+{"seq":136,"ts":1796710944.304,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.57}
+{"seq":137,"ts":1796710944.411,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.68}
+{"seq":138,"ts":1796710944.52,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.79}
+{"seq":139,"ts":1796710944.627,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":12.89}
+{"seq":140,"ts":1796710944.737,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.0}
+{"seq":141,"ts":1796710944.846,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.11}
+{"seq":142,"ts":1796710944.955,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.22}
+{"seq":143,"ts":1796710945.06,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.33}
+{"seq":144,"ts":1796710945.171,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.44}
+{"seq":145,"ts":1796710945.28,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.55}
+{"seq":146,"ts":1796710945.388,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.65}
+{"seq":147,"ts":1796710945.495,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.76}
+{"seq":148,"ts":1796710945.605,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.87}
+{"seq":149,"ts":1796710945.709,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":13.98}
+{"seq":150,"ts":1796710945.818,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.08}
+{"seq":151,"ts":1796710945.922,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.19}
+{"seq":152,"ts":1796710946.032,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.3}
+{"seq":153,"ts":1796710946.139,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.41}
+{"seq":154,"ts":1796710946.249,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.52}
+{"seq":155,"ts":1796710946.357,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.62}
+{"seq":156,"ts":1796710946.465,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.73}
+{"seq":157,"ts":1796710946.574,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.84}
+{"seq":158,"ts":1796710946.683,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":14.95}
+{"seq":159,"ts":1796710946.792,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.06}
+{"seq":160,"ts":1796710946.899,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.17}
+{"seq":161,"ts":1796710947.007,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.27}
+{"seq":162,"ts":1796710947.111,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.38}
+{"seq":163,"ts":1796710947.219,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.49}
+{"seq":164,"ts":1796710947.328,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.59}
+{"seq":165,"ts":1796710947.435,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.7}
+{"seq":166,"ts":1796710947.543,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.81}
+{"seq":167,"ts":1796710947.651,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":15.92}
+{"seq":168,"ts":1796710947.759,"type":"progress","stage":"validate","done":7,"total":8,"ok":7,"elapsed_s":16.03}
+{"seq":169,"ts":1796710947.864,"type":"task","stage":"validate","task_id":"synthetic-129aac5e2a","title":"Implement ema() in stats.js","kind":"feature","language":"javascript","origin":"synthetic","parent_id":null,"generator":"spec","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":6,"mutants_total":6,"flaky":false,"fail_to_pass":4,"pass_to_pass":5,"certificate_sha256":"0acb2152371357864137397f0f8a874123ea663dfc9249a1af9e6999ab86aa43"}
+{"seq":170,"ts":1796710947.864,"type":"progress","stage":"validate","done":8,"total":8,"ok":8,"elapsed_s":16.13}
+{"seq":171,"ts":1796710947.865,"type":"stage_end","stage":"validate","status":"ok","stats":{"input":8,"valid":8,"invalid":0,"flaky":0,"reference_passes":8,"original_fails":8,"mean_mutation_score":0.8958,"fail_to_pass_tests":46,"pass_to_pass_tests":256,"rejection_reasons":{},"duration_s":16.132},"duration_s":16.132}
+{"seq":172,"ts":1796710947.865,"type":"stage_start","stage":"amplify"}
+{"seq":173,"ts":1796710947.867,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.0}
+{"seq":174,"ts":1796710947.991,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.12}
+{"seq":175,"ts":1796710948.101,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.23}
+{"seq":176,"ts":1796710948.202,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.33}
+{"seq":177,"ts":1796710948.313,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.45}
+{"seq":178,"ts":1796710948.423,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.56}
+{"seq":179,"ts":1796710948.532,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.66}
+{"seq":180,"ts":1796710948.641,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.77}
+{"seq":181,"ts":1796710948.751,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.88}
+{"seq":182,"ts":1796710948.859,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":0.99}
+{"seq":183,"ts":1796710948.966,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.1}
+{"seq":184,"ts":1796710949.076,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.21}
+{"seq":185,"ts":1796710949.185,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.32}
+{"seq":186,"ts":1796710949.292,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.42}
+{"seq":187,"ts":1796710949.4,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.53}
+{"seq":188,"ts":1796710949.51,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.64}
+{"seq":189,"ts":1796710949.618,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.75}
+{"seq":190,"ts":1796710949.727,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.86}
+{"seq":191,"ts":1796710949.836,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":1.97}
+{"seq":192,"ts":1796710949.943,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":2.08}
+{"seq":193,"ts":1796710950.055,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":2.19}
+{"seq":194,"ts":1796710950.165,"type":"progress","stage":"amplify","done":0,"total":1,"ok":0,"elapsed_s":2.3}
+{"seq":195,"ts":1796710950.219,"type":"task","stage":"amplify","task_id":"synthetic-79bb1c0367","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","status":"unchanged","before":0.6666666666666666,"after":null,"added_tests":null,"new_task_id":null,"reason":"no candidate input distinguishes a surviving mutant from the reference"}
+{"seq":196,"ts":1796710950.219,"type":"progress","stage":"amplify","done":1,"total":1,"ok":0,"elapsed_s":2.35}
+{"seq":197,"ts":1796710950.219,"type":"stage_end","stage":"amplify","status":"ok","stats":{"target":0.8,"candidates":1,"hardened":0,"failed":0,"unchanged":1,"mean_gain":null,"records":[{"task_id":"synthetic-79bb1c0367","before":0.6666666666666666,"status":"unchanged","reason":"no candidate input distinguishes a surviving mutant from the reference"}],"duration_s":2.354},"duration_s":2.354}
+{"seq":198,"ts":1796710950.22,"type":"stage_start","stage":"vary"}
+{"seq":199,"ts":1796710950.238,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":0.0}
+{"seq":200,"ts":1796710950.789,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":0.55}
+{"seq":201,"ts":1796710950.914,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":0.68}
+{"seq":202,"ts":1796710951.029,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":0.79}
+{"seq":203,"ts":1796710951.141,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":0.9}
+{"seq":204,"ts":1796710951.267,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":1.03}
+{"seq":205,"ts":1796710951.44,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":1.2}
+{"seq":206,"ts":1796710951.607,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":1.37}
+{"seq":207,"ts":1796710951.774,"type":"progress","stage":"vary","done":0,"total":8,"ok":0,"elapsed_s":1.54}
+{"seq":208,"ts":1796710951.839,"type":"progress","stage":"vary","done":1,"total":8,"ok":1,"elapsed_s":1.6}
+{"seq":209,"ts":1796710951.887,"type":"progress","stage":"vary","done":2,"total":8,"ok":2,"elapsed_s":1.65}
+{"seq":210,"ts":1796710951.92,"type":"progress","stage":"vary","done":3,"total":8,"ok":3,"elapsed_s":1.68}
+{"seq":211,"ts":1796710952.023,"type":"progress","stage":"vary","done":4,"total":8,"ok":4,"elapsed_s":1.78}
+{"seq":212,"ts":1796710952.039,"type":"progress","stage":"vary","done":5,"total":8,"ok":5,"elapsed_s":1.8}
+{"seq":213,"ts":1796710952.053,"type":"progress","stage":"vary","done":6,"total":8,"ok":6,"elapsed_s":1.81}
+{"seq":214,"ts":1796710952.154,"type":"progress","stage":"vary","done":7,"total":8,"ok":7,"elapsed_s":1.92}
+{"seq":215,"ts":1796710952.205,"type":"progress","stage":"vary","done":8,"total":8,"ok":8,"elapsed_s":1.97}
+{"seq":216,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-0d2de05a27","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-205744451e","generator":"repo_feature","variator":"rename","tier":"surface"}
+{"seq":217,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-02981de106","title":"`page_tally()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-102363618b","generator":"synthetic","variator":"rename","tier":"surface"}
+{"seq":218,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-56ec7eab0c","title":"Implement emaValue() in stats.js","kind":"feature","language":"javascript","origin":"variant","parent_id":"synthetic-129aac5e2a","generator":"spec","variator":"rename","tier":"surface"}
+{"seq":219,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-f840fa2e34","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-79bb1c0367","generator":"repo_feature","variator":"module_move","tier":"structural"}
+{"seq":220,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-a90acc5979","title":"Fix a regression in cartTotal","kind":"bug_fix","language":"javascript","origin":"variant","parent_id":"synthetic-d0ee9abcd6","generator":"synthetic","variator":"bug_swap","tier":"semantic"}
+{"seq":221,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-262544c208","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-11ed2da2e0","generator":"spec","variator":"distractors","tier":"structural"}
+{"seq":222,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-4bd52a5ba0","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-4f828a1e31","generator":"repo_feature","variator":"rename","tier":"surface"}
+{"seq":223,"ts":1796710952.205,"type":"task","stage":"vary","task_id":"variant-327ac989b7","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-db2c806a94","generator":"synthetic","variator":"distractors","tier":"structural"}
+{"seq":224,"ts":1796710952.205,"type":"stage_end","stage":"vary","status":"ok","stats":{"input":8,"k":1,"errors":0,"variants":8,"by_variator":{"bug_swap":1,"distractors":2,"module_move":1,"rename":4},"by_tier":{"semantic":1,"structural":3,"surface":4},"duration_s":1.986},"duration_s":1.986}
+{"seq":225,"ts":1796710952.209,"type":"stage_start","stage":"validate_variants"}
+{"seq":226,"ts":1796710952.209,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.0}
+{"seq":227,"ts":1796710952.515,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.31}
+{"seq":228,"ts":1796710952.633,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.42}
+{"seq":229,"ts":1796710952.77,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.56}
+{"seq":230,"ts":1796710952.952,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.74}
+{"seq":231,"ts":1796710953.107,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":0.9}
+{"seq":232,"ts":1796710953.272,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.06}
+{"seq":233,"ts":1796710953.435,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.23}
+{"seq":234,"ts":1796710953.57,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.36}
+{"seq":235,"ts":1796710953.693,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.48}
+{"seq":236,"ts":1796710953.812,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.6}
+{"seq":237,"ts":1796710953.951,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.74}
+{"seq":238,"ts":1796710954.075,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.87}
+{"seq":239,"ts":1796710954.195,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":1.99}
+{"seq":240,"ts":1796710954.318,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.11}
+{"seq":241,"ts":1796710954.429,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.22}
+{"seq":242,"ts":1796710954.535,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.33}
+{"seq":243,"ts":1796710954.643,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.43}
+{"seq":244,"ts":1796710954.754,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.55}
+{"seq":245,"ts":1796710954.858,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.65}
+{"seq":246,"ts":1796710954.966,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.76}
+{"seq":247,"ts":1796710955.074,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.86}
+{"seq":248,"ts":1796710955.184,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":2.97}
+{"seq":249,"ts":1796710955.296,"type":"progress","stage":"validate_variants","done":0,"total":8,"ok":0,"elapsed_s":3.09}
+{"seq":250,"ts":1796710955.311,"type":"task","stage":"validate_variants","task_id":"variant-a90acc5979","title":"Fix a regression in cartTotal","kind":"bug_fix","language":"javascript","origin":"variant","parent_id":"synthetic-d0ee9abcd6","generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":1,"pass_to_pass":11,"certificate_sha256":"0271770b92d6de073b65e40acdc35523b81f290a68de8155287309270374e958"}
+{"seq":251,"ts":1796710955.311,"type":"progress","stage":"validate_variants","done":1,"total":8,"ok":1,"elapsed_s":3.1}
+{"seq":252,"ts":1796710955.347,"type":"task","stage":"validate_variants","task_id":"variant-56ec7eab0c","title":"Implement emaValue() in stats.js","kind":"feature","language":"javascript","origin":"variant","parent_id":"synthetic-129aac5e2a","generator":"spec","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":4,"pass_to_pass":5,"certificate_sha256":"1b0dedc9dfaaa5015a72a014d545bce4a4a80263179dfc88c9688d835c3d214d"}
+{"seq":253,"ts":1796710955.348,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.14}
+{"seq":254,"ts":1796710955.461,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.25}
+{"seq":255,"ts":1796710955.57,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.36}
+{"seq":256,"ts":1796710955.678,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.47}
+{"seq":257,"ts":1796710955.779,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.57}
+{"seq":258,"ts":1796710955.885,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.68}
+{"seq":259,"ts":1796710955.994,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.78}
+{"seq":260,"ts":1796710956.102,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":3.89}
+{"seq":261,"ts":1796710956.212,"type":"progress","stage":"validate_variants","done":2,"total":8,"ok":2,"elapsed_s":4.0}
+{"seq":262,"ts":1796710956.315,"type":"task","stage":"validate_variants","task_id":"variant-02981de106","title":"`page_tally()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-102363618b","generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":6,"pass_to_pass":9,"certificate_sha256":"b1e722f7cb4ef67de4511dc882056034dbc2f4821c417e8b2532629050430e18"}
+{"seq":263,"ts":1796710956.315,"type":"progress","stage":"validate_variants","done":3,"total":8,"ok":3,"elapsed_s":4.11}
+{"seq":264,"ts":1796710956.418,"type":"progress","stage":"validate_variants","done":3,"total":8,"ok":3,"elapsed_s":4.21}
+{"seq":265,"ts":1796710956.524,"type":"progress","stage":"validate_variants","done":3,"total":8,"ok":3,"elapsed_s":4.31}
+{"seq":266,"ts":1796710956.597,"type":"task","stage":"validate_variants","task_id":"variant-262544c208","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-11ed2da2e0","generator":"spec","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":3,"pass_to_pass":18,"certificate_sha256":"fc71d33fd7bafa42e33e6aa5dbcfdae57335eeeb54766a92d655a04f55921c3b"}
+{"seq":267,"ts":1796710956.597,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.39}
+{"seq":268,"ts":1796710956.709,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.5}
+{"seq":269,"ts":1796710956.818,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.61}
+{"seq":270,"ts":1796710956.926,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.72}
+{"seq":271,"ts":1796710957.034,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.83}
+{"seq":272,"ts":1796710957.142,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":4.93}
+{"seq":273,"ts":1796710957.251,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":5.04}
+{"seq":274,"ts":1796710957.361,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":5.15}
+{"seq":275,"ts":1796710957.469,"type":"progress","stage":"validate_variants","done":4,"total":8,"ok":4,"elapsed_s":5.26}
+{"seq":276,"ts":1796710957.47,"type":"task","stage":"validate_variants","task_id":"variant-f840fa2e34","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-79bb1c0367","generator":"repo_feature","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":5,"pass_to_pass":44,"certificate_sha256":"b9b6d1c07779154adf3db4096e164a90e1e8b5775681e4cd40bc5eea2f00a8b1"}
+{"seq":277,"ts":1796710957.47,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.26}
+{"seq":278,"ts":1796710957.573,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.36}
+{"seq":279,"ts":1796710957.681,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.47}
+{"seq":280,"ts":1796710957.79,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.58}
+{"seq":281,"ts":1796710957.898,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.69}
+{"seq":282,"ts":1796710958.005,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.8}
+{"seq":283,"ts":1796710958.114,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":5.91}
+{"seq":284,"ts":1796710958.222,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.01}
+{"seq":285,"ts":1796710958.332,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.12}
+{"seq":286,"ts":1796710958.44,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.23}
+{"seq":287,"ts":1796710958.548,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.34}
+{"seq":288,"ts":1796710958.657,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.45}
+{"seq":289,"ts":1796710958.766,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.56}
+{"seq":290,"ts":1796710958.873,"type":"progress","stage":"validate_variants","done":5,"total":8,"ok":5,"elapsed_s":6.66}
+{"seq":291,"ts":1796710958.895,"type":"task","stage":"validate_variants","task_id":"variant-4bd52a5ba0","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-4f828a1e31","generator":"repo_feature","valid":true,"reasons":[],"mutation_score":0.5,"mutants_killed":1,"mutants_total":2,"flaky":false,"fail_to_pass":6,"pass_to_pass":78,"certificate_sha256":"fe00339dd9ead5d3b172a84a21e6e146ec45f5ad448fab2fd622ddde4690bc4b"}
+{"seq":292,"ts":1796710958.896,"type":"progress","stage":"validate_variants","done":6,"total":8,"ok":6,"elapsed_s":6.69}
+{"seq":293,"ts":1796710958.997,"type":"progress","stage":"validate_variants","done":6,"total":8,"ok":6,"elapsed_s":6.79}
+{"seq":294,"ts":1796710959.104,"type":"progress","stage":"validate_variants","done":6,"total":8,"ok":6,"elapsed_s":6.89}
+{"seq":295,"ts":1796710959.134,"type":"task","stage":"validate_variants","task_id":"variant-0d2de05a27","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-205744451e","generator":"repo_feature","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":15,"pass_to_pass":78,"certificate_sha256":"1f3d2702281a6ff1f511dfcbb5c8ee83c017ccf49ea5aec4ee8a8a3979eb8c96"}
+{"seq":296,"ts":1796710959.134,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":6.92}
+{"seq":297,"ts":1796710959.245,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.04}
+{"seq":298,"ts":1796710959.354,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.15}
+{"seq":299,"ts":1796710959.463,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.25}
+{"seq":300,"ts":1796710959.572,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.36}
+{"seq":301,"ts":1796710959.681,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.47}
+{"seq":302,"ts":1796710959.789,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.58}
+{"seq":303,"ts":1796710959.898,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.69}
+{"seq":304,"ts":1796710960.008,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.8}
+{"seq":305,"ts":1796710960.118,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":7.91}
+{"seq":306,"ts":1796710960.227,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.02}
+{"seq":307,"ts":1796710960.336,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.13}
+{"seq":308,"ts":1796710960.447,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.24}
+{"seq":309,"ts":1796710960.555,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.35}
+{"seq":310,"ts":1796710960.664,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.45}
+{"seq":311,"ts":1796710960.773,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.56}
+{"seq":312,"ts":1796710960.883,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.67}
+{"seq":313,"ts":1796710960.99,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.78}
+{"seq":314,"ts":1796710961.099,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":8.89}
+{"seq":315,"ts":1796710961.209,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.0}
+{"seq":316,"ts":1796710961.318,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.11}
+{"seq":317,"ts":1796710961.425,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.22}
+{"seq":318,"ts":1796710961.534,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.33}
+{"seq":319,"ts":1796710961.642,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.43}
+{"seq":320,"ts":1796710961.752,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.54}
+{"seq":321,"ts":1796710961.858,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.65}
+{"seq":322,"ts":1796710961.967,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.76}
+{"seq":323,"ts":1796710962.082,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.87}
+{"seq":324,"ts":1796710962.192,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":9.98}
+{"seq":325,"ts":1796710962.301,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.09}
+{"seq":326,"ts":1796710962.412,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.2}
+{"seq":327,"ts":1796710962.523,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.31}
+{"seq":328,"ts":1796710962.631,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.42}
+{"seq":329,"ts":1796710962.739,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.53}
+{"seq":330,"ts":1796710962.848,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.64}
+{"seq":331,"ts":1796710962.957,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.75}
+{"seq":332,"ts":1796710963.066,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.86}
+{"seq":333,"ts":1796710963.175,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":10.97}
+{"seq":334,"ts":1796710963.283,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.07}
+{"seq":335,"ts":1796710963.389,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.18}
+{"seq":336,"ts":1796710963.497,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.29}
+{"seq":337,"ts":1796710963.605,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.4}
+{"seq":338,"ts":1796710963.714,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.51}
+{"seq":339,"ts":1796710963.824,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.61}
+{"seq":340,"ts":1796710963.933,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.72}
+{"seq":341,"ts":1796710964.038,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.83}
+{"seq":342,"ts":1796710964.146,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":11.94}
+{"seq":343,"ts":1796710964.254,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.04}
+{"seq":344,"ts":1796710964.364,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.15}
+{"seq":345,"ts":1796710964.474,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.26}
+{"seq":346,"ts":1796710964.589,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.38}
+{"seq":347,"ts":1796710964.697,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.49}
+{"seq":348,"ts":1796710964.807,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.6}
+{"seq":349,"ts":1796710964.916,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.71}
+{"seq":350,"ts":1796710965.025,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.82}
+{"seq":351,"ts":1796710965.135,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":12.93}
+{"seq":352,"ts":1796710965.244,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.04}
+{"seq":353,"ts":1796710965.357,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.15}
+{"seq":354,"ts":1796710965.466,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.26}
+{"seq":355,"ts":1796710965.576,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.37}
+{"seq":356,"ts":1796710965.685,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.48}
+{"seq":357,"ts":1796710965.793,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.58}
+{"seq":358,"ts":1796710965.902,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.69}
+{"seq":359,"ts":1796710966.006,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.8}
+{"seq":360,"ts":1796710966.117,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":13.91}
+{"seq":361,"ts":1796710966.225,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.02}
+{"seq":362,"ts":1796710966.335,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.13}
+{"seq":363,"ts":1796710966.446,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.24}
+{"seq":364,"ts":1796710966.553,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.34}
+{"seq":365,"ts":1796710966.661,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.45}
+{"seq":366,"ts":1796710966.769,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.56}
+{"seq":367,"ts":1796710966.877,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.67}
+{"seq":368,"ts":1796710966.987,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.78}
+{"seq":369,"ts":1796710967.095,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.89}
+{"seq":370,"ts":1796710967.204,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":14.99}
+{"seq":371,"ts":1796710967.312,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.1}
+{"seq":372,"ts":1796710967.421,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.21}
+{"seq":373,"ts":1796710967.53,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.32}
+{"seq":374,"ts":1796710967.638,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.43}
+{"seq":375,"ts":1796710967.746,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.54}
+{"seq":376,"ts":1796710967.856,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.65}
+{"seq":377,"ts":1796710967.959,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.75}
+{"seq":378,"ts":1796710968.068,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.86}
+{"seq":379,"ts":1796710968.177,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":15.97}
+{"seq":380,"ts":1796710968.291,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.08}
+{"seq":381,"ts":1796710968.4,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.19}
+{"seq":382,"ts":1796710968.51,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.3}
+{"seq":383,"ts":1796710968.61,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.4}
+{"seq":384,"ts":1796710968.72,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.51}
+{"seq":385,"ts":1796710968.829,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.62}
+{"seq":386,"ts":1796710968.939,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.73}
+{"seq":387,"ts":1796710969.049,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.84}
+{"seq":388,"ts":1796710969.154,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":16.94}
+{"seq":389,"ts":1796710969.26,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.05}
+{"seq":390,"ts":1796710969.37,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.16}
+{"seq":391,"ts":1796710969.478,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.27}
+{"seq":392,"ts":1796710969.588,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.38}
+{"seq":393,"ts":1796710969.696,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.49}
+{"seq":394,"ts":1796710969.803,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.59}
+{"seq":395,"ts":1796710969.91,"type":"progress","stage":"validate_variants","done":7,"total":8,"ok":7,"elapsed_s":17.7}
+{"seq":396,"ts":1796710970.016,"type":"task","stage":"validate_variants","task_id":"variant-327ac989b7","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-db2c806a94","generator":"synthetic","valid":true,"reasons":[],"mutation_score":1.0,"mutants_killed":2,"mutants_total":2,"flaky":false,"fail_to_pass":4,"pass_to_pass":15,"certificate_sha256":"e14cde2d7d47d20ea3f71b032594258346f044537c0f2c590c0e6923cb170c22"}
+{"seq":397,"ts":1796710970.016,"type":"progress","stage":"validate_variants","done":8,"total":8,"ok":8,"elapsed_s":17.81}
+{"seq":398,"ts":1796710970.017,"type":"stage_end","stage":"validate_variants","status":"ok","stats":{"input":8,"valid":8,"invalid":0,"flaky":0,"reference_passes":8,"original_fails":8,"mean_mutation_score":0.9375,"fail_to_pass_tests":44,"pass_to_pass_tests":258,"rejection_reasons":{},"duration_s":17.807},"duration_s":17.807}
+{"seq":399,"ts":1796710970.017,"type":"stage_start","stage":"calibrate"}
+{"seq":400,"ts":1796710970.051,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.0}
+{"seq":401,"ts":1796710970.156,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.1}
+{"seq":402,"ts":1796710970.271,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.22}
+{"seq":403,"ts":1796710970.383,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.33}
+{"seq":404,"ts":1796710970.484,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.43}
+{"seq":405,"ts":1796710970.591,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.54}
+{"seq":406,"ts":1796710970.701,"type":"progress","stage":"calibrate","done":0,"total":16,"ok":0,"elapsed_s":0.65}
+{"seq":407,"ts":1796710970.752,"type":"task","stage":"calibrate","task_id":"synthetic-129aac5e2a","title":"Implement ema() in stats.js","kind":"feature","language":"javascript","origin":"synthetic","parent_id":null,"generator":"spec","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":408,"ts":1796710970.752,"type":"progress","stage":"calibrate","done":1,"total":16,"ok":1,"elapsed_s":0.7}
+{"seq":409,"ts":1796710970.857,"type":"progress","stage":"calibrate","done":1,"total":16,"ok":1,"elapsed_s":0.81}
+{"seq":410,"ts":1796710970.968,"type":"progress","stage":"calibrate","done":1,"total":16,"ok":1,"elapsed_s":0.92}
+{"seq":411,"ts":1796710971.076,"type":"progress","stage":"calibrate","done":1,"total":16,"ok":1,"elapsed_s":1.02}
+{"seq":412,"ts":1796710971.132,"type":"task","stage":"calibrate","task_id":"synthetic-d0ee9abcd6","title":"`cartTotal()` returns a wrong result in cart.js","kind":"bug_fix","language":"javascript","origin":"synthetic","parent_id":null,"generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":413,"ts":1796710971.133,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.08}
+{"seq":414,"ts":1796710971.245,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.19}
+{"seq":415,"ts":1796710971.354,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.3}
+{"seq":416,"ts":1796710971.463,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.41}
+{"seq":417,"ts":1796710971.573,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.52}
+{"seq":418,"ts":1796710971.681,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.63}
+{"seq":419,"ts":1796710971.79,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.74}
+{"seq":420,"ts":1796710971.915,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":1.86}
+{"seq":421,"ts":1796710972.055,"type":"progress","stage":"calibrate","done":2,"total":16,"ok":2,"elapsed_s":2.0}
+{"seq":422,"ts":1796710972.132,"type":"task","stage":"calibrate","task_id":"synthetic-11ed2da2e0","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"spec","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":423,"ts":1796710972.132,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.08}
+{"seq":424,"ts":1796710972.242,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.19}
+{"seq":425,"ts":1796710972.365,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.31}
+{"seq":426,"ts":1796710972.488,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.44}
+{"seq":427,"ts":1796710972.644,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.59}
+{"seq":428,"ts":1796710972.77,"type":"progress","stage":"calibrate","done":3,"total":16,"ok":3,"elapsed_s":2.72}
+{"seq":429,"ts":1796710972.878,"type":"task","stage":"calibrate","task_id":"synthetic-79bb1c0367","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":430,"ts":1796710972.878,"type":"progress","stage":"calibrate","done":4,"total":16,"ok":4,"elapsed_s":2.83}
+{"seq":431,"ts":1796710972.985,"type":"progress","stage":"calibrate","done":4,"total":16,"ok":4,"elapsed_s":2.93}
+{"seq":432,"ts":1796710973.011,"type":"task","stage":"calibrate","task_id":"synthetic-db2c806a94","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":433,"ts":1796710973.031,"type":"progress","stage":"calibrate","done":5,"total":16,"ok":5,"elapsed_s":2.98}
+{"seq":434,"ts":1796710973.14,"type":"progress","stage":"calibrate","done":5,"total":16,"ok":5,"elapsed_s":3.09}
+{"seq":435,"ts":1796710973.187,"type":"task","stage":"calibrate","task_id":"synthetic-102363618b","title":"`page_count()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"synthetic","parent_id":null,"generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":436,"ts":1796710973.203,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.15}
+{"seq":437,"ts":1796710973.311,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.26}
+{"seq":438,"ts":1796710973.497,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.45}
+{"seq":439,"ts":1796710973.652,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.6}
+{"seq":440,"ts":1796710973.776,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.72}
+{"seq":441,"ts":1796710973.934,"type":"progress","stage":"calibrate","done":6,"total":16,"ok":6,"elapsed_s":3.88}
+{"seq":442,"ts":1796710974.064,"type":"task","stage":"calibrate","task_id":"synthetic-205744451e","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":443,"ts":1796710974.064,"type":"task","stage":"calibrate","task_id":"synthetic-4f828a1e31","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"synthetic","parent_id":null,"generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":444,"ts":1796710974.065,"type":"progress","stage":"calibrate","done":8,"total":16,"ok":8,"elapsed_s":4.01}
+{"seq":445,"ts":1796710974.108,"type":"task","stage":"calibrate","task_id":"variant-02981de106","title":"`page_tally()` returns a wrong result in pagination.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-102363618b","generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":446,"ts":1796710974.108,"type":"progress","stage":"calibrate","done":9,"total":16,"ok":9,"elapsed_s":4.06}
+{"seq":447,"ts":1796710974.222,"type":"progress","stage":"calibrate","done":9,"total":16,"ok":9,"elapsed_s":4.17}
+{"seq":448,"ts":1796710974.332,"type":"progress","stage":"calibrate","done":9,"total":16,"ok":9,"elapsed_s":4.28}
+{"seq":449,"ts":1796710974.409,"type":"task","stage":"calibrate","task_id":"variant-56ec7eab0c","title":"Implement emaValue() in stats.js","kind":"feature","language":"javascript","origin":"variant","parent_id":"synthetic-129aac5e2a","generator":"spec","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":450,"ts":1796710974.41,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.36}
+{"seq":451,"ts":1796710974.517,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.47}
+{"seq":452,"ts":1796710974.625,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.57}
+{"seq":453,"ts":1796710974.734,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.68}
+{"seq":454,"ts":1796710974.843,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.79}
+{"seq":455,"ts":1796710974.955,"type":"progress","stage":"calibrate","done":10,"total":16,"ok":10,"elapsed_s":4.9}
+{"seq":456,"ts":1796710975.015,"type":"task","stage":"calibrate","task_id":"variant-a90acc5979","title":"Fix a regression in cartTotal","kind":"bug_fix","language":"javascript","origin":"variant","parent_id":"synthetic-d0ee9abcd6","generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":457,"ts":1796710975.015,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":4.96}
+{"seq":458,"ts":1796710975.119,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.07}
+{"seq":459,"ts":1796710975.228,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.18}
+{"seq":460,"ts":1796710975.338,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.29}
+{"seq":461,"ts":1796710975.461,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.41}
+{"seq":462,"ts":1796710975.594,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.54}
+{"seq":463,"ts":1796710975.715,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.66}
+{"seq":464,"ts":1796710975.822,"type":"progress","stage":"calibrate","done":11,"total":16,"ok":11,"elapsed_s":5.77}
+{"seq":465,"ts":1796710975.888,"type":"task","stage":"calibrate","task_id":"variant-0d2de05a27","title":"[shopcart] Add discount codes (SPRING20: 20% off)","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-205744451e","generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":466,"ts":1796710975.888,"type":"progress","stage":"calibrate","done":12,"total":16,"ok":12,"elapsed_s":5.84}
+{"seq":467,"ts":1796710975.99,"type":"progress","stage":"calibrate","done":12,"total":16,"ok":12,"elapsed_s":5.94}
+{"seq":468,"ts":1796710976.007,"type":"task","stage":"calibrate","task_id":"variant-262544c208","title":"Implement days_in_month() in scheduling.py","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-11ed2da2e0","generator":"spec","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":469,"ts":1796710976.007,"type":"progress","stage":"calibrate","done":13,"total":16,"ok":13,"elapsed_s":5.96}
+{"seq":470,"ts":1796710976.131,"type":"progress","stage":"calibrate","done":13,"total":16,"ok":13,"elapsed_s":6.08}
+{"seq":471,"ts":1796710976.169,"type":"task","stage":"calibrate","task_id":"variant-f840fa2e34","title":"[lendlib] Fair fines: capped at $2.50 per item, 2-day grace","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-79bb1c0367","generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":472,"ts":1796710976.169,"type":"progress","stage":"calibrate","done":14,"total":16,"ok":14,"elapsed_s":6.12}
+{"seq":473,"ts":1796710976.271,"type":"progress","stage":"calibrate","done":14,"total":16,"ok":14,"elapsed_s":6.22}
+{"seq":474,"ts":1796710976.377,"type":"progress","stage":"calibrate","done":14,"total":16,"ok":14,"elapsed_s":6.33}
+{"seq":475,"ts":1796710976.486,"type":"progress","stage":"calibrate","done":14,"total":16,"ok":14,"elapsed_s":6.43}
+{"seq":476,"ts":1796710976.595,"type":"progress","stage":"calibrate","done":14,"total":16,"ok":14,"elapsed_s":6.54}
+{"seq":477,"ts":1796710976.648,"type":"task","stage":"calibrate","task_id":"variant-327ac989b7","title":"`parse_amount()` crashes on valid input in money_format.py","kind":"bug_fix","language":"python","origin":"variant","parent_id":"synthetic-db2c806a94","generator":"synthetic","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":478,"ts":1796710976.648,"type":"progress","stage":"calibrate","done":15,"total":16,"ok":15,"elapsed_s":6.6}
+{"seq":479,"ts":1796710976.75,"type":"progress","stage":"calibrate","done":15,"total":16,"ok":15,"elapsed_s":6.7}
+{"seq":480,"ts":1796710976.885,"type":"progress","stage":"calibrate","done":15,"total":16,"ok":15,"elapsed_s":6.83}
+{"seq":481,"ts":1796710977.046,"type":"progress","stage":"calibrate","done":15,"total":16,"ok":15,"elapsed_s":6.99}
+{"seq":482,"ts":1796710977.115,"type":"task","stage":"calibrate","task_id":"variant-4bd52a5ba0","title":"[shopcart] Free shipping on orders over $25.00","kind":"feature","language":"python","origin":"variant","parent_id":"synthetic-4f828a1e31","generator":"repo_feature","ok":true,"problems":[],"difficulty":"unsolved","pass_rate":0.0,"contaminated":false,"solvers":{"null":false,"reference":true,"heuristic":false}}
+{"seq":483,"ts":1796710977.115,"type":"progress","stage":"calibrate","done":16,"total":16,"ok":16,"elapsed_s":7.06}
+{"seq":484,"ts":1796710977.116,"type":"stage_end","stage":"calibrate","status":"ok","stats":{"input":16,"samples":1,"calibrated":16,"failures":0,"contaminated":0,"control_violations":0,"kept":16,"llm_tasks":[],"by_difficulty":{"unsolved":16},"mean_pass_rate":0.0,"solvers":{"heuristic":{"attempts":16,"passed":0},"null":{"attempts":16,"passed":0},"reference":{"attempts":16,"passed":16}},"duration_s":7.1},"duration_s":7.1}
+{"seq":485,"ts":1796710977.117,"type":"stage_start","stage":"analyse"}
+{"seq":486,"ts":1796710977.117,"type":"progress","stage":"analyse","done":0,"total":4,"ok":0,"detail":"irt","elapsed_s":0.0}
+{"seq":487,"ts":1796710977.119,"type":"progress","stage":"analyse","done":1,"total":4,"ok":1,"detail":"memorization","elapsed_s":0.0}
+{"seq":488,"ts":1796710977.12,"type":"progress","stage":"analyse","done":2,"total":4,"ok":2,"detail":"diversity","elapsed_s":0.0}
+{"seq":489,"ts":1796710977.478,"type":"progress","stage":"analyse","done":3,"total":4,"ok":3,"detail":"report_card","elapsed_s":0.36}
+{"seq":490,"ts":1796710977.481,"type":"progress","stage":"analyse","done":4,"total":4,"ok":4,"elapsed_s":0.36}
+{"seq":491,"ts":1796710977.481,"type":"stage_end","stage":"analyse","status":"ok","stats":{"status":{"irt":"ok","memorization":"ok","diversity":"ok","report_card":"ok"},"timings_s":{"irt":0.0,"memorization":0.0,"diversity":0.36,"report_card":0.0},"duration_s":0.365},"duration_s":0.365}
+{"seq":492,"ts":1796710977.485,"type":"stage_start","stage":"export"}
+{"seq":493,"ts":1796710977.562,"type":"stage_end","stage":"export","status":"ok","stats":{"tasks":16,"reports":16,"calibrations":16,"duration_s":0.044},"duration_s":0.076}
+{"seq":494,"ts":1796710977.692,"type":"run_end","status":"completed","out_dir":"D:\\Hackathons\\Innodata_AI_Hackathon_ForgeBench\\out\\runs\\live-20261208-115209","counts":{"generated":8,"valid_base":8,"amplified":0,"variants":8,"valid_variants":8,"calibrated":16,"contaminated":0,"control_violations":0,"exported":16},"duration_s":47.544,"tasks_sha256":"94b19fd02b7bbb999b0b595321481fb8101c85b589a238c19e7ceb5df2cf8e84"}

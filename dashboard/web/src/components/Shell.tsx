@@ -125,6 +125,9 @@ function Palette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => vo
           <Command.Item value="guided tour demo walkthrough" onSelect={() => fire("jarvis:tour")} className={item}>
             <Compass size={15} className="text-gold" /><span className="text-fg">Guided tour</span><span className="ml-auto text-[11.5px] text-dim">A 2-minute walkthrough</span>
           </Command.Item>
+          <Command.Item value="welcome intro video screens help" onSelect={() => fire("forgebench:welcome")} className={item}>
+            <Compass size={15} className="text-arc" /><span className="text-fg">Welcome &amp; demo video</span><span className="ml-auto text-[11.5px] text-dim">What each screen shows</span>
+          </Command.Item>
         </Command.Group>
         <Command.Group heading="Pages">
           {NAV.map((n) => (

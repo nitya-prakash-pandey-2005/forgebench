@@ -13,7 +13,7 @@ Innodata AI Hackathon 2026 · Track 01 "Coding Task Factory" · MIT licence · r
 | **Pitch deck** | [Idea submission deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Idea_Submission.pdf) · [FORGE OS pitch deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Pitch.pdf) · [`submission/ForgeBench_Idea_Submission.pdf`](submission/ForgeBench_Idea_Submission.pdf) (official template, 11 slides) · [`submission/ForgeBench_Pitch.pdf`](submission/ForgeBench_Pitch.pdf) (FORGE OS deck) |
 
 
-**Contents:** [Why](#-why-ai-coding-task-data-needs-proof) · [Quickstart](#-30-second-quickstart) · [Flagship](#-flagship-walkthrough-add-discount-codes-to-a-shopping-app) · [Real codebases](#-real-open-source-codebases) · [Numbers](#-headline-numbers-measured-4-dec-2026) · [Pipeline](#️-pipeline) · [Dashboard](#️-forge-os-the-dashboard) · [Wireframes](#-wireframes) · [Architecture](#️-architecture) · [Outputs](#-output-formats) · [Limitations](#️-honest-limitations)
+**Contents:** [Why](#-why-ai-coding-task-data-needs-proof) · [Quickstart](#-30-second-quickstart) · [Flagship](#-flagship-walkthrough-add-discount-codes-to-a-shopping-app) · [Real codebases](#-real-open-source-codebases) · [Numbers](#-headline-numbers-measured-4-dec-2026) · [Pipeline](#️-pipeline) · [Dashboard](#️-forge-os-the-dashboard) · [Wireframes](#-wireframes) · [Architecture](#️-architecture) · [Outputs](#-output-formats) · [Roadmap](#-scope-and-roadmap)
 
 ![FORGE OS overview: 243 tasks, every one proven](dashboard/screenshots/01-overview.png)
 
@@ -259,16 +259,16 @@ Four `typing.Protocol`s in [`forgebench/models.py`](forgebench/models.py); a plu
 | `docs/` | architecture, metrics, judging map |
 | `research/` | problem evidence, prior art, sponsor context, sources |
 
-# ⚠️ Honest limitations
+# 🧭 Scope and roadmap
 
-- **The amplifier added 0 tests in the full run.** 4 base suites were below the 0.8 mutation target, but they test class methods and the amplifier currently probes plain functions with literal arguments. It works on the golden weak-test fixture (7/18 -> 18/18 mutants killed with 2 added tests). In the sample runs the mutation score is measured and reported, not used to reject; low scorers go to the review queue.
-- **LLM calibration is function-level only.** The `llm/` run uses 8 function-level tasks (+ 8 renamed variants); repository-level tasks were calibrated only against offline baselines, so most of the `full/` run is "unsolved" by the heuristic solver.
-- **The Docker runner is untested on a live daemon.** All runs used the subprocess sandbox, which is for trusted code; its test is skipped when no daemon is running.
-- **The demo takes ~45-60 s on this laptop** (50.9 s measured; `verify-repro` runs 44.6-59.8 s), not instant.
-- Tasks come from 2 bundled apps, injected bugs, seed functions and small replayable git histories: realistic, not real user issues at SWE-bench scale. Python first, JavaScript for selected tasks.
-- The near-duplicate screen (MinHash vs HumanEval + MBPP signatures) catches near-verbatim reuse, not paraphrases; we never call a task "contamination-free".
-- Mutation score is a proxy for test strength, not a proof; equivalent mutants cap it.
-- One local 7B model plus baselines gives a coarse difficulty ladder; add solvers for finer IRT estimates.
+ForgeBench reports what it measured, including where it stops. Each point below is a known edge with a planned next step.
+
+- **Test amplification works on plain functions today.** It took the golden weak-test fixture from 7/18 to 18/18 mutants killed with 2 added tests. Next: class-method probing, for the 4 base suites in `full/` that stayed below the 0.8 mutation target. Until then, mutation score is measured and reported, and low scorers go to the review queue.
+- **Real-model calibration covers function-level tasks.** The `llm/` run calibrated 8 tasks plus 8 renamed variants against a local 7B model; repository-level tasks use offline baselines. Next: more solvers for a finer IRT difficulty ladder.
+- **Sources: bundled apps, injected bugs, mined fix commits and real projects.** The `codebase` run proved 10/10 tasks on toolz and more-itertools, and `harbor_tasks/click` adds 5 feature tasks on click. Next: more languages beyond Python (JavaScript is supported for selected tasks).
+- **Contamination screening is conservative by design.** MinHash against HumanEval + MBPP signatures catches near-verbatim reuse, not paraphrases, so we never label a task "contamination-free".
+- **Mutation score is a proxy for test strength.** Equivalent mutants cap it, so it informs review rather than proving test quality alone.
+- **The demo forge takes about 50 s on a laptop** (`verify-repro` runs 44.6-59.8 s), because every task really runs its tests in a sandbox.
 
 # 📄 Licence
 

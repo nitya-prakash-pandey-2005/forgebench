@@ -54,7 +54,7 @@ For judges with ten minutes. Each row points to a file you can open, a command y
 | Does it fit existing tools? | `submission/sample_run/full/swebench_format.jsonl` (243 records, SWE-bench field names); HF dataset folder | `python -m forgebench export submission/sample_run/full --format hf --out out/hf` |
 | Where do human experts come in? | the report card flags 7 of 243 tasks for a human (`full/report_card.json` -> `review_queue`); the dashboard review page ranks all tasks by risk signals (weak tests, unmapped criteria, near-duplicates, all solvers failing) with accept / needs-fix / reject keys, screenshot `07-review.png`; decisions go to `review.jsonl` | dashboard "Review queue" page |
 | Does it work with a real model? | `llm/`: `qwen2.5:7b` solves 12 / 16 (8 / 8 bug fixes, 4 / 8 features); screenshot `05-calibration.png` | `python -m forgebench run --profile llm --strict` (needs Ollama) |
-| What are the limits? | `README.md` "Honest limitations" | |
+| What are the limits? | `README.md` "Scope and roadmap" | |
 
 ## The problem statement, line by line
 

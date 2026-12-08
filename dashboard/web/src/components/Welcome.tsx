@@ -69,6 +69,12 @@ export function Welcome() {
           starting code and pass on the reference fix, in a sandbox, with content hashes in a certificate. Every number on this
           site comes from real run files committed in the repo.
         </p>
+        <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-muted">
+          <span className="hud-label mr-2 text-arc">Harbor</span>
+          The factory also exports 5 feature tasks on <b className="text-fg">pallets/click</b> in Harbor 0.25 format. In Docker, every one
+          scores <b className="text-fg">nop 0.0 / oracle 1.0</b> with all 2,434 click tests green:{" "}
+          <a href={`${REPO}/tree/main/harbor_tasks`} target="_blank" rel="noreferrer" className="text-arc-soft underline">harbor_tasks/</a>.
+        </p>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-5">
           <div className="lg:col-span-3">

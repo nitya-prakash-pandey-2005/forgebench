@@ -67,6 +67,14 @@ python -m forgebench run --profile demo --repo out/ext/more-itertools --repo out
 - Wall time 1,856 s on a 12-thread laptop (more-itertools' own suite takes ~28 s per run).
 - tasks.jsonl sha256 `f5f11b52fb8ca693ca10356b92fe4e77fa1d7cb631f5b805df2cca135bf7edf6`. A second run with the same command (`out/runs/codebase-b`) produced a **byte-identical** tasks.jsonl (same SHA).
 
+## harbor_tasks/click - Harbor 0.25 feature tasks (8 Dec 2026)
+
+Five feature tasks on pallets/click 8.5.1 (base `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), built by `harbor_tasks/build_click_tasks.py`. Harbor 0.25 in Docker 29.6, one trial per task and agent:
+
+- nop agent: reward **0.0** on all 5 (only the new feature tests fail: 13, 4, 4, 13, 4).
+- oracle agent: reward **1.0** on all 5.
+- click's own suite in the container: 2,434 passed, 0 failed, in every run.
+
 ## Flagship task: "add discount codes to a shopping app" (ShopCart)
 
 - 9 Given/When/Then acceptance criteria, each mapped to >= 1 hidden test; multi-file reference (new `discounts.py` + errors, cart, orders, `__init__`); all 78 existing ShopCart tests kept as PASS_TO_PASS.

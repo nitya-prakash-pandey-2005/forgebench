@@ -13,7 +13,7 @@ Innodata AI Hackathon 2026 · Track 01 "Coding Task Factory" · MIT licence · r
 | **Pitch deck** | [Idea submission deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Idea_Submission.pdf) · [FORGE OS pitch deck (PDF)](https://github.com/nitya-prakash-pandey-2005/forgebench/blob/main/submission/ForgeBench_Pitch.pdf) · [`submission/ForgeBench_Idea_Submission.pdf`](submission/ForgeBench_Idea_Submission.pdf) (official template, 11 slides) · [`submission/ForgeBench_Pitch.pdf`](submission/ForgeBench_Pitch.pdf) (FORGE OS deck) |
 
 
-**Contents:** [Why](#-why-ai-coding-task-data-needs-proof) · [Quickstart](#-30-second-quickstart) · [Flagship](#-flagship-walkthrough-add-discount-codes-to-a-shopping-app) · [Real codebases](#-real-open-source-codebases) · [Numbers](#-headline-numbers-measured-4-dec-2026) · [Pipeline](#️-pipeline) · [Dashboard](#️-forge-os-the-dashboard) · [Wireframes](#-wireframes) · [Architecture](#️-architecture) · [Outputs](#-output-formats) · [Roadmap](#-scope-and-roadmap)
+**Contents:** [Why](#-why-ai-coding-task-data-needs-proof) · [Quickstart](#-30-second-quickstart) · [Flagship](#-flagship-walkthrough-add-discount-codes-to-a-shopping-app) · [Real codebases](#-real-open-source-codebases) · [Numbers](#-headline-numbers) · [Pipeline](#️-pipeline) · [Dashboard](#️-forge-os-the-dashboard) · [Wireframes](#-wireframes) · [Architecture](#️-architecture) · [Outputs](#-output-formats) · [Roadmap](#-scope-and-roadmap)
 
 ![FORGE OS overview: 243 tasks, every one proven](dashboard/screenshots/01-overview.png)
 
@@ -104,7 +104,7 @@ Point ForgeBench at any local Python project with `--repo PATH` (injected, verif
 
 Command, commits and numbers: [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md#codebase---real-open-source-codebases-6-dec-2026). Attribution: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-# 📊 Headline numbers (measured 4 Dec 2026)
+# 📊 Headline numbers
 
 Every number comes from [`submission/sample_run/NUMBERS.md`](submission/sample_run/NUMBERS.md) and the run folders next to it.
 
